@@ -188,64 +188,24 @@
 
   /* ---------- Hero ---------- */
   .hero{
-    max-width:780px;
+    max-width:1400px;
     margin:0 auto;
     padding:96px 32px 48px;
   }
+  .hero{text-align:center;}
   .hero h1{
     font-family:var(--serif);
     font-optical-sizing:auto;
     font-weight:500;
-    font-size:clamp(30px, 4.6vw, 46px);
-    line-height:1.25;
-    margin:0 0 22px;
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:12px;
-  }
-  .role-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    background:var(--red-tint);
-    color:var(--red-deep);
-    border:1px solid rgba(200,53,31,0.25);
-    padding:6px 16px 8px;
-    border-radius:999px;
-    cursor:pointer;
-    font-family:var(--serif);
-    font-style:italic;
-    font-weight:500;
-    font-size:0.92em;
-    transition:transform .15s ease, background .2s ease;
-    user-select:none;
-  }
-  .role-pill:hover{background:#f6cdc4;}
-  .role-pill:active{transform:scale(0.96);}
-  .role-pill .icon{
-    display:inline-flex;
-    width:18px; height:18px;
-    transition:transform .3s ease;
-  }
-  .role-pill.spin .icon{transform:rotate(180deg);}
-  .role-word{transition:opacity .15s ease;}
-  .role-word.hide{opacity:0;}
-  .hero .tap-note{
-    display:block;
-    font-size:11px;
-    font-family:var(--sans);
-    font-style:normal;
-    letter-spacing:.4px;
-    color:var(--muted);
-    margin-top:14px;
-  }
-
-  .hero p{
-    font-size:17px;
-    line-height:1.7;
-    color:var(--muted);
+    font-size:clamp(34px, 5.4vw, 56px);
+    line-height:1.15;
     margin:0 0 14px;
+  }
+  .hero p{
+    font-size:clamp(17px, 2vw, 20px);
+    line-height:1.6;
+    color:var(--muted);
+    margin:0 auto;
     max-width:600px;
   }
   .hero a.inline-link{
@@ -255,9 +215,9 @@
   }
   .hero a.inline-link:hover{background:rgba(200,53,31,0.12);}
 
-  /* ---------- Work list ---------- */
+  /* ---------- Work grid (two columns) ---------- */
   .work{
-    max-width:760px;
+    max-width:1400px;
     margin:0 auto;
     padding:20px 32px 80px;
   }
@@ -269,17 +229,18 @@
     margin-bottom:28px;
   }
   .work-list{
-    display:flex;
-    flex-direction:column;
-    gap:40px;
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:48px 28px;
   }
   .work-card{
     display:block;
     cursor:pointer;
+    min-width:0;
   }
   .work-media{
     width:100%;
-    aspect-ratio:16/11;
+    aspect-ratio:4/3;
     border-radius:18px;
     overflow:hidden;
     position:relative;
@@ -310,7 +271,7 @@
     z-index:1;
   }
   .work-meta{
-    font-size:12px;
+    font-size:13px;
     letter-spacing:0.6px;
     text-transform:uppercase;
     color:var(--muted);
@@ -320,11 +281,13 @@
     font-family:var(--serif);
     font-optical-sizing:auto;
     font-weight:500;
-    font-size:23px;
+    font-size:26px;
     line-height:1.3;
   }
-  @media (max-width:640px){
-    .work-list{gap:48px;}
+  /* Smaller screens: collapse to a single column */
+  @media (max-width:760px){
+    .work{padding-left:20px; padding-right:20px;}
+    .work-list{grid-template-columns:1fr; gap:44px;}
     .work-title{font-size:19px;}
   }
 
@@ -360,7 +323,7 @@
     padding:32px 32px 26px;
   }
   .footer-inner{
-    max-width:1000px;
+    max-width:1400px;
     margin:0 auto;
   }
 
@@ -408,6 +371,10 @@
     display:block;
   }
 
+  /* Video shown in full (letterboxed) over a colored background */
+  .work-media.fit{background:#41B3C6;}
+  .work-media.fit video{object-fit:contain;}
+
   .work-divider{
     display:flex;
     align-items:center;
@@ -442,7 +409,7 @@
   /* ---------- Realistic iPhone mockup ---------- */
   .phone-media{
     width:100%;
-    aspect-ratio:16/11;
+    aspect-ratio:4/3;
     border-radius:18px;
     overflow:hidden;
     position:relative;
@@ -497,7 +464,7 @@
     top:10px;
     left:50%;
     transform:translateX(-50%);
-    width:32%;
+    width:44%;
     height:18px;
     background:#050505;
     border-radius:999px;
@@ -511,7 +478,7 @@
     content:'';
     position:absolute;
     top:16px;
-    right:29%;
+    right:31%;
     width:4px;
     height:4px;
     background:rgba(255,255,255,0.12);
@@ -534,18 +501,19 @@
     );
     z-index:8;
   }
-  @media (max-width:640px){
+  @media (max-width:760px){
     .phone-frame{
       height:88%;
       border-radius:22px;
-      padding:4px;
+      padding:3px;
     }
     .phone-screen,
-    .phone-screen::after{border-radius:17px;}
+    .phone-screen::after{border-radius:19px;}
     .phone-frame::before{
-      top:9px;
-      height:15px;
+      top:8px;
+      height:12px;
     }
+    .phone-frame::after{display:none;}
   }
 
   /* ---------- Character fade gallery ---------- */
@@ -604,15 +572,8 @@
 
 <main id="top">
   <section class="hero" id="about">
-    <h1>Avery is
-      <span class="role-pill" id="rolePill" tabindex="0" role="button" aria-label="Tap to switch role">
-        <span class="icon" id="roleIcon">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5L14.5 6m0 0H8m6.5 0V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="role-word" id="roleWord">a product designer</span>
-      </span>
-    </h1>
-    <p>I leverage design to bridge traditional craft and technology. I embrace emerging AI tools while keeping people at the center of every design.</p>
+    <h1>Avery Ominsky</h1>
+    <p>is a designer creating thoughtful digital experiences and visual identities through research, storytelling, and experimentation.</p>
   </section>
 
   <section class="work" id="work">
@@ -624,23 +585,36 @@
         <div class="phone-media">
           <div class="phone-frame">
             <div class="phone-screen">
-              <video autoplay muted loop playsinline preload="auto">
-                <source src="anumobileapp.mp4" type="video/mp4">
-              </video>
+              <video src="museumcover.mov" autoplay muted loop playsinline preload="auto"></video>
             </div>
           </div>
         </div>
-        <div class="work-meta">Mobile App · Summer 2026</div>
+        <div class="work-meta">UX/UI · Summer 2026</div>
         <div class="work-title">Rethinking the Museum Visit</div>
       </a>
 
-      <a class="work-card" href="klint.html">
-        <div class="work-media">
-          <img src="hilmaafklint/mockup.jpg" alt="Somatic and Esoteric posters mocked up as banners on a museum facade" loading="lazy">
+
+
+      <a class="work-card" href="travel.html">
+        <div class="work-media fit">
+          <video src="travelcover.MOV" autoplay muted loop playsinline preload="auto"></video>
         </div>
-        <div class="work-meta">Marketing Design · Fall 2026</div>
-        <div class="work-title">Hilma af Klint: Exhibition Campaign</div>
+        <div class="work-meta">Typography, Motion
+
+ · Fall 2026</div>
+        <div class="work-title">Editorial Design</div>
       </a>
+
+
+ <a class="work-card" href="klint.html">
+        <div class="work-media">
+          <img src="hilmacover.jpg" alt="Hilma af Klint exhibition campaign posters" loading="lazy">
+        </div>
+        <div class="work-meta">Marketing · Fall 2026</div>
+        <div class="work-title">Hilma af Klint: Exhibition Posters</div>
+      </a>
+
+      
 
       <a class="work-card" href="character.html">
         <div class="work-media fade-gallery">
@@ -726,30 +700,6 @@
   closeNav.addEventListener('click', closeNavFn);
   scrim.addEventListener('click', closeNavFn);
   document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click', closeNavFn));
-
-  // ---------- Role word toggle ----------
-  const roles = [
-    { word:'a product designer', icon:'<path d="M4 16.5L14.5 6m0 0H8m6.5 0V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' },
-    { word:'an illustrator', icon:'<path d="M12 19l7-7 3 3-7 7-3-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 2l7.5 7.5" stroke="currentColor" stroke-width="1.8"/><circle cx="11" cy="11" r="1.6" fill="currentColor"/>' },
-  ];
-  let roleIndex = 0;
-  const rolePill = document.getElementById('rolePill');
-  const roleWord = document.getElementById('roleWord');
-  const roleIcon = document.getElementById('roleIcon');
-  function setRole(i){
-    roleWord.classList.add('hide');
-    rolePill.classList.add('spin');
-    setTimeout(()=>{
-      roleIndex = i;
-      roleWord.textContent = roles[roleIndex].word;
-      roleIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' + roles[roleIndex].icon + '</svg>';
-      roleWord.classList.remove('hide');
-      rolePill.classList.remove('spin');
-    }, 160);
-  }
-  function cycleRole(){ setRole((roleIndex + 1) % roles.length); }
-  rolePill.addEventListener('click', cycleRole);
-  rolePill.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); cycleRole(); } });
 
   // ---------- Weather icon (Philadelphia) ----------
   const WEATHER_SVGS = {
