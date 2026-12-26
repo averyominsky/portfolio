@@ -20,6 +20,7 @@
       --muted: #8a7a76;
       --line: #efe3e0;
       --red: #c8351f;
+      --green: #2e7d4f;
       --soft: #f5efed;
 
       --serif: "Fraunces", serif;
@@ -448,8 +449,6 @@
 
     .comparison-header div:not(:first-child) { text-align: center; }
 
-
-
     .comparison-row {
       min-height: 58px;
       border-top: 1px solid var(--line);
@@ -460,14 +459,14 @@
     .comparison-row > div:first-child { padding-left: 0; }
 
     .comparison-x,
-    .comparison-plus {
+    .comparison-check {
       text-align: center;
       font-size: 20px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    .comparison-x { color: var(--muted); }
-    .comparison-plus { color: var(--red); }
+    .comparison-x { color: var(--red); }
+    .comparison-check { color: var(--green); }
 
 
     /* EXPERIENCE FLOW */
@@ -478,17 +477,7 @@
       gap: 18px;
     }
 
-    .flow-side {
-      display: flex;
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 18px;
-    }
-
-    .flow-proto {
-      margin: 0;
-      flex: 0 0 calc((100% - 36px) / 3);
-    }
+    .flow-proto { margin: 0; }
 
     .flow-proto img { border-radius: 18px; }
 
@@ -546,25 +535,22 @@
 
     .museum-section { padding-bottom: 150px; }
 
-    .museum-split {
+    .museum-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 56px;
-      align-items: start;
+      gap: 18px;
       margin-top: 30px;
     }
 
-    .museum-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    .museum-grid img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 18px;
     }
 
-    .museum-stack img { border-radius: 18px; }
-
     .museum-statement {
-      position: sticky;
-      top: 140px;
+      max-width: 820px;
+      margin-top: 64px;
     }
 
     .museum-statement p {
@@ -640,8 +626,6 @@
         padding: 85px 20px 0;
       }
 
-      .flow-row { grid-template-columns: 1fr; }
-      .flow-side .flow-proto { flex: 1; }
       .materials { grid-template-columns: 1fr; gap: 28px; }
       .mat-group.postcards,
       .mat-group.bingo { grid-column: auto; }
@@ -649,8 +633,9 @@
       .mat-group.bingo .mat-grid { grid-template-columns: repeat(2, 1fr); }
       .context-grid { grid-template-columns: 1fr; gap: 32px; }
       .museum-section { padding-bottom: 110px; }
-      .museum-split { grid-template-columns: 1fr; gap: 36px; }
-      .museum-statement { position: static; }
+      .museum-grid { gap: 10px; }
+      .museum-grid img { border-radius: 12px; }
+      .museum-statement { margin-top: 40px; }
 
       .comparison-header,
       .comparison-row {
@@ -701,13 +686,13 @@
       <a href="index.html#work" class="back">← Work</a>
 
       <h1 class="case-title">
-        ANU Museum<br>
-        Digital Companion
+        Rethinking the<br>
+        Museum Visit
       </h1>
 
       <p class="case-intro">
         An interactive digital experience designed to help families explore
-        the ANU Museum of the Jewish People through games, challenges, and
+        the ANU Museum  through games, challenges, and
         personal identity-building activities.
       </p>
 
@@ -771,12 +756,14 @@
 
         <div class="context-text">
 
-          <div class="section-label">Context</div>
+          <div class="section-label">The challenge</div>
 
-          <h2>Rethinking the Museum Visit</h2>
+          <h2>Only 22% Engage</h2>
 
           <p>
-            Families who visit the ANU Museum on their own can feel overwhelmed or struggle to connect the objects to their own lives, especially without a guide. I designed a self-guided “quest” that turns the visit into something families explore, discuss, and connect with together.
+            A study by San Francisco’s Exploratorium of 906 children found they engaged with just 22% of museum exhibits.</p>
+          <p>
+            Families exploring the ANU Museum independently struggle to navigate its extensive collections and find meaningful ways to engage younger visitors. Without a guide or interactive activities, historical objects can feel distant, making it harder for families to connect the exhibits to their own experiences.
           </p>
 
         </div>
@@ -790,9 +777,6 @@
     </section>
 
 
-
-
-
     <!-- COMPETITOR ANALYSIS -->
 
     <section class="section">
@@ -802,60 +786,56 @@
       <h2>Competitor Analysis</h2>
 
       <p>
-        I looked at GooseChase as a reference for location-based scavenger
-        hunts and interactive missions. Its format offered a strong
-        foundation for exploration, but it wasn't built around ANU's
-        collection, family learning, or personal identity.
-      </p>
+      I analyzed GooseChase, a mobile scavenger hunt app that uses interactive activities to encourage exploration. While its format offered a useful starting point, it lacked the museum-specific content and family-focused learning experience needed to help ANU visitors engage with exhibits and connect them to their own identities. </p>
 
       <div class="comparison-wrapper">
 
         <div class="comparison-header">
-          <div>Experience</div>
+          <div>Features</div>
           <div>GooseChase</div>
           <div>ANU Quest</div>
         </div>
 
         <div class="comparison-row">
           <div>Built specifically for ANU</div>
-          <div class="comparison-x">×</div>
-          <div class="comparison-plus">+</div>
+          <div class="comparison-x" aria-label="No">×</div>
+          <div class="comparison-check" aria-label="Yes">✓</div>
         </div>
 
         <div class="comparison-row">
           <div>Designed for family learning</div>
-          <div class="comparison-x">×</div>
-          <div class="comparison-plus">+</div>
+          <div class="comparison-x" aria-label="No">×</div>
+          <div class="comparison-check" aria-label="Yes">✓</div>
         </div>
 
         <div class="comparison-row">
           <div>Connects heritage + identity</div>
-          <div class="comparison-x">×</div>
-          <div class="comparison-plus">+</div>
+          <div class="comparison-x" aria-label="No">×</div>
+          <div class="comparison-check" aria-label="Yes">✓</div>
         </div>
 
         <div class="comparison-row">
           <div>Built around ANU objects</div>
-          <div class="comparison-x">×</div>
-          <div class="comparison-plus">+</div>
+          <div class="comparison-x" aria-label="No">×</div>
+          <div class="comparison-check" aria-label="Yes">✓</div>
         </div>
 
         <div class="comparison-row">
           <div>Encourages family discussion</div>
-          <div class="comparison-x">×</div>
-          <div class="comparison-plus">+</div>
+          <div class="comparison-x" aria-label="No">×</div>
+          <div class="comparison-check" aria-label="Yes">✓</div>
         </div>
 
         <div class="comparison-row">
           <div>Self-guided exploration</div>
-          <div class="comparison-plus">+</div>
-          <div class="comparison-plus">+</div>
+          <div class="comparison-check" aria-label="Yes">✓</div>
+          <div class="comparison-check" aria-label="Yes">✓</div>
         </div>
 
         <div class="comparison-row">
           <div>Missions &amp; challenges</div>
-          <div class="comparison-plus">+</div>
-          <div class="comparison-plus">+</div>
+          <div class="comparison-check" aria-label="Yes">✓</div>
+          <div class="comparison-check" aria-label="Yes">✓</div>
         </div>
 
       </div>
@@ -878,19 +858,10 @@
           >
         </div>
 
-        <div class="flow-side">
-
-          <figure class="flow-proto">
-            <img src="anudraft.jpg" alt="First Figma draft for the ANU Museum Digital Companion">
-            <figcaption class="mini-cap">Draft 1</figcaption>
-          </figure>
-
-          <figure class="flow-proto">
-            <img src="figma1.jpg" alt="Figma prototype for the ANU Museum Digital Companion">
-            <figcaption class="mini-cap">Prototype</figcaption>
-          </figure>
-
-        </div>
+        <figure class="flow-proto">
+          <img src="appdrafts.jpg" alt="Figma drafts for the ANU Museum Digital Companion">
+          <figcaption class="mini-cap">Figma Drafts</figcaption>
+        </figure>
 
       </div>
 
@@ -954,21 +925,18 @@
 
       <div class="section-label">In the Museum</div>
 
-      <div class="museum-split">
+      <div class="museum-grid">
+        <img src="scene1.jpeg" alt="ANU museum space">
+        <img src="anu1.jpeg" alt="ANU Museum Digital Companion in use">
+        <img src="scene2.jpeg" alt="ANU museum space">
+        <img src="insideanu.jpg" alt="Inside the ANU Museum">
+      </div>
 
-        <div class="museum-stack">
-          <img src="scene1.jpeg" alt="ANU museum space">
-          <img src="anu1.jpeg" alt="ANU Museum Digital Companion in use">
-          <img src="scene2.jpeg" alt="ANU museum space">
-        </div>
-
-        <div class="museum-statement">
-          <p>
-            The goal isn't just to help families learn about Jewish history.
-            <span>It's to help them discover where they fit within it.</span>
-          </p>
-        </div>
-
+      <div class="museum-statement">
+        <p>
+          The goal isn't just to help families learn about Jewish history.
+          <span>It's to help them discover where they fit within it.</span>
+        </p>
       </div>
 
     </section>
