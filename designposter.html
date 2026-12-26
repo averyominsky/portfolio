@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Avery Ominsky - Now Boarding</title>
+  <title>Avery Ominsky - The Design of Arrival</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +36,12 @@
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.55;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     a {
@@ -101,7 +107,7 @@
     .case-header {
       max-width: 900px;
       margin: 0 auto;
-      padding: 105px 28px 60px;
+      padding: 70px 28px 60px;
     }
 
     .back {
@@ -132,48 +138,47 @@
     }
 
 
-    /* PHOTO AREA
-       The .ph slot holds the poster. If the file isn't there yet,
-       the dashed label shows instead. */
+    /* IMAGE / VIDEO SLOTS
+       If a file isn't there yet, the dashed label shows instead. */
 
     .ph {
-      --ar: 594 / 841;          /* A1 proportions */
       position: relative;
-      margin: 0;
-      aspect-ratio: var(--ar);
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 100%;
+      margin: 0;
+      padding: 0;
       overflow: hidden;
-      border-radius: 18px;
       border: 1px dashed #d9c9c5;
+      border-radius: 18px;
       background: var(--soft);
       color: var(--muted);
+      font-family: inherit;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.08em;
-      text-transform: uppercase;
       text-align: center;
-      padding: 16px;
     }
 
     .ph::before { content: attr(data-label); }
 
-    .ph img {
+    .ph img,
+    .ph video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
-    .ph img[hidden] { display: none; }
+    .ph [hidden] { display: none; }
 
-    .ph:has(img:not([hidden])) { border-style: solid; border-color: var(--line); }
+    .ph:has(img:not([hidden])),
+    .ph:has(video:not([hidden])) { border-style: solid; border-color: var(--line); }
 
 
-    /* HERO POSTER (sized so the whole poster fits on screen) */
+    /* HERO POSTER (sized so the whole poster fits on screen; click to enlarge) */
 
     .hero-poster {
       max-width: 1100px;
@@ -181,10 +186,77 @@
       padding: 0 28px;
     }
 
-    .hero-poster .ph {
+    .poster-trigger {
       width: min(100%, 58vh);
       margin: 0 auto;
+      aspect-ratio: 594 / 841;          /* A1 proportions */
+      cursor: zoom-in;
+      transition: transform .3s ease, box-shadow .3s ease;
     }
+
+    .poster-trigger:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 25px 50px rgba(28,18,16,0.16);
+    }
+
+    .poster-trigger:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
+
+    .mini-cap {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+
+    /* POSTER VIEWER (whole poster, as large as the screen allows, no scrolling) */
+
+    .viewer {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      background: rgba(20, 12, 10, 0.92);
+      cursor: zoom-out;
+    }
+
+    .viewer[open] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewer::backdrop { background: none; }
+
+    /* A1 proportions: fills the height on computers, the width on phones */
+    .viewer img {
+      width: min(98vw, 98vh * 594 / 841);
+      height: auto;
+      max-height: 98vh;
+      object-fit: contain;
+    }
+
+    .viewer-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      background: rgba(20, 12, 10, 0.7);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .viewer-close:hover { background: rgba(20, 12, 10, 1); }
 
 
     /* INFO ROW */
@@ -216,15 +288,21 @@
     /* GENERAL SECTIONS */
 
     .section {
-      max-width: 760px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 115px 28px 0;
+      padding: 85px 28px 0;
+    }
+
+    .section-wide {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 85px 28px 0;
     }
 
     .section-label {
       margin-bottom: 14px;
       color: var(--red);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -239,8 +317,9 @@
       letter-spacing: -0.035em;
     }
 
-    .section p {
-      max-width: 620px;
+    .section p,
+    .section-wide p {
+      max-width: 680px;
       margin: 0 0 20px;
       color: #514643;
       font-size: 16px;
@@ -248,10 +327,94 @@
     }
 
 
+    /* SCANS (each row lines up at one height, nothing cropped).
+       The script at the bottom sets each width from the image's own shape. */
+
+    .scan-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .scan-row + .section-label { margin-top: 48px; }
+
+    .scan-row .ph {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 280px;
+    }
+
+    .scan-row .ph:has(img:not([hidden])) { min-height: 0; border: 0; }
+    .scan-row .ph:has(img:not([hidden]))::before { content: none; }
+
+    .scan-row .ph img {
+      position: static;
+      height: auto;
+    }
+
+
+    /* MOTION TEASER (text + vertical video) */
+
+    .motion-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .motion-video { aspect-ratio: 9 / 16; }
+
+
+    /* RESEARCH: TEN POSTERS */
+
+    .artifacts {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 36px 18px;
+      margin-top: 34px;
+    }
+
+    .artifact { margin: 0; min-width: 0; }
+
+    .artifact .ph {
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+    }
+
+    /* show each poster whole, never cropped, with nothing behind it */
+    .artifact .ph:has(img:not([hidden])) {
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .artifact .ph:has(img:not([hidden]))::before { content: none; }
+
+    /* sits at the bottom left, right above its caption */
+    .artifact .ph img {
+      inset: auto auto 0 0;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+    }
+
+    .artifact-title {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .artifact .mini-cap { margin-top: 4px; }
+
+
     /* FOOTER */
 
     footer {
-      margin-top: 130px;
+      margin-top: 150px;
       padding: 30px 28px;
       border-top: 1px solid var(--line);
       display: flex;
@@ -282,16 +445,25 @@
       .info-row {
         margin: 35px 20px 0;
         padding: 22px 0;
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 20px;
       }
 
       .info-item { padding: 0; }
 
-      .section { padding: 85px 20px 0; }
+      .section,
+      .section-wide { padding: 65px 20px 0; }
+
+      .scan-row { gap: 10px; }
+      .scan-row .ph { min-height: 150px; border-radius: 10px; }
+
+      .motion-grid { grid-template-columns: 1fr; gap: 32px; }
+      .motion-video { max-width: 300px; margin: 0 auto; }
+
+      .artifacts { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
 
       footer {
-        margin-top: 100px;
+        margin-top: 110px;
         flex-direction: column;
         gap: 15px;
         align-items: flex-start;
@@ -328,24 +500,24 @@
       <a href="index.html#work" class="back">← Work</a>
 
       <h1 class="case-title">
-        Now Boarding
+        The Design of Arrival
       </h1>
 
       <p class="case-intro">
-        An A1 poster exploring how airlines used graphic design to construct
-        welcome and national identity.
+        A curated concept exhibition that retells design
+        history through airline posters.
       </p>
 
     </section>
 
 
-    <!-- POSTER -->
+    <!-- POSTER (click to enlarge) -->
 
     <section class="hero-poster">
 
-      <figure class="ph" data-label="Final poster">
-        <img src="airlineposter.jpg" alt="Now Boarding poster on airline graphic design and the design of arrival" onerror="this.hidden=true">
-      </figure>
+      <button class="ph poster-trigger" id="posterTrigger" type="button" data-label="airlineposter.jpg" aria-label="Enlarge The Design of Arrival poster">
+        <img src="airlineposter.jpg" alt="The Design of Arrival poster on airline graphic design" onerror="this.hidden=true">
+      </button>
 
     </section>
 
@@ -360,13 +532,13 @@
       </div>
 
       <div class="info-item">
-        <div class="info-label">Format</div>
-        <div class="info-value">A1 Poster</div>
+        <div class="info-label">Role</div>
+        <div class="info-value">Designer</div>
       </div>
 
       <div class="info-item">
-        <div class="info-label">Role</div>
-        <div class="info-value">Designer</div>
+        <div class="info-label">Tools</div>
+        <div class="info-value">InDesign</div>
       </div>
 
       <div class="info-item">
@@ -377,21 +549,197 @@
     </section>
 
 
-    <!-- DESCRIPTION -->
+    <!-- HIERARCHY + TYPE AS IMAGE STUDIES + POSTER ITERATIONS -->
 
     <section class="section">
 
-      <div class="section-label">Overview</div>
+      <div class="section-label">Challenge</div>
 
-      <h2>The Design of Arrival</h2>
+      <h2>Creating Hierarchy</h2>
 
       <p>
-        Now Boarding looks at how airlines have used graphic design to build a
-        sense of welcome and national identity for international audiences. The
-        poster reframes vintage airline travel posters as a visual language of
-        arrival, made for first-time travelers, newcomers, and locals returning
-        home.
+        One poster had to hold an entire exhibition: an expressive title, a
+        curatorial narrative, ten featured works with their credits, dates, and
+        captions, and the sources behind them.
       </p>
+
+      <p>
+        The challenge was hierarchy. Each layer of typography needed its own role,
+        so the poster could draw someone in from a distance and guide them through
+        the details up close. Below are my type as image studies.
+      </p>
+
+      <div class="scan-row">
+        <div class="ph" data-label="scan1.jpg">
+          <img src="scan1.jpg" alt="Type as image study 1" onerror="this.hidden=true">
+        </div>
+        <div class="ph" data-label="scan2.jpg">
+          <img src="scan2.jpg" alt="Type as image study 2" onerror="this.hidden=true">
+        </div>
+      </div>
+
+      <div class="section-label">Iterations</div>
+
+      <div class="scan-row">
+        <div class="ph" data-label="scan3.jpg">
+          <img src="scan3.jpg" alt="Poster iteration 1" onerror="this.hidden=true">
+        </div>
+        <div class="ph" data-label="scan4.jpg">
+          <img src="scan4.jpg" alt="Poster iteration 2" onerror="this.hidden=true">
+        </div>
+        <div class="ph" data-label="scan5.jpg">
+          <img src="scan5.jpg" alt="Poster iteration 3" onerror="this.hidden=true">
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- MOTION TEASER -->
+
+    <section class="section">
+
+      <div class="motion-grid">
+
+        <div>
+          <div class="section-label">Motion Teaser</div>
+
+          <h2>Poster to Screen</h2>
+
+          <p>
+            I carried the poster's typography and visual language into a short
+            vertical teaser for Instagram Stories, designed to draw people to the
+            exhibition.
+          </p>
+        </div>
+
+        <div class="ph motion-video" data-label="airline.mp4">
+          <video src="airline.mp4" autoplay muted loop playsinline controls aria-label="The Design of Arrival motion teaser" onerror="this.hidden=true"></video>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RESEARCH & CURATION (posters run from earliest to latest) -->
+
+    <section class="section-wide">
+
+      <div class="section-label">Research &amp; Curation</div>
+
+      <h2>Ten Posters, One Story</h2>
+
+      <p>
+        I researched the history of airline design and selected ten posters to carry
+        the exhibition's story. Long before travelers landed, these posters gave them
+        a first picture of the country ahead. Together, they form a visual language of
+        welcome for first-time travelers, newcomers, and locals returning home.
+      </p>
+
+      <div class="artifacts">
+
+        <figure class="artifact">
+          <div class="ph" data-label="air10.jpg">
+            <img src="air10.jpg" alt="Airline poster 10" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <figcaption>
+            <div class="artifact-title">Edward McKnight Kauffer</div>
+            <div class="mini-cap">Niagara Falls, c. 1950</div>
+          </figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="ph" data-label="air3.jpg">
+            <img src="air3.jpg" alt="Airline poster 3" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <figcaption>
+            <div class="artifact-title">Jean Carlu</div>
+            <div class="mini-cap">To Paris, 1954</div>
+          </figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="ph" data-label="air7.jpg">
+            <img src="air7.jpg" alt="Airline poster 7" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <figcaption>
+            <div class="artifact-title">Bobri</div>
+            <div class="mini-cap">Europe, 1960</div>
+          </figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="ph" data-label="air5.jpg">
+            <img src="air5.jpg" alt="Airline poster 5" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <figcaption>
+            <div class="artifact-title">Jane Oliver</div>
+            <div class="mini-cap">New Orleans, c. 1960s</div>
+          </figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="ph" data-label="air8.jpg">
+            <img src="air8.jpg" alt="Airline poster 8" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <figcaption>
+            <div class="artifact-title">David Klein</div>
+            <div class="mini-cap">Portugal, c. 1960s</div>
+          </figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="ph" data-label="air9.jpg">
+            <img src="air9.jpg" alt="Airline poster 9" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <figcaption>
+            <div class="artifact-title">David Klein</div>
+            <div class="mini-cap">Las Vegas, c. 1960s</div>
+          </figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="ph" data-label="air4.jpg">
+            <img src="air4.jpg" alt="Airline poster 4" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <figcaption>
+            <div class="artifact-title">James Jebary</div>
+            <div class="mini-cap">San Francisco, 1967</div>
+          </figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="ph" data-label="air1.jpg">
+            <img src="air1.jpg" alt="Airline poster 1" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <figcaption>
+            <div class="artifact-title">Paul Degen</div>
+            <div class="mini-cap">Puerto Rico, c. 1970</div>
+          </figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="ph" data-label="air6.jpg">
+            <img src="air6.jpg" alt="Airline poster 6" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <figcaption>
+            <div class="artifact-title">Paul Degen</div>
+            <div class="mini-cap">Take Someone Along, c. 1970</div>
+          </figcaption>
+        </figure>
+
+        <figure class="artifact">
+          <div class="ph" data-label="air2.jpg">
+            <img src="air2.jpg" alt="Airline poster 2" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <figcaption>
+            <div class="artifact-title">Unknown Artist</div>
+            <div class="mini-cap">Psychedelic Surfer, c. 1970s</div>
+          </figcaption>
+        </figure>
+
+      </div>
 
     </section>
 
@@ -410,6 +758,42 @@
     </div>
 
   </footer>
+
+
+  <!-- POSTER VIEWER -->
+
+  <dialog class="viewer" id="viewer" aria-label="The Design of Arrival poster, enlarged">
+    <button class="viewer-close" id="viewerClose" type="button" aria-label="Close poster">✕</button>
+    <img src="airlineposter.jpg" alt="The Design of Arrival poster, enlarged">
+  </dialog>
+
+
+  <script>
+    // Give each scan a width that matches its shape, so every row is one height
+    document.querySelectorAll('.scan-row img').forEach(img => {
+      const fit = () => {
+        if (img.naturalHeight) {
+          img.parentElement.style.flexGrow = 100 * img.naturalWidth / img.naturalHeight;
+        }
+      };
+      if (img.complete) fit();
+      img.addEventListener('load', fit);
+    });
+
+
+    const trigger = document.getElementById('posterTrigger');
+    const viewer = document.getElementById('viewer');
+
+    trigger.addEventListener('click', () => {
+      if (trigger.querySelector('img').hidden) return;   // no poster file yet
+      viewer.showModal();
+      document.body.style.overflow = 'hidden';
+    });
+
+    // Click anywhere, the ✕, or Escape to close
+    viewer.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('close', () => { document.body.style.overflow = ''; });
+  </script>
 
 </body>
 </html>
