@@ -261,43 +261,43 @@
       z-index: 8;
     }
 
-    .phone-hint {
-      margin-top: 20px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.4;
-    }
-
-    /* Clear label under the phone when it shows the live site */
-    .hint-live {
+    /* One line under the phone: what to do here | link to the full site */
+    .phone-bar {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
       margin-top: 24px;
-      padding: 9px 16px;
+      padding: 9px 18px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 999px;
-      color: var(--ink);
       font-size: 14px;
       font-weight: 500;
-      letter-spacing: 0;
-      text-transform: none;
-      opacity: 1;
+      white-space: nowrap;
     }
 
     .hint-live::before {
       content: '';
+      display: inline-block;
       width: 8px;
       height: 8px;
+      margin-right: 9px;
       border-radius: 50%;
       background: var(--red);
+      vertical-align: 1px;
     }
 
-    /* Quiet link to the live site (under the intro) */
+    .phone-bar .site-link {
+      margin: 0 0 0 14px;
+      padding: 0 0 0 14px;
+      border-bottom: 0;
+      border-left: 1px solid #d9c9c5;
+      letter-spacing: 0;
+    }
+
+    .phone-bar .site-link:hover,
+    .phone-bar .site-link:focus-visible { color: var(--red); border-color: #d9c9c5; }
+
+    /* Quiet text link with a small arrow */
     .site-link {
       margin-top: 28px;
       display: inline-flex;
@@ -403,7 +403,7 @@
 
     .info-value { font-size: 14px; }
 
-    /* same look as "Explore the site", minus its top spacing */
+    /* same quiet link style, minus its top spacing */
     .info-link { margin-top: 0; }
 
 
@@ -671,8 +671,8 @@
       }
       .live-site,
       .hint-live { display: none; }
-      .phone-trigger,
-      .hint-video { display: block; }
+      .phone-trigger { display: block; }
+      .hint-video { display: inline; }
       .phone-frame { height: 460px; border-radius: 32px; }
       .phone-screen,
       .phone-screen::after { border-radius: 27px; }
@@ -763,13 +763,8 @@
           </h1>
 
           <p class="case-intro">
-            An interactive digital experience guiding families through the ANU Museum with missions exploring personal identity. <span style="white-space: nowrap;">
+            An interactive digital experience guiding families through the ANU Museum with missions exploring personal identity.
           </p>
-
-          <a class="site-link" href="https://averyominsky.github.io/anuwebsite-game/" target="_blank" rel="noopener">
-            Explore the site
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          </a>
 
           <!-- PROJECT INFO -->
 
@@ -826,8 +821,11 @@
               </div>
             </div>
           </div>
-          <div class="phone-hint hint-live">Interact with the live site here!</div>
-          <div class="phone-hint hint-video">Tap to view full screen</div>
+          <div class="phone-bar">
+            <span class="hint-live">Interact here</span>
+            <span class="hint-video">Tap for full screen</span>
+            <a class="site-link" href="https://averyominsky.github.io/anuwebsite-game/" target="_blank" rel="noopener">Visit the site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
         </div>
 
       </div>
@@ -855,7 +853,6 @@
           <div class="metric-note">ANU’s extensive history adapted into interactive missions, making its stories easier to navigate.</div>
         </div>
 
-        <!-- Confirm the language count before publishing -->
         <div class="metric">
           <div class="metric-value">20</div>
           <div class="metric-label">Languages available on website</div>
