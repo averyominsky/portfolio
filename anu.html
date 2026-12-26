@@ -267,7 +267,7 @@
       white-space: nowrap;
       padding-bottom: 2px;
       color: var(--ink);
-      font-size: 12px;
+      font-size: 14px;
       letter-spacing: 0.02em;
       border-bottom: 1px solid var(--line);
       transition: color .2s ease, border-color .2s ease;
@@ -364,12 +364,8 @@
 
     .info-value { font-size: 14px; }
 
-    .info-link {
-      border-bottom: 1px solid var(--red);
-      transition: background .2s ease;
-    }
-
-    .info-link:hover { background: rgba(200,53,31,0.12); }
+    /* same look as "Explore the site", minus its top spacing */
+    .info-link { margin-top: 0; }
 
 
     /* GENERAL SECTIONS */
@@ -750,7 +746,7 @@
 
             <div class="info-item">
               <div class="info-label">Organization</div>
-              <div class="info-value"><a class="info-link" href="https://anumuseum.org.il/" target="_blank" rel="noopener">ANU Museum, Tel Aviv</a></div>
+              <div class="info-value"><a class="site-link info-link" href="https://anumuseum.org.il/" target="_blank" rel="noopener">ANU Museum, Tel Aviv <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></div>
             </div>
 
             <div class="info-item">
@@ -795,7 +791,7 @@
         <div class="metric">
           <div class="metric-value">30%</div>
           <div class="metric-label">Increase in engagement</div>
-          <div class="metric-note">QR codes at the museum entrance promote participation. Increase reported by ANU staff.</div>
+          <div class="metric-note">QR codes at the museum entrance promote the website. Participation increase reported by staff.</div>
         </div>
 
         <div class="metric">
