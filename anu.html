@@ -511,15 +511,27 @@
 
     /* EXPERIENCE FLOW (drafts) */
 
-    .flow-image { margin-top: 30px; }
+    .flow-image { margin-top: 14px; }
 
     .flow-image img { border-radius: 18px; }
 
+    /* Side by side, a little wider than the page column.
+       The script at the bottom sets each width so both images are the same height. */
     .drafts {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 56px;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max(100%, calc(100vw - 120px));
+      max-width: 1310px;
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
       margin-top: 56px;
+    }
+
+    .draft {
+      flex: 1 1 0;
+      min-width: 0;
     }
 
     .draft-title {
@@ -623,13 +635,20 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
-      margin-top: 30px;
+      margin-top: 14px;
     }
 
     .museum-grid img {
       aspect-ratio: 4 / 3;
       object-fit: cover;
       border-radius: 18px;
+    }
+
+
+    .photo-credit {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
     }
 
 
@@ -689,7 +708,15 @@
       }
 
       .flow-image img { border-radius: 12px; }
-      .drafts { gap: 40px; margin-top: 40px; }
+      /* stacked on phones, where side by side would be too small to read */
+      .drafts {
+        left: 0;
+        transform: none;
+        width: 100%;
+        display: block;
+        margin-top: 40px;
+      }
+      .draft + .draft { margin-top: 40px; }
       .draft-title { font-size: 24px; }
       .draft img { border-radius: 12px; }
       .impact-section { padding-top: 25px; }
@@ -980,7 +1007,7 @@
         </div>
 
         <div class="draft">
-          <div class="section-label">Refinements in Figma</div>
+          <div class="section-label">Figma Refinements</div>
           <img src="draft2.jpg" alt="Second draft of the ANU Quest experience">
         </div>
 
@@ -1001,6 +1028,8 @@
         <img src="anu1.jpeg" alt="ANU Museum Digital Companion in use">
         <img src="insideanu.jpg" alt="Inside the ANU Museum">
       </div>
+
+      <div class="photo-credit">Original photography</div>
 
     </section>
 
@@ -1098,6 +1127,18 @@
 
     fitLiveSite();
     window.addEventListener('resize', fitLiveSite);
+
+
+    // Give each draft a width that matches its shape, so both are the same height
+    document.querySelectorAll('.draft img').forEach(img => {
+      const fit = () => {
+        if (img.naturalHeight) {
+          img.parentElement.style.flexGrow = 100 * img.naturalWidth / img.naturalHeight;
+        }
+      };
+      if (img.complete) fit();
+      img.addEventListener('load', fit);
+    });
 
 
     const trigger = document.getElementById('phoneTrigger');
