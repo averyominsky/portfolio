@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Avery Ominsky - The Design of Arrival</title>
+  <title>Avery Ominsky - Design of Arrival</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,14 +105,21 @@
     /* CASE HEADER */
 
     .case-header {
-      max-width: 900px;
+      max-width: 1216px;
       margin: 0 auto;
-      padding: 70px 28px 60px;
+      padding: 32px 28px 0;
+    }
+
+    .case-hero {
+      display: grid;
+      grid-template-columns: min(56vh, 42%) minmax(0, 1fr);
+      gap: clamp(36px, 6vw, 88px);
+      align-items: center;
     }
 
     .back {
       display: inline-block;
-      margin-bottom: 48px;
+      margin-bottom: 22px;
       color: var(--muted);
       font-size: 14px;
     }
@@ -120,13 +127,13 @@
     .back:hover { color: var(--ink); }
 
     .case-title {
-      max-width: 800px;
       margin: 0 0 28px;
       font-family: var(--serif);
       font-size: clamp(48px, 7vw, 78px);
       font-weight: 400;
       line-height: 0.98;
       letter-spacing: -0.045em;
+      white-space: nowrap;              /* keeps the title on one line */
     }
 
     .case-intro {
@@ -178,17 +185,9 @@
     .ph:has(video:not([hidden])) { border-style: solid; border-color: var(--line); }
 
 
-    /* HERO POSTER (sized so the whole poster fits on screen; click to enlarge) */
-
-    .hero-poster {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
+    /* POSTER (click to enlarge) */
 
     .poster-trigger {
-      width: min(100%, 58vh);
-      margin: 0 auto;
       aspect-ratio: 594 / 841;          /* A1 proportions */
       cursor: zoom-in;
       transition: transform .3s ease, box-shadow .3s ease;
@@ -259,19 +258,16 @@
     .viewer-close:hover { background: rgba(20, 12, 10, 1); }
 
 
-    /* INFO ROW */
+    /* PROJECT INFO (under the description) */
 
     .info-row {
-      max-width: 900px;
-      margin: 45px auto 0;
-      padding: 25px 28px;
+      margin-top: 32px;
+      padding-top: 26px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1fr 1fr;
+      gap: 22px 24px;
       border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
     }
-
-    .info-item { padding-right: 20px; }
 
     .info-label {
       margin-bottom: 5px;
@@ -289,12 +285,6 @@
 
     .section {
       max-width: 900px;
-      margin: 0 auto;
-      padding: 85px 28px 0;
-    }
-
-    .section-wide {
-      max-width: 1100px;
       margin: 0 auto;
       padding: 85px 28px 0;
     }
@@ -317,8 +307,7 @@
       letter-spacing: -0.035em;
     }
 
-    .section p,
-    .section-wide p {
+    .section p {
       max-width: 680px;
       margin: 0 0 20px;
       color: #514643;
@@ -358,20 +347,22 @@
 
     .motion-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
-      gap: 72px;
+      grid-template-columns: minmax(0, 1fr) min(350px, 44%);
+      gap: 56px;
       align-items: center;
     }
 
     .motion-video { aspect-ratio: 9 / 16; }
 
 
-    /* RESEARCH: TEN POSTERS */
+    /* RESEARCH: TEN POSTERS (sits a little closer to the motion teaser) */
+
+    .research { padding-top: 50px; }
 
     .artifacts {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 36px 18px;
+      gap: 32px 14px;
       margin-top: 34px;
     }
 
@@ -403,7 +394,7 @@
 
     .artifact-title {
       margin-top: 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       line-height: 1.4;
     }
@@ -435,30 +426,21 @@
       .topbar { padding: 18px 20px; }
       .nav { gap: 16px; }
 
-      .case-header { padding: 75px 20px 45px; }
-      .case-title { font-size: 52px; }
+      .case-header { padding: 32px 20px 0; }
+      .case-hero { grid-template-columns: 1fr; gap: 40px; }
+      .case-title { font-size: min(52px, 13vw); }
       .case-intro { font-size: 17px; }
 
-      .hero-poster { padding: 0 20px; }
       .ph { border-radius: 14px; }
 
-      .info-row {
-        margin: 35px 20px 0;
-        padding: 22px 0;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-      }
-
-      .info-item { padding: 0; }
-
-      .section,
-      .section-wide { padding: 65px 20px 0; }
+      .section { padding: 65px 20px 0; }
+      .research { padding-top: 45px; }
 
       .scan-row { gap: 10px; }
       .scan-row .ph { min-height: 150px; border-radius: 10px; }
 
       .motion-grid { grid-template-columns: 1fr; gap: 32px; }
-      .motion-video { max-width: 300px; margin: 0 auto; }
+      .motion-video { max-width: 320px; margin: 0 auto; }
 
       .artifacts { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
 
@@ -493,57 +475,55 @@
 
   <main>
 
-    <!-- HEADER -->
+    <!-- HEADER: poster on the left (click to enlarge), title and project info on the right -->
 
     <section class="case-header">
 
       <a href="index.html#work" class="back">← Work</a>
 
-      <h1 class="case-title">
-        The Design of Arrival
-      </h1>
+      <div class="case-hero">
 
-      <p class="case-intro">
-        A curated concept exhibition that retells design
-        history through airline posters.
-      </p>
+        <button class="ph poster-trigger" id="posterTrigger" type="button" data-label="airlineposter.jpg" aria-label="Enlarge the Design of Arrival poster">
+          <img src="airlineposter.jpg" alt="Design of Arrival poster on airline graphic design" onerror="this.hidden=true">
+        </button>
 
-    </section>
+        <div class="case-text">
 
+          <h1 class="case-title">
+            Design of Arrival
+          </h1>
 
-    <!-- POSTER (click to enlarge) -->
+          <p class="case-intro">
+            An exhibition poster and motion graphic exploring design history through a
+            curated series of ten retro airline posters from 1950–70.
+          </p>
 
-    <section class="hero-poster">
+          <div class="info-row">
 
-      <button class="ph poster-trigger" id="posterTrigger" type="button" data-label="airlineposter.jpg" aria-label="Enlarge The Design of Arrival poster">
-        <img src="airlineposter.jpg" alt="The Design of Arrival poster on airline graphic design" onerror="this.hidden=true">
-      </button>
+            <div class="info-item">
+              <div class="info-label">Role</div>
+              <div class="info-value">Designer</div>
+            </div>
 
-    </section>
+            <div class="info-item">
+              <div class="info-label">Tools</div>
+              <div class="info-value">InDesign, After Effects</div>
+            </div>
 
+            <div class="info-item">
+              <div class="info-label">Course</div>
+              <div class="info-value">Typography II</div>
+            </div>
 
-    <!-- PROJECT INFO -->
+            <div class="info-item">
+              <div class="info-label">Timeline</div>
+              <div class="info-value">Fall 2026</div>
+            </div>
 
-    <section class="info-row">
+          </div>
 
-      <div class="info-item">
-        <div class="info-label">Course</div>
-        <div class="info-value">Typography II</div>
-      </div>
+        </div>
 
-      <div class="info-item">
-        <div class="info-label">Role</div>
-        <div class="info-value">Designer</div>
-      </div>
-
-      <div class="info-item">
-        <div class="info-label">Tools</div>
-        <div class="info-value">InDesign</div>
-      </div>
-
-      <div class="info-item">
-        <div class="info-label">Timeline</div>
-        <div class="info-value">Fall 2026</div>
       </div>
 
     </section>
@@ -558,15 +538,11 @@
       <h2>Creating Hierarchy</h2>
 
       <p>
-        One poster had to hold an entire exhibition: an expressive title, a
-        curatorial narrative, ten featured works with their credits, dates, and
-        captions, and the sources behind them.
-      </p>
-
-      <p>
-        The challenge was hierarchy. Each layer of typography needed its own role,
-        so the poster could draw someone in from a distance and guide them through
-        the details up close. Below are my type as image studies.
+        I established a clear typographic hierarchy to draw viewers in from a distance
+        and guide them through the details up close. This meant balancing an expressive
+        title and curatorial narrative with ten featured works, each accompanied by
+        credits, dates, and captions, alongside source references. <i>Below are my
+        type-as-image studies.</i>
       </p>
 
       <div class="scan-row">
@@ -602,19 +578,17 @@
       <div class="motion-grid">
 
         <div>
-          <div class="section-label">Motion Teaser</div>
-
-          <h2>Poster to Screen</h2>
+          <h2>Motion Teaser</h2>
 
           <p>
-            I carried the poster's typography and visual language into a short
-            vertical teaser for Instagram Stories, designed to draw people to the
-            exhibition.
+            I carried the poster's typography and visual language into a short vertical
+            teaser for social media, imagining how the exhibition might be promoted at
+            The Met.
           </p>
         </div>
 
         <div class="ph motion-video" data-label="airline.mp4">
-          <video src="airline.mp4" autoplay muted loop playsinline controls aria-label="The Design of Arrival motion teaser" onerror="this.hidden=true"></video>
+          <video src="airline.mp4" autoplay muted loop playsinline controls aria-label="Design of Arrival motion teaser" onerror="this.hidden=true"></video>
         </div>
 
       </div>
@@ -624,17 +598,18 @@
 
     <!-- RESEARCH & CURATION (posters run from earliest to latest) -->
 
-    <section class="section-wide">
+    <section class="section research">
 
       <div class="section-label">Research &amp; Curation</div>
 
       <h2>Ten Posters, One Story</h2>
 
       <p>
-        I researched the history of airline design and selected ten posters to carry
-        the exhibition's story. Long before travelers landed, these posters gave them
-        a first picture of the country ahead. Together, they form a visual language of
-        welcome for first-time travelers, newcomers, and locals returning home.
+        I explored the evolution of American air travel through advertising. Before
+        affordability and security reshaped flying, airline posters sold the experience
+        as much as the destination, promising elegance from the moment of booking. I
+        curated ten vintage posters capturing this era of aviation and its lasting
+        visual nostalgia.
       </p>
 
       <div class="artifacts">
@@ -645,7 +620,7 @@
           </div>
           <figcaption>
             <div class="artifact-title">Edward McKnight Kauffer</div>
-            <div class="mini-cap">Niagara Falls, c. 1950</div>
+            <div class="mini-cap">Niagara Falls, c.&nbsp;1950</div>
           </figcaption>
         </figure>
 
@@ -675,7 +650,7 @@
           </div>
           <figcaption>
             <div class="artifact-title">Jane Oliver</div>
-            <div class="mini-cap">New Orleans, c. 1960s</div>
+            <div class="mini-cap">New Orleans, c.&nbsp;1960s</div>
           </figcaption>
         </figure>
 
@@ -685,7 +660,7 @@
           </div>
           <figcaption>
             <div class="artifact-title">David Klein</div>
-            <div class="mini-cap">Portugal, c. 1960s</div>
+            <div class="mini-cap">Portugal, c.&nbsp;1960s</div>
           </figcaption>
         </figure>
 
@@ -695,7 +670,7 @@
           </div>
           <figcaption>
             <div class="artifact-title">David Klein</div>
-            <div class="mini-cap">Las Vegas, c. 1960s</div>
+            <div class="mini-cap">Las Vegas, c.&nbsp;1960s</div>
           </figcaption>
         </figure>
 
@@ -715,7 +690,7 @@
           </div>
           <figcaption>
             <div class="artifact-title">Paul Degen</div>
-            <div class="mini-cap">Puerto Rico, c. 1970</div>
+            <div class="mini-cap">Puerto Rico, c.&nbsp;1970</div>
           </figcaption>
         </figure>
 
@@ -725,7 +700,7 @@
           </div>
           <figcaption>
             <div class="artifact-title">Paul Degen</div>
-            <div class="mini-cap">Take Someone Along, c. 1970</div>
+            <div class="mini-cap">Take Someone Along, c.&nbsp;1970</div>
           </figcaption>
         </figure>
 
@@ -735,7 +710,7 @@
           </div>
           <figcaption>
             <div class="artifact-title">Unknown Artist</div>
-            <div class="mini-cap">Psychedelic Surfer, c. 1970s</div>
+            <div class="mini-cap">Psychedelic Surfer, c.&nbsp;1970s</div>
           </figcaption>
         </figure>
 
@@ -762,9 +737,9 @@
 
   <!-- POSTER VIEWER -->
 
-  <dialog class="viewer" id="viewer" aria-label="The Design of Arrival poster, enlarged">
+  <dialog class="viewer" id="viewer" aria-label="Design of Arrival poster, enlarged">
     <button class="viewer-close" id="viewerClose" type="button" aria-label="Close poster">✕</button>
-    <img src="airlineposter.jpg" alt="The Design of Arrival poster, enlarged">
+    <img src="airlineposter.jpg" alt="Design of Arrival poster, enlarged">
   </dialog>
 
 
