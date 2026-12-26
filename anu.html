@@ -469,17 +469,29 @@
     .comparison-check { color: var(--green); }
 
 
-    /* EXPERIENCE FLOW */
+    /* EXPERIENCE FLOW (drafts) */
 
-    .flow-row {
+    .flow-image { margin-top: 30px; }
+
+    .flow-image img { border-radius: 18px; }
+
+    .drafts {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 56px;
+      margin-top: 56px;
     }
 
-    .flow-proto { margin: 0; }
+    .draft-title {
+      margin: 0 0 16px;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
 
-    .flow-proto img { border-radius: 18px; }
+    .draft img { border-radius: 18px; }
 
     .mini-cap {
       margin-top: 8px;
@@ -489,10 +501,42 @@
       text-transform: uppercase;
     }
 
-    .flow-image img { border-radius: 18px; }
+
+    /* IMPACT METRICS */
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 30px;
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric-value {
+      margin-bottom: 12px;
+      font-family: var(--serif);
+      font-size: clamp(44px, 5.5vw, 64px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .metric-label {
+      margin-bottom: 4px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .metric-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
 
 
-    /* BRANDING & MARKETING MATERIALS (kept small on purpose) */
+    /* EXTRA WORK: BRANDING & MARKETING MATERIALS (kept small on purpose) */
+
+    .extra-section { padding-bottom: 150px; }
 
     .materials {
       max-width: 820px;
@@ -531,9 +575,7 @@
     }
 
 
-    /* IN THE MUSEUM + FINAL STATEMENT */
-
-    .museum-section { padding-bottom: 150px; }
+    /* IN THE MUSEUM */
 
     .museum-grid {
       display: grid;
@@ -547,23 +589,6 @@
       object-fit: cover;
       border-radius: 18px;
     }
-
-    .museum-statement {
-      max-width: 820px;
-      margin-top: 64px;
-    }
-
-    .museum-statement p {
-      max-width: none;
-      margin: 0;
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: clamp(28px, 3.6vw, 46px);
-      line-height: 1.12;
-      letter-spacing: -0.04em;
-    }
-
-    .museum-statement span { color: var(--red); }
 
 
     /* FOOTER */
@@ -626,16 +651,21 @@
         padding: 85px 20px 0;
       }
 
+      .flow-image img { border-radius: 12px; }
+      .drafts { gap: 40px; margin-top: 40px; }
+      .draft-title { font-size: 24px; }
+      .draft img { border-radius: 12px; }
+      .metrics { grid-template-columns: 1fr; gap: 32px; padding: 30px 0; }
+
       .materials { grid-template-columns: 1fr; gap: 28px; }
       .mat-group.postcards,
       .mat-group.bingo { grid-column: auto; }
       .mat-grid,
       .mat-group.bingo .mat-grid { grid-template-columns: repeat(2, 1fr); }
       .context-grid { grid-template-columns: 1fr; gap: 32px; }
-      .museum-section { padding-bottom: 110px; }
+      .extra-section { padding-bottom: 110px; }
       .museum-grid { gap: 10px; }
       .museum-grid img { border-radius: 12px; }
-      .museum-statement { margin-top: 40px; }
 
       .comparison-header,
       .comparison-row {
@@ -847,32 +877,92 @@
 
     <section class="section-wide">
 
-      <div class="section-label">Figma Drafts, Prototyping and Experience Flow</div>
+      <div class="section-label">Experience Flow</div>
 
-      <div class="flow-row">
+      <div class="flow-image">
+        <img
+          src="flow.jpeg"
+          alt="Flow chart mapping the ANU Museum Digital Companion experience"
+        >
+      </div>
 
-        <div class="flow-image">
-          <img
-            src="flow.jpeg"
-            alt="Flow chart mapping the ANU Museum Digital Companion experience"
-          >
+      <div class="drafts">
+
+        <div class="draft">
+          <h3 class="draft-title">Draft 1</h3>
+          <img src="draft1.jpg" alt="First draft of the ANU Quest experience">
         </div>
 
-        <figure class="flow-proto">
-          <img src="appdrafts.jpg" alt="Figma drafts for the ANU Museum Digital Companion">
-          <figcaption class="mini-cap">Figma Drafts</figcaption>
-        </figure>
+        <div class="draft">
+          <h3 class="draft-title">Draft 2</h3>
+          <img src="draft2.jpg" alt="Second draft of the ANU Quest experience">
+        </div>
 
       </div>
 
     </section>
 
 
-    <!-- BRANDING & MARKETING MATERIALS -->
+    <!-- IMPACT METRICS -->
 
     <section class="section-wide">
 
-      <div class="section-label">Branding &amp; Marketing Materials</div>
+      <div class="section-label">Impact</div>
+
+      <div class="metrics">
+
+        <!-- Confirm the 30% figure before publishing -->
+        <div class="metric">
+          <div class="metric-value">30%</div>
+          <div class="metric-label">Increase in engagement</div>
+          <div class="metric-note">Turning passive viewing into active, hands-on discovery.</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-value">4,000</div>
+          <div class="metric-label">Years of Jewish history</div>
+          <div class="metric-note">Four millennia of stories, distilled into missions families can explore together.</div>
+        </div>
+
+        <!-- Confirm the language count before publishing -->
+        <div class="metric">
+          <div class="metric-value">15</div>
+          <div class="metric-label">Languages</div>
+          <div class="metric-note">Opening the museum’s stories to families from around the world.</div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- IN THE MUSEUM -->
+
+    <section class="section-wide">
+
+      <div class="section-label">In the Museum</div>
+
+      <div class="museum-grid">
+        <img src="scene1.jpeg" alt="ANU museum space">
+        <img src="anu1.jpeg" alt="ANU Museum Digital Companion in use">
+        <img src="scene2.jpeg" alt="ANU museum space">
+        <img src="insideanu.jpg" alt="Inside the ANU Museum">
+      </div>
+
+    </section>
+
+
+    <!-- EXTRA WORK: BRANDING & MARKETING MATERIALS -->
+
+    <section class="section-wide extra-section">
+
+      <div class="section-label">Extra Work: Branding &amp; Marketing</div>
+
+      <h2>Beyond the Screen</h2>
+
+      <p>
+        Alongside the digital experience, I designed a postcard set and bingo cards for the museum.
+      </p>
 
       <div class="materials">
 
@@ -915,25 +1005,6 @@
         </div>
 
       </div>
-
-    </section>
-
-    
-
-    <!-- IN THE MUSEUM + FINAL STATEMENT -->
-
-    <section class="section-wide museum-section">
-
-      <div class="section-label">In the Museum</div>
-
-      <div class="museum-grid">
-        <img src="scene1.jpeg" alt="ANU museum space">
-        <img src="anu1.jpeg" alt="ANU Museum Digital Companion in use">
-        <img src="scene2.jpeg" alt="ANU museum space">
-        <img src="insideanu.jpg" alt="Inside the ANU Museum">
-      </div>
-
-    
 
     </section>
 
