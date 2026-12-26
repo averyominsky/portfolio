@@ -160,19 +160,32 @@
       grid-area: phone;
     }
 
+    /* Live site: laid out at real phone width (390px), then scaled down by
+       the script at the bottom. The top gap keeps it clear of the camera. */
+    .live-site {
+      position: absolute;
+      top: 34px;
+      left: 0;
+      width: 390px;
+      border: 0;
+      background: #fff;
+      transform-origin: top left;
+    }
+
+    /* Video: only shown on phones */
     .phone-trigger {
-      display: block;
+      display: none;
+      width: 100%;
+      height: 100%;
       padding: 0;
       border: 0;
       background: none;
       cursor: pointer;
-      transition: transform .3s ease;
     }
 
-    .phone-trigger:hover,
-    .phone-trigger:focus-visible { transform: translateY(-4px); }
+    .phone-trigger:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; border-radius: 27px; }
 
-    .phone-trigger:focus-visible { outline: 2px solid var(--red); outline-offset: 10px; border-radius: 44px; }
+    .hint-video { display: none; }
 
     .phone-frame {
       position: relative;
@@ -256,6 +269,32 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       opacity: 0.4;
+    }
+
+    /* Clear label under the phone when it shows the live site */
+    .hint-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 24px;
+      padding: 9px 16px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      opacity: 1;
+    }
+
+    .hint-live::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
     }
 
     /* Quiet link to the live site (under the intro) */
@@ -630,6 +669,10 @@
         grid-template-areas: "text" "phone";
         gap: 44px;
       }
+      .live-site,
+      .hint-live { display: none; }
+      .phone-trigger,
+      .hint-video { display: block; }
       .phone-frame { height: 460px; border-radius: 32px; }
       .phone-screen,
       .phone-screen::after { border-radius: 27px; }
@@ -762,17 +805,31 @@
 
         <div class="phone-demo">
           <div class="phone-stage">
-            <button class="phone-trigger" id="phoneTrigger" type="button" aria-label="Play the app video full screen">
-              <div class="phone-frame">
-                <div class="phone-screen">
+            <div class="phone-frame">
+              <div class="phone-screen" id="phoneScreen">
+
+                <!-- Computers and tablets: the live site -->
+                <iframe
+                  class="live-site"
+                  id="liveSite"
+                  src="https://averyominsky.github.io/anuwebsite-game/"
+                  title="ANU Quest, live website"
+                  loading="lazy"
+                  allow="camera"
+                ></iframe>
+
+                <!-- Phones: the video, tap for full screen -->
+                <button class="phone-trigger" id="phoneTrigger" type="button" aria-label="Play the app video full screen">
                   <video autoplay muted loop playsinline preload="auto">
                     <source src="anumobileapp.mp4" type="video/mp4">
                   </video>
-                </div>
+                </button>
+
               </div>
-            </button>
+            </div>
           </div>
-          <div class="phone-hint">Tap to view full screen</div>
+          <div class="phone-hint hint-live">Interact with the live site here!</div>
+          <div class="phone-hint hint-video">Tap to view full screen</div>
         </div>
 
       </div>
@@ -928,7 +985,8 @@
         </div>
 
         <div class="draft">
- <div class="section-label">Draft 2</div>          <img src="draft2.jpg" alt="Second draft of the ANU Quest experience">
+          <div class="section-label">Draft 2</div>
+          <img src="draft2.jpg" alt="Second draft of the ANU Quest experience">
         </div>
 
       </div>
@@ -944,9 +1002,8 @@
 
       <div class="museum-grid">
         <img src="scene1.jpeg" alt="ANU museum space">
-       <img src="scene2.jpeg" alt="ANU museum space">
+        <img src="scene2.jpeg" alt="ANU museum space">
         <img src="anu1.jpeg" alt="ANU Museum Digital Companion in use">
-        
         <img src="insideanu.jpg" alt="Inside the ANU Museum">
       </div>
 
@@ -1034,6 +1091,20 @@
 
 
   <script>
+    // Fit the live site to the phone screen, whatever size the phone is
+    const phoneScreen = document.getElementById('phoneScreen');
+    const liveSite = document.getElementById('liveSite');
+
+    function fitLiveSite(){
+      const scale = phoneScreen.clientWidth / 390;
+      liveSite.style.transform = `scale(${scale})`;
+      liveSite.style.height = `${(phoneScreen.clientHeight - 34) / scale}px`;
+    }
+
+    fitLiveSite();
+    window.addEventListener('resize', fitLiveSite);
+
+
     const trigger = document.getElementById('phoneTrigger');
     const viewer = document.getElementById('viewer');
     const viewerVideo = document.getElementById('viewerVideo');
