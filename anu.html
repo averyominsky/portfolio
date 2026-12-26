@@ -528,22 +528,20 @@
 
     /* EXPERIENCE FLOW (drafts) */
 
+    /* flow chart and drafts share one narrower, centered column */
+    .flow-section { max-width: 996px; }
+
     .flow-image { margin-top: 14px; }
 
     .flow-image img { border-radius: 18px; }
 
-    /* Side by side, a little wider than the page column.
+    /* Side by side, the same width as the flow chart.
        The script at the bottom sets each width so both images are the same height. */
     .drafts {
-      position: relative;
-      left: 50%;
-      transform: translateX(-50%);
-      width: max(100%, calc(100vw - 120px));
-      max-width: 1310px;
       display: flex;
       align-items: flex-end;
-      gap: 14px;
-      margin-top: 56px;
+      gap: 12px;
+      margin-top: 32px;
     }
 
     .draft {
@@ -757,14 +755,8 @@
 
       .flow-image img { border-radius: 12px; }
       /* stacked on phones, where side by side would be too small to read */
-      .drafts {
-        left: 0;
-        transform: none;
-        width: 100%;
-        display: block;
-        margin-top: 40px;
-      }
-      .draft + .draft { margin-top: 40px; }
+      .drafts { display: block; margin-top: 30px; }
+      .draft + .draft { margin-top: 30px; }
       .draft-title { font-size: 24px; }
       .draft img { border-radius: 12px; }
       .impact-section { padding-top: 25px; }
@@ -1054,7 +1046,7 @@
 
     <!-- EXPERIENCE FLOW -->
 
-    <section class="section-wide">
+    <section class="section-wide flow-section">
 
       <div class="section-label">Experience Flow</div>
 
