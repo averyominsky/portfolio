@@ -463,6 +463,23 @@
     .context-image img { border-radius: 18px; }
 
 
+    /* RESEARCH (image on the left, competitor analysis on the right) */
+
+    .research-grid {
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max(100%, calc(100vw - 120px));
+      max-width: 1160px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.025fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .research-image img { border-radius: 18px; }
+
+
     /* COMPETITOR COMPARISON */
 
     .comparison-wrapper {
@@ -629,6 +646,44 @@
     }
 
 
+    /* KEY FEATURES */
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 14px;
+    }
+
+    .feature-title {
+      margin-bottom: 8px;
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .feature-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .feature-screen {
+      margin-bottom: 20px;
+      padding: 4px;
+      background: #171717;
+      border-radius: 28px;
+      box-shadow: 0 14px 30px rgba(28,18,16,0.14);
+    }
+
+    .feature-screen img {
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 24px;
+    }
+
+
     /* IN THE MUSEUM */
 
     .museum-grid {
@@ -720,8 +775,13 @@
       .mat-group.bingo { grid-column: auto; }
       .mat-grid,
       .mat-group.bingo .mat-grid { grid-template-columns: repeat(2, 1fr); }
-      .context-grid { grid-template-columns: 1fr; gap: 32px; }
+      .context-grid,
+      .research-grid { grid-template-columns: 1fr; gap: 32px; }
+      .research-grid { left: 0; transform: none; width: 100%; }
+      .research-image img { border-radius: 12px; }
       .extra-section { padding-bottom: 110px; }
+      .features { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+      .feature-title { font-size: 20px; }
       .museum-grid { gap: 10px; }
       .museum-grid img { border-radius: 12px; }
 
@@ -915,63 +975,76 @@
 
     <!-- COMPETITOR ANALYSIS -->
 
-    <section class="section">
+    <section class="section-wide">
 
-      <div class="section-label">Research</div>
+      <div class="research-grid">
 
-      <h2>Competitor Analysis</h2>
-
-      <p>
-      I analyzed GooseChase, a mobile scavenger hunt app that uses interactive activities to encourage exploration. While its format offered a useful starting point, it lacked the museum-specific content and family-focused learning experience needed to help ANU visitors engage with exhibits and connect them to their own identities. </p>
-
-      <div class="comparison-wrapper">
-
-        <div class="comparison-header">
-          <div>Features</div>
-          <div>GooseChase</div>
-          <div>ANU Quest</div>
+        <div class="research-image">
+          <img src="anucoverfinal.jpg" alt="ANU Quest cover">
         </div>
 
-        <div class="comparison-row">
-          <div>Built specifically for ANU</div>
-          <div class="comparison-x" aria-label="No">×</div>
-          <div class="comparison-check" aria-label="Yes">✓</div>
-        </div>
+        <div class="research-text">
 
-        <div class="comparison-row">
-          <div>Designed for family learning</div>
-          <div class="comparison-x" aria-label="No">×</div>
-          <div class="comparison-check" aria-label="Yes">✓</div>
-        </div>
+          <div class="section-label">Research</div>
 
-        <div class="comparison-row">
-          <div>Connects heritage + identity</div>
-          <div class="comparison-x" aria-label="No">×</div>
-          <div class="comparison-check" aria-label="Yes">✓</div>
-        </div>
+          <h2>Competitor Analysis</h2>
 
-        <div class="comparison-row">
-          <div>Built around ANU objects</div>
-          <div class="comparison-x" aria-label="No">×</div>
-          <div class="comparison-check" aria-label="Yes">✓</div>
-        </div>
+          <p>
+            I analyzed GooseChase, a mobile scavenger hunt app that uses interactive activities to encourage exploration. While its format offered a useful starting point, it lacked the museum-specific content and family-focused learning experience needed to help ANU visitors engage with exhibits and connect them to their own identities.
+          </p>
 
-        <div class="comparison-row">
-          <div>Encourages family discussion</div>
-          <div class="comparison-x" aria-label="No">×</div>
-          <div class="comparison-check" aria-label="Yes">✓</div>
-        </div>
+          <div class="comparison-wrapper">
 
-        <div class="comparison-row">
-          <div>Self-guided exploration</div>
-          <div class="comparison-check" aria-label="Yes">✓</div>
-          <div class="comparison-check" aria-label="Yes">✓</div>
-        </div>
+            <div class="comparison-header">
+              <div>Features</div>
+              <div>GooseChase</div>
+              <div>ANU Quest</div>
+            </div>
 
-        <div class="comparison-row">
-          <div>Missions &amp; challenges</div>
-          <div class="comparison-check" aria-label="Yes">✓</div>
-          <div class="comparison-check" aria-label="Yes">✓</div>
+            <div class="comparison-row">
+              <div>Built specifically for ANU</div>
+              <div class="comparison-x" aria-label="No">×</div>
+              <div class="comparison-check" aria-label="Yes">✓</div>
+            </div>
+
+            <div class="comparison-row">
+              <div>Designed for family learning</div>
+              <div class="comparison-x" aria-label="No">×</div>
+              <div class="comparison-check" aria-label="Yes">✓</div>
+            </div>
+
+            <div class="comparison-row">
+              <div>Connects heritage + identity</div>
+              <div class="comparison-x" aria-label="No">×</div>
+              <div class="comparison-check" aria-label="Yes">✓</div>
+            </div>
+
+            <div class="comparison-row">
+              <div>Built around ANU objects</div>
+              <div class="comparison-x" aria-label="No">×</div>
+              <div class="comparison-check" aria-label="Yes">✓</div>
+            </div>
+
+            <div class="comparison-row">
+              <div>Encourages family discussion</div>
+              <div class="comparison-x" aria-label="No">×</div>
+              <div class="comparison-check" aria-label="Yes">✓</div>
+            </div>
+
+            <div class="comparison-row">
+              <div>Self-guided exploration</div>
+              <div class="comparison-check" aria-label="Yes">✓</div>
+              <div class="comparison-check" aria-label="Yes">✓</div>
+            </div>
+
+            <div class="comparison-row">
+              <div>Missions &amp; challenges</div>
+              <div class="comparison-check" aria-label="Yes">✓</div>
+              <div class="comparison-check" aria-label="Yes">✓</div>
+            </div>
+
+          </div>
+
         </div>
 
       </div>
@@ -1002,6 +1075,51 @@
         <div class="draft">
           <div class="section-label">Figma Refinements</div>
           <img src="draft2.jpg" alt="Second draft of the ANU Quest experience">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- KEY FEATURES -->
+
+    <section class="section-wide">
+
+      <div class="section-label">Key Features</div>
+
+      <div class="features">
+
+        <div class="feature">
+          <div class="feature-screen">
+            <img src="feature-missions.jpg" alt="9 Artwork Missions screen">
+          </div>
+          <div class="feature-title">9 Artwork Missions</div>
+          <div class="feature-note">Each mission centers on a work in the museum’s collection.</div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-screen">
+            <img src="feature-gallery.jpg" alt="Gallery screen">
+          </div>
+          <div class="feature-title">Gallery</div>
+          <div class="feature-note">Collects what families make and discover along the way.</div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-screen">
+            <img src="feature-reflection.jpg" alt="AI Personal Reflection screen">
+          </div>
+          <div class="feature-title">AI Personal Reflection</div>
+          <div class="feature-note">Turns a family’s responses into a reflection on their identity.</div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-screen">
+            <img src="feature-photobooth.jpg" alt="Photobooth screen">
+          </div>
+          <div class="feature-title">Photobooth</div>
+          <div class="feature-note">Families take a photo to remember their visit.</div>
         </div>
 
       </div>
