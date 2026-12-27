@@ -932,12 +932,45 @@ a {
 
 
 /* =========================
+   BACK TO TOP
+========================= */
+
+.to-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  margin: 90px auto 60px;
+
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  color: var(--ink);
+
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.to-top svg {
+  width: 18px;
+  height: 18px;
+}
+
+.to-top:hover,
+.to-top:focus-visible {
+  color: var(--red);
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+
+
+/* =========================
    FOOTER
 ========================= */
 
 footer {
-  margin-top: 115px;
-
   padding: 30px 28px;
 
   border-top: 1px solid var(--line);
@@ -1044,9 +1077,11 @@ footer {
     aspect-ratio: 3 / 2;
   }
 
-  footer {
-    margin-top: 85px;
+  .to-top {
+    margin-top: 65px;
+  }
 
+  footer {
     flex-direction: column;
     align-items: flex-start;
 
@@ -1484,6 +1519,16 @@ Character System
 
 
 </main>
+
+
+
+<!-- =========================
+     BACK TO TOP
+========================= -->
+
+<a class="to-top" href="#top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</a>
 
 
 

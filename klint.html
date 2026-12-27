@@ -371,6 +371,34 @@
     .photo-grid .span-2 { grid-column: span 2; }
 
 
+    /* BACK TO TOP */
+
+    .to-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      margin: 90px auto 60px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      transition: color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .to-top svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .to-top:hover,
+    .to-top:focus-visible {
+      color: var(--red);
+      border-color: var(--red);
+      transform: translateY(-3px);
+    }
+
+
     /* FOOTER */
 
     footer {
@@ -445,6 +473,8 @@
       .photo-grid.three,
       .photo-grid.two { grid-template-columns: 1fr; }
       .photo-grid .span-2 { grid-column: span 1; }
+
+      .to-top { margin-top: 65px; }
 
       footer {
         flex-direction: column;
@@ -597,7 +627,8 @@
           <h2>Analog Collage</h2>
 
           <p>
-Rather than establishing a fixed message from the start, I let the imagery guide the concept. Working with collage gave me the freedom to experiment with form. I began with large-scale marker posters, cutting prints of af Klint’s artwork into the shapes of the swans. After digitizing the compositions, I used InDesign sketches to explore typography. During refinement, I focused on strengthening the contrast between the two posters, creating immersive typography, and establishing visual hierarchy.</p>
+            Rather than establishing a fixed message from the start, I let the imagery guide the concept. Working with collage gave me the freedom to experiment with form. I began with large-scale marker posters, cutting prints of af Klint’s artwork into the shapes of the swans. After digitizing the compositions, I used InDesign sketches to explore typography. During refinement, I focused on strengthening the contrast between the two posters, creating immersive typography, and establishing visual hierarchy.
+          </p>
         </div>
 
       </div>
@@ -619,22 +650,19 @@ Rather than establishing a fixed message from the start, I let the imagery guide
       <div class="section-label">Mockup</div>
 
       <figure class="fig" style="--mw:1100px; margin-top:18px">
-        <img src="hilmaafklint/mockup.jpg"Mockup of the Somatic and Esoteric posters as large banners on a museum facade">
+        <img src="hilmaafklint/mockup.jpg" alt="Mockup of the Somatic and Esoteric posters as large banners on a museum facade">
       </figure>
 
     </section>
 
-
-
-  
-
-    <section class="section">
-    </section>
-
-
-    
-
   </main>
+
+
+  <!-- BACK TO TOP -->
+
+  <a class="to-top" href="#top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </a>
 
 
   <!-- FOOTER -->

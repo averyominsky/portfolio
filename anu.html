@@ -605,7 +605,7 @@
 
     /* EXTRA WORK: BRANDING & MARKETING MATERIALS (kept small on purpose) */
 
-    .extra-section { padding-bottom: 150px; }
+    .extra-section { padding-bottom: 90px; }
 
     .materials {
       max-width: 960px;
@@ -698,6 +698,34 @@
     }
 
 
+    /* BACK TO TOP */
+
+    .to-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 60px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      transition: color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .to-top svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .to-top:hover,
+    .to-top:focus-visible {
+      color: var(--red);
+      border-color: var(--red);
+      transform: translateY(-3px);
+    }
+
+
     /* FOOTER */
 
     footer {
@@ -771,7 +799,7 @@
       .research-grid { grid-template-columns: 1fr; gap: 32px; }
       .research-grid { left: 0; transform: none; width: 100%; }
       .research-image img { border-radius: 12px; }
-      .extra-section { padding-bottom: 110px; }
+      .extra-section { padding-bottom: 65px; }
       .features { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
       .feature-title { font-size: 20px; }
       .museum-grid { gap: 10px; }
@@ -1191,6 +1219,13 @@
     </section>
 
   </main>
+
+
+  <!-- BACK TO TOP -->
+
+  <a class="to-top" href="#top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </a>
 
 
   <!-- FOOTER -->
