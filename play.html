@@ -15,6 +15,7 @@
 :root{--bg:#fffdfc;--ink:#1c1210;--muted:#8a7a76;--line:#efe3e0;--red:#c8351f;--red-deep:#9c2416;--red-tint:#fbe2dd;--serif:'Fraunces',serif;--sans:'DM Sans',sans-serif;--radius:16px;
   --side:clamp(300px,30vw,440px); /* width left for the one column of artwork when the side panel is open */
   --show-w:clamp(540px,50vw,900px); /* width of everything inside the panel; smaller = more white space around it */
+  --hover:.9s cubic-bezier(.2,.8,.2,1); /* how slowly images rise and settle on hover */
   --art-h:clamp(280px,52vh,600px); /* tallest the main artwork gets in the panel */
   --art-shadow:0 18px 34px -14px rgba(28,18,16,.24)} /* soft shadow under artwork in the panel */
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
@@ -57,14 +58,13 @@ a{text-decoration:none;color:inherit}
 @media(max-width:560px){.play-grid{--cols:1}}
 
 /* CARD */
-.card{display:block;width:100%;position:relative;cursor:pointer;margin-bottom:32px;animation:floatCard var(--float-dur,5s) ease-in-out var(--float-delay,0s) infinite alternate;transition:transform .3s;will-change:transform}
+.card{display:block;width:100%;position:relative;cursor:pointer;margin-bottom:32px;animation:floatCard var(--float-dur,5s) ease-in-out var(--float-delay,0s) infinite alternate;will-change:transform}
 @keyframes floatCard{from{transform:translateY(0) rotate(var(--rot-a,-.35deg))}to{transform:translateY(var(--float-y,-12px)) rotate(var(--rot-b,.35deg))}}
-.card:hover{animation-play-state:paused;transform:translateY(-6px) rotate(0) !important}
-.card-inner{border-radius:var(--radius);border:1px solid var(--line);background:var(--red-tint);overflow:hidden;position:relative;box-shadow:0 6px 20px rgba(28,18,16,.06);transition:box-shadow .3s,border-color .25s}
+.card:hover{animation-play-state:paused}
+.card-inner{border-radius:var(--radius);border:1px solid var(--line);background:var(--red-tint);overflow:hidden;position:relative;box-shadow:0 6px 20px rgba(28,18,16,.06);transition:transform var(--hover),box-shadow var(--hover),border-color .25s}
 .card:hover .card-inner{box-shadow:0 20px 44px rgba(28,18,16,.14)}
 .card.sel .card-inner{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
-.card-inner img{display:block;width:100%;height:auto;transition:transform .4s cubic-bezier(.23,1,.32,1)}
-.card:hover .card-inner img{transform:scale(1.03)}
+.card-inner img{display:block;width:100%;height:auto}
 .video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 .card-caption{padding:14px 2px 0}
 .card-title{font-family:var(--serif);font-weight:500;font-size:16.5px;line-height:1.35;margin-bottom:4px}
@@ -125,8 +125,15 @@ a{text-decoration:none;color:inherit}
 .desc{margin-top:14px;font-size:15.5px;line-height:1.75;color:var(--muted);max-width:640px}
 .desc:empty{display:none}
 .photos{margin-top:30px;columns:2;column-gap:20px}
-.photos>*{break-inside:avoid;margin-bottom:20px;border-radius:14px;border:1px solid var(--line);overflow:hidden;box-shadow:var(--art-shadow)}
+.photos>*{width:var(--photo-w,100%);break-inside:avoid;margin-bottom:20px;border-radius:14px;border:1px solid var(--line);overflow:hidden;box-shadow:var(--art-shadow)}
 .photos img{display:block;width:100%;height:auto;cursor:zoom-in}
+/* HOVER: images rise slowly and lean a little toward the cursor (the lean, --rx and --ry, is set in the script under HOVER) */
+.main img,.photos>:not(.drop){transition:transform var(--hover),box-shadow var(--hover)}
+.main img,.photos>:not(.drop),.card-inner{transform:perspective(1100px) translateY(0) rotateX(0deg) rotateY(0deg) scale(1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .main img:hover,.photos>:not(.drop):hover{transform:perspective(1100px) translateY(-2px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.02);box-shadow:0 30px 50px -18px rgba(28,18,16,.32)}
+  .card:hover .card-inner{transform:perspective(1100px) translateY(-7px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.01)}
+}
 .drop{aspect-ratio:4/5;border:1.5px dashed var(--muted) !important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;text-align:center;transition:.2s}
 .drop:hover,.drop.over{border-color:var(--red) !important;color:var(--red);background:var(--red-tint)}
 .drop b{font-size:24px;font-weight:400}
@@ -156,7 +163,6 @@ body.panel-open .grid-stage{margin:0;max-width:none;width:var(--side);padding:20
 .card[data-magazine] .card-inner{overflow:visible;border:0;border-radius:2px 5px 5px 2px;background:#fff;box-shadow:1px 1px 0 #fff,2px 2px 0 #ddd2ce,3px 3px 0 #fff,4px 4px 0 #ddd2ce,5px 5px 0 #fff,6px 6px 0 #d6cac6,0 26px 40px -12px rgba(28,18,16,.32)}
 .card[data-magazine]:hover .card-inner{box-shadow:1px 1px 0 #fff,2px 2px 0 #ddd2ce,3px 3px 0 #fff,4px 4px 0 #ddd2ce,5px 5px 0 #fff,6px 6px 0 #d6cac6,0 40px 56px -14px rgba(28,18,16,.4)}
 .card[data-magazine] .card-inner img{border-radius:inherit}
-.card[data-magazine]:hover .card-inner img{transform:none}
 .card[data-magazine] .card-inner::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(28,18,16,.22),rgba(255,255,255,.28) 1.6%,rgba(28,18,16,.13) 3.4%,transparent 8%)}
 .card[data-magazine] .card-caption{padding-top:22px}
 
@@ -297,6 +303,7 @@ body.mag-open{overflow:hidden}
       - data-videos = comma-separated video files, shown under the description (e.g. data-videos="airline.mp4")
       - data-pdf = a PDF file shown in an embedded viewer in the panel (the card's first image is its thumbnail), e.g. data-pdf="bookjacket.jpg"
       - data-photo-cols = how many columns the extra photos use (default 2). Use 1 for wide spreads so they show full width.
+      - data-photo-width = shrink the extra photos, e.g. data-photo-width="60%" (default is full width)
       - data-photos = comma-separated extra files (angles, context shots), e.g. data-photos="shoe-angle.jpg, shoe-studio.jpg"
       - data-pair = show the card's first two images side by side at the top of the panel (any others go underneath)
       - data-magazine = open this card as a big flippable magazine instead of the side panel. Its pages are the card's image (the cover), then data-photos in order.
@@ -322,7 +329,7 @@ body.mag-open{overflow:hidden}
         <div class="card-caption"><p class="card-title">Printmaking</p><p class="card-sub">Monotype and etching prints</p></div>
       </div>
 
-      <div class="card" data-pair style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
+      <div class="card" data-pair data-photos="shoe1.jpg, shoe2.jpg" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
         <div class="card-inner fade-card" style="--d:-2.5s">
           <img src="shoe2.jpeg" alt="Shoe">
           <img src="shoe1.jpeg" alt="Shoe 2">
@@ -339,7 +346,7 @@ body.mag-open{overflow:hidden}
       </div>
 
 
-      <div class="card" data-pair data-photos="comic.jpg" data-photo-cols="1" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
+      <div class="card" data-pair data-photos="comic.jpg" data-photo-cols="1" data-photo-width="60%" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
         <div class="card-inner fade-card" style="--d:-7.5s">
           <img src="comic2.png" alt="Comic 2">
           <img src="comic3.png" alt="Comic 3">
@@ -423,6 +430,7 @@ function readCard(card){
     videos:card.dataset.videos?card.dataset.videos.split(",").map(s=>s.trim()).filter(Boolean):[],
     pdf:card.dataset.pdf||"",
     pair:"pair" in card.dataset,
+    photoWidth:card.dataset.photoWidth||"100%",
     photoCols:card.dataset.photoCols||"",
     main:imgs.length&&!vid?imgs[0].getAttribute("src"):null,
     extra:[...imgs.slice(vid?0:1).map(i=>i.getAttribute("src")),...(card.dataset.photos?card.dataset.photos.split(",").map(s=>s.trim()).filter(Boolean):[])]
@@ -454,6 +462,7 @@ function render(){
   }
   pPhotos.innerHTML="";
   pPhotos.style.columns=d.photoCols;
+  pPhotos.style.setProperty("--photo-w",d.photoWidth);
   d.extra.forEach(s=>addPhoto(s));
   if(EDIT){
     const drop=document.createElement("div");drop.className="drop";drop.innerHTML="<b>+</b>Add photo";
@@ -578,6 +587,16 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){if(lightbox.classList.contains("active"))lightbox.classList.remove("active");else closePanel();return}
   if(!panel.classList.contains("on")||lightbox.classList.contains("active"))return;
   if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);
+});
+
+/* ── HOVER ── images lean toward the cursor; LEAN is the most they tilt, in degrees (0 turns it off) */
+const LEAN=2.5;
+document.addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse"||still.matches||!e.target.closest)return;
+  const over=e.target.closest(".main img,.photos>:not(.drop),.card");if(!over)return;
+  const el=over.classList.contains("card")?over.querySelector(".card-inner"):over,r=el.getBoundingClientRect();
+  const x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))-.5,y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))-.5;
+  el.style.setProperty("--ry",(-x*2*LEAN).toFixed(2)+"deg");el.style.setProperty("--rx",(y*2*LEAN).toFixed(2)+"deg");
 });
 
 /* ── MAGAZINE VIEWER ──
