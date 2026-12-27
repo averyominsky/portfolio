@@ -14,7 +14,8 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#fffdfc;--ink:#1c1210;--muted:#8a7a76;--line:#efe3e0;--red:#c8351f;--red-deep:#9c2416;--red-tint:#fbe2dd;--serif:'Fraunces',serif;--sans:'DM Sans',sans-serif;--radius:16px;
   --side:clamp(300px,30vw,440px); /* width left for the one column of artwork when the side panel is open */
-  --art-h:clamp(340px,70vh,780px); /* tallest the main artwork gets in the panel */
+  --show-w:clamp(540px,50vw,900px); /* width of everything inside the panel; smaller = more white space around it */
+  --art-h:clamp(280px,52vh,600px); /* tallest the main artwork gets in the panel */
   --art-shadow:0 18px 34px -14px rgba(28,18,16,.24)} /* soft shadow under artwork in the panel */
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
@@ -110,13 +111,14 @@ a{text-decoration:none;color:inherit}
 .pbar{display:flex;justify-content:flex-end;gap:6px;padding:14px 22px}
 .pbar button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;font-size:15px;transition:.2s}
 .pbar button:hover{background:var(--red);color:#fff;border-color:var(--red)}
-.pbody{overflow-y:auto;overscroll-behavior:contain;padding:4px 24px 40px}
+.pbody{overflow-y:auto;overscroll-behavior:contain;padding:28px 40px 72px}
+.pbody>.top,.pbody>.pdfview,.pbody>.photos{width:min(100%,var(--show-w));margin-left:auto;margin-right:auto}
 .main{display:flex}
 .main img,.main video{display:block;width:auto;height:auto;max-width:100%;max-height:var(--art-h);border-radius:14px;cursor:zoom-in;box-shadow:var(--art-shadow)}
 .main video{cursor:default}
 /* two images side by side at the same height (cards with data-pair) */
 .main.pair{gap:14px;align-items:flex-start}
-.main.pair,.main.pair+.info,.pbody:has(.pair) .photos{max-width:calc(var(--art-h)*var(--ratio,1.4) + 14px)} /* keeps the pair no taller than --art-h, with the photo below lined up to it */
+.pbody:has(.pair)>*{max-width:calc(var(--art-h)*var(--ratio,1.4) + 14px)} /* keeps the pair no taller than --art-h, with the photo below lined up to it */
 .main.pair img{flex:1 1 0;min-width:0;max-height:none}
 .ptitle{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.15;margin-top:22px}
 .medium{margin-top:8px;font-size:18px;color:var(--muted)}
@@ -135,7 +137,7 @@ body.panel-open .grid-stage{margin:0;max-width:none;width:var(--side);padding:20
   .panel{width:100%}
   body.panel-open{overflow:hidden}
   body.panel-open .play-header,body.panel-open .grid-stage{max-width:none;width:auto}
-  .pbody{padding:4px 20px 40px}
+  .pbody{padding:16px 30px 56px}
 }
 
 /* small touches for the transitions (the main ones are in the script, under TRANSITIONS) */
@@ -320,7 +322,7 @@ body.mag-open{overflow:hidden}
         <div class="card-caption"><p class="card-title">Printmaking</p><p class="card-sub">Monotype and etching prints</p></div>
       </div>
 
-      <div class="card" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
+      <div class="card" data-pair style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
         <div class="card-inner fade-card" style="--d:-2.5s">
           <img src="shoe2.jpeg" alt="Shoe">
           <img src="shoe1.jpeg" alt="Shoe 2">
