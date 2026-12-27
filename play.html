@@ -12,7 +12,10 @@
 <meta property="og:description" content="Communication Design student exploring UI/UX, art, and technology.">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fffdfc;--ink:#1c1210;--muted:#8a7a76;--line:#efe3e0;--red:#c8351f;--red-deep:#9c2416;--red-tint:#fbe2dd;--serif:'Fraunces',serif;--sans:'DM Sans',sans-serif;--radius:16px}
+:root{--bg:#fffdfc;--ink:#1c1210;--muted:#8a7a76;--line:#efe3e0;--red:#c8351f;--red-deep:#9c2416;--red-tint:#fbe2dd;--serif:'Fraunces',serif;--sans:'DM Sans',sans-serif;--radius:16px;
+  --side:clamp(300px,30vw,440px); /* width left for the one column of artwork when the side panel is open */
+  --art-h:clamp(340px,70vh,780px); /* tallest the main artwork gets in the panel */
+  --art-shadow:0 18px 34px -14px rgba(28,18,16,.24)} /* soft shadow under artwork in the panel */
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -42,7 +45,6 @@ a{text-decoration:none;color:inherit}
 /* HEADER + GRID */
 .play-header{max-width:1360px;margin:0 auto;padding:64px 40px 40px;animation:fadeUp .7s ease both}
 .play-title{font-family:var(--serif);font-optical-sizing:auto;font-weight:500;font-size:clamp(32px,6vw,56px);line-height:1.1;margin:0 0 18px}
-.play-title em{font-style:italic;color:var(--red)}
 .play-desc{max-width:480px;font-size:15.5px;line-height:1.75;color:var(--muted)}
 .grid-stage{max-width:1360px;margin:0 auto;padding:20px 40px 110px;animation:fadeUp .9s ease both .1s}
 
@@ -65,7 +67,7 @@ a{text-decoration:none;color:inherit}
 .video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 .card-caption{padding:14px 2px 0}
 .card-title{font-family:var(--serif);font-weight:500;font-size:16.5px;line-height:1.35;margin-bottom:4px}
-.card-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.card-sub{font-size:15px;color:var(--muted);line-height:1.4}
 
 /* crossfade cards: first image stays, second fades over it */
 .fade-card{position:relative;aspect-ratio:4/5}
@@ -93,7 +95,7 @@ a{text-decoration:none;color:inherit}
 .videos{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .videos:empty{display:none}
 /* same height as the main poster above (see .main img), so it isn't oversized when the panel opens */
-.videos video{display:block;width:auto;height:clamp(340px,56vh,560px);max-width:100%;border-radius:14px;border:1px solid var(--line);background:#000}
+.videos video{display:block;width:auto;height:clamp(340px,56vh,560px);max-width:100%;border-radius:14px;border:1px solid var(--line);background:#000;box-shadow:var(--art-shadow)}
 
 /* PDF viewer shown in the panel (cards with data-pdf) */
 .pdfview{margin-top:30px}
@@ -102,35 +104,46 @@ a{text-decoration:none;color:inherit}
 .pdfview a{display:inline-block;margin-top:12px;font-size:13px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--red);transition:color .2s}
 .pdfview a:hover{color:var(--ink)}
 
-/* SIDE PANEL: covers a little over half; the left side stays scrollable and clickable */
-.panel{position:fixed;top:0;right:0;height:100%;width:max(50vw,440px);max-width:100%;background:#fff;border-left:1px solid var(--line);z-index:70;transform:translateX(100%);transition:transform .4s cubic-bezier(.65,0,.35,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(28,18,16,.08)}
+/* SIDE PANEL: leaves one column of artwork beside it; the left side stays scrollable and clickable */
+.panel{position:fixed;top:0;right:0;height:100%;width:calc(100% - var(--side));max-width:100%;background:#fff;border-left:1px solid var(--line);z-index:70;transform:translateX(102%);transition:transform .6s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(28,18,16,.08)}
 .panel.on{transform:none}
 .pbar{display:flex;justify-content:flex-end;gap:6px;padding:14px 22px}
 .pbar button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;font-size:15px;transition:.2s}
 .pbar button:hover{background:var(--red);color:#fff;border-color:var(--red)}
 .pbody{overflow-y:auto;overscroll-behavior:contain;padding:4px 24px 40px}
 .main{display:flex}
-.main img,.main video{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(340px,56vh,560px);border-radius:14px;cursor:zoom-in}
+.main img,.main video{display:block;width:auto;height:auto;max-width:100%;max-height:var(--art-h);border-radius:14px;cursor:zoom-in;box-shadow:var(--art-shadow)}
 .main video{cursor:default}
+/* two images side by side at the same height (cards with data-pair) */
+.main.pair{gap:14px;align-items:flex-start}
+.main.pair,.main.pair+.info,.pbody:has(.pair) .photos{max-width:calc(var(--art-h)*var(--ratio,1.4) + 14px)} /* keeps the pair no taller than --art-h, with the photo below lined up to it */
+.main.pair img{flex:1 1 0;min-width:0;max-height:none}
 .ptitle{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.15;margin-top:22px}
-.medium{margin-top:8px;font-size:13px;color:var(--muted)}
-.desc{margin-top:14px;font-size:15.5px;line-height:1.75;color:var(--muted)}
+.medium{margin-top:8px;font-size:18px;color:var(--muted)}
+.desc{margin-top:14px;font-size:15.5px;line-height:1.75;color:var(--muted);max-width:640px}
 .desc:empty{display:none}
-.photos{margin-top:30px;columns:2;column-gap:14px}
-.photos>*{break-inside:avoid;margin-bottom:14px;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.photos{margin-top:30px;columns:2;column-gap:20px}
+.photos>*{break-inside:avoid;margin-bottom:20px;border-radius:14px;border:1px solid var(--line);overflow:hidden;box-shadow:var(--art-shadow)}
 .photos img{display:block;width:100%;height:auto;cursor:zoom-in}
 .drop{aspect-ratio:4/5;border:1.5px dashed var(--muted) !important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;text-align:center;transition:.2s}
 .drop:hover,.drop.over{border-color:var(--red) !important;color:var(--red);background:var(--red-tint)}
 .drop b{font-size:24px;font-weight:400}
-body.panel-open .play-header{margin:0;max-width:50vw;padding-left:24px;padding-right:24px}
-body.panel-open .grid-stage{margin:0;max-width:none;width:50vw;padding:20px 24px 110px}
-@media(min-width:901px){body.panel-open .play-grid{--cols:2;column-gap:14px}}
+body.panel-open .play-header{margin:0;max-width:var(--side);padding-left:24px;padding-right:24px}
+body.panel-open .grid-stage{margin:0;max-width:none;width:var(--side);padding:20px 24px 110px}
+@media(min-width:901px){body.panel-open .play-grid{--cols:1}}
 @media(max-width:900px){
   .panel{width:100%}
   body.panel-open{overflow:hidden}
   body.panel-open .play-header,body.panel-open .grid-stage{max-width:none;width:auto}
   .pbody{padding:4px 20px 40px}
 }
+
+/* small touches for the transitions (the main ones are in the script, under TRANSITIONS) */
+.card{scroll-margin:96px 0 40px}
+.card:active{scale:.98}
+.pbar button:active{scale:.88}
+.fly{position:fixed;z-index:90;margin:0;object-fit:cover;pointer-events:none;box-shadow:var(--art-shadow)}
+@media(prefers-reduced-motion:reduce){.panel{transition:none}.card:active,.pbar button:active{scale:none}}
 
 /* LIGHTBOX (click a photo in the panel) */
 .lightbox{position:fixed;inset:0;background:rgba(28,18,16,.8);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -171,7 +184,7 @@ body.mag-open{overflow:hidden}
 @keyframes magGround{from{opacity:1}to{opacity:.6}}
 .mag-info{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:36px;align-items:center;padding:0 36px 26px}
 .mag-info h2{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2}
-.mag-medium{margin-top:4px;font-size:13px;color:var(--muted)}
+.mag-medium{margin-top:4px;font-size:16px;color:var(--muted)}
 .mag-desc{font-size:13px;line-height:1.6;color:#75655f}
 .mag-nav{display:flex;align-items:center;gap:16px}
 .mag-count{min-width:52px;text-align:center;font-size:13px;font-weight:500;color:#75655f;font-variant-numeric:tabular-nums}
@@ -197,63 +210,9 @@ body.mag-open{overflow:hidden}
 .footer-inner{max-width:1000px;margin:0 auto}
 .fine{display:block;text-align:center;margin-top:12px;font-size:12px;opacity:.65}
 
-.floating-status {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 9999;
-
-  display: flex;
-  align-items: center;
-  gap: 9px;
-
-  padding: 11px 15px;
-  background: #fffdfc;
-  border: 1px solid #e8e3df;
-  border-radius: 30px;
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #c8351f;
-
-  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-  background: #c8351f;
-  border-radius: 50%;
-  animation: blink 1.2s infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
-}
-
-/* Mobile positioning */
-@media (max-width: 600px) {
-  .floating-status {
-    bottom: 16px;
-    right: 14px;
-    font-size: 9px;
-    padding: 9px 12px;
-  }
-}
-
 </style>
 </head>
 <body>
-
-
-<div class="floating-status">
-  <span class="status-dot"></span>
-  SITE UPDATES IN PROGRESS
-</div>
 
 
 <div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="Enlarged view"></div>
@@ -320,7 +279,7 @@ body.mag-open{overflow:hidden}
   </header>
 
   <section class="play-header">
-    <h1 class="play-title">Archive<em>.</em></h1>
+    <h1 class="play-title">Archive</h1>
     <p class="play-desc">A selection of experiments, sketches, and side projects where I explore illustration, printmaking, 3D, and digital design.</p>
   </section>
 
@@ -337,6 +296,7 @@ body.mag-open{overflow:hidden}
       - data-pdf = a PDF file shown in an embedded viewer in the panel (the card's first image is its thumbnail), e.g. data-pdf="bookjacket.jpg"
       - data-photo-cols = how many columns the extra photos use (default 2). Use 1 for wide spreads so they show full width.
       - data-photos = comma-separated extra files (angles, context shots), e.g. data-photos="shoe-angle.jpg, shoe-studio.jpg"
+      - data-pair = show the card's first two images side by side at the top of the panel (any others go underneath)
       - data-magazine = open this card as a big flippable magazine instead of the side panel. Its pages are the card's image (the cover), then data-photos in order.
         Tall images are single pages and wide images are two-page spreads, worked out automatically. To force it: data-magazine="single" or data-magazine="spreads".
     -->
@@ -347,17 +307,17 @@ body.mag-open{overflow:hidden}
         <div class="card-caption"><p class="card-title">Data Visualization</p><p class="card-sub">InDesign, Analog Media</p></div>
       </div>
 
-      <div class="card video-card" style="--float-dur:5.4s;--float-delay:.3s;--float-y:-12px;--rot-a:-.3deg;--rot-b:.4deg;">
+      <div class="card video-card" data-photos="standbyprocess.jpg" data-photo-cols="1" style="--float-dur:5.4s;--float-delay:.3s;--float-y:-12px;--rot-a:-.3deg;--rot-b:.4deg;">
         <div class="card-inner"><video src="standby.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
         <div class="card-caption"><p class="card-title">Standby Mode</p><p class="card-sub">Figma</p></div>
       </div>
 
-      <div class="card" style="--float-dur:5.2s;--float-delay:0s;--float-y:-12px;--rot-a:-.4deg;--rot-b:.35deg;">
+      <div class="card" data-pair data-photos="print1.jpg, print2.jpg, print3.jpg, print4.jpg, seaartwork3.jpeg" style="--float-dur:5.2s;--float-delay:0s;--float-y:-12px;--rot-a:-.4deg;--rot-b:.35deg;">
         <div class="card-inner fade-card" style="--d:0s">
           <img src="seaartwork.jpeg" alt="Sea Artwork">
           <img src="seaartwork2.jpeg" alt="Sea Artwork 2">
         </div>
-        <div class="card-caption"><p class="card-title">Etchings of the Sea</p><p class="card-sub">Monotype and etching prints</p></div>
+        <div class="card-caption"><p class="card-title">Printmaking</p><p class="card-sub">Monotype and etching prints</p></div>
       </div>
 
       <div class="card" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
@@ -365,29 +325,24 @@ body.mag-open{overflow:hidden}
           <img src="shoe2.jpeg" alt="Shoe">
           <img src="shoe1.jpeg" alt="Shoe 2">
         </div>
-        <div class="card-caption"><p class="card-title">If the Shoe Fits</p><p class="card-sub">Life-size cardboard construction</p></div>
+        <div class="card-caption"><p class="card-title">Life-Size Shoe</p><p class="card-sub">3D cardboard construction</p></div>
       </div>
 
-      <div class="card" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
-        <div class="card-inner"><img src="beachouse.jpg" alt="Beachouse"></div>
-        <div class="card-caption"><p class="card-title">Welcome to Our Beach House</p><p class="card-sub">Watercolor and micro pen</p></div>
-      </div>
-
-      <div class="card" data-photos="play3.jpeg" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
+      <div class="card" data-photos="play3.jpeg, beachouse.jpg" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
         <div class="card-inner fade-card" style="--d:-5s">
           <img src="play2.JPG" alt="Secret Garden">
           <img src="play1.jpeg" alt="Secret Garden 2">
         </div>
-        <div class="card-caption"><p class="card-title">Secret Garden</p><p class="card-sub">Pen and ink</p></div>
+        <div class="card-caption"><p class="card-title">Illustrations</p><p class="card-sub">Pen, ink, and watercolor</p></div>
       </div>
 
 
-      <div class="card" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
+      <div class="card" data-pair data-photos="comic.jpg" data-photo-cols="1" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
         <div class="card-inner fade-card" style="--d:-7.5s">
           <img src="comic2.png" alt="Comic 2">
           <img src="comic3.png" alt="Comic 3">
         </div>
-        <div class="card-caption"><p class="card-title">Comic Series</p><p class="card-sub">Procreate</p></div>
+        <div class="card-caption"><p class="card-title">Comic Collection</p><p class="card-sub">Procreate</p></div>
       </div>
 
 
@@ -465,6 +420,7 @@ function readCard(card){
     video:vid?vid.getAttribute("src"):null,
     videos:card.dataset.videos?card.dataset.videos.split(",").map(s=>s.trim()).filter(Boolean):[],
     pdf:card.dataset.pdf||"",
+    pair:"pair" in card.dataset,
     photoCols:card.dataset.photoCols||"",
     main:imgs.length&&!vid?imgs[0].getAttribute("src"):null,
     extra:[...imgs.slice(vid?0:1).map(i=>i.getAttribute("src")),...(card.dataset.photos?card.dataset.photos.split(",").map(s=>s.trim()).filter(Boolean):[])]
@@ -474,7 +430,15 @@ function render(){
   const d=readCard(cards[cur]);
   pMain.innerHTML="";
   if(d.video){const v=document.createElement("video");v.src=d.video;v.autoplay=v.muted=v.loop=v.controls=true;v.playsInline=true;pMain.appendChild(v)}
-  else{const i=document.createElement("img");i.src=d.main;i.alt=d.title;i.addEventListener("click",()=>zoom(i.src));pMain.appendChild(i)}
+  else{
+    (d.pair&&d.extra.length?[d.main,d.extra.shift()]:[d.main]).forEach(src=>{
+      const i=document.createElement("img"),fit=()=>{if(d.pair&&i.naturalHeight){i.style.flexGrow=i.naturalWidth/i.naturalHeight;document.getElementById("pbody").style.setProperty("--ratio",[...pMain.children].reduce((t,e)=>t+(+e.style.flexGrow||.7),0))}}; /* shares the width so both end up equally tall */
+      pMain.appendChild(i);i.addEventListener("load",fit);i.src=src;fit();
+      i.alt=d.title;i.addEventListener("click",()=>zoom(i.src));
+    });
+  }
+  pMain.classList.toggle("pair",d.pair);
+
   document.getElementById("pTitle").textContent=d.title;
   document.getElementById("pMedium").textContent=d.medium;
   document.getElementById("pDesc").innerHTML=d.desc; /* innerHTML so you can use <em>italics</em> in a description */
@@ -506,9 +470,102 @@ function addFiles(files){
 }
 fileInput.addEventListener("change",()=>{addFiles(fileInput.files);fileInput.value=""});
 
-function openPanel(i){cur=i;render();panel.classList.add("on");panel.setAttribute("aria-hidden","false");document.body.classList.add("panel-open");layoutGrid()}
-function closePanel(){panel.classList.remove("on");panel.setAttribute("aria-hidden","true");document.body.classList.remove("panel-open");pMain.innerHTML="";pVideos.innerHTML="";pPdf.innerHTML="";cards.forEach(c=>c.classList.remove("sel"));layoutGrid()}
-function step(n){do{cur=(cur+n+cards.length)%cards.length}while("magazine" in cards[cur].dataset);render()} /* skips magazine cards, which don't use the panel */
+/* ── TRANSITIONS ──
+   Opening: the artwork flies from its card into the panel, the grid glides into a single column, and the text rises in.
+   Arrows: the old piece slides out and the next one slides in from the side you're heading to.
+   Closing: the panel slides away and the grid glides back.
+   To make everything quicker or slower, change the numbers below (milliseconds).
+   Visitors who have "reduce motion" turned on get none of this, just the plain panel. */
+const GLIDE=650,FLY=620,RISE=480,SWAP=130;
+const EASE="cubic-bezier(.22,1,.36,1)";
+const still=matchMedia("(prefers-reduced-motion:reduce)");
+const movers=[document.querySelector(".play-title"),document.querySelector(".play-desc"),...cards];
+let glides=[],flyer=null,swapTimer=0,clearTimer=0;
+
+/* run a layout change, then let every card travel from where it was to where it landed */
+function glide(change,anchor){
+  const from=movers.map(e=>e.getBoundingClientRect());
+  /* moving a card in the page restarts its floating and crossfade, so remember where each one was */
+  const loops=new Map();
+  cards.forEach(c=>c.getAnimations({subtree:true}).forEach(a=>{if(a.animationName)loops.set(a.effect.target,[...(loops.get(a.effect.target)||[]),[a.animationName,a.currentTime]])}));
+  glides.forEach(a=>a.cancel());glides=[];
+  change();
+  cards.forEach(c=>{
+    c.getAnimations({subtree:true}).forEach(a=>{const was=(loops.get(a.effect.target)||[]).find(l=>l[0]===a.animationName);if(was)a.currentTime=was[1]});
+    const v=c.querySelector("video");if(v&&v.paused)v.play().catch(()=>{});
+  });
+  /* keep the chosen card at the same height on screen while the columns change around it */
+  if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-from[movers.indexOf(anchor)].top,behavior:"instant"});
+  if(still.matches)return;
+  movers.forEach((e,i)=>{
+    const a=from[i],b=e.getBoundingClientRect(),card=i>1;
+    const k=card?a.width/b.width:1;
+    const dx=card?a.left+a.width/2-b.left-b.width/2:a.left-b.left,dy=card?a.top+a.height/2-b.top-b.height/2:a.top-b.top;
+    if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(k-1)<.01)return;
+    glides.push(e.animate([{translate:`${dx}px ${dy}px`,scale:k},{translate:"0px 0px",scale:1}],{duration:GLIDE,delay:card?(i-2)*18:0,easing:EASE,fill:"backwards"}));
+  });
+}
+const panelParts=()=>[pMain,...document.querySelectorAll("#panel .info>*"),pPdf,...pPhotos.children].filter(e=>e.offsetHeight);
+/* bring the panel's contents in one after another; x and y are where they start from */
+function rise(parts,x,y,wait=0){
+  if(still.matches)return;
+  parts.forEach((e,i)=>e.animate([{opacity:0,translate:`${x}px ${y}px`},{opacity:1,translate:"0px 0px"}],{duration:RISE,delay:wait+Math.min(i,7)*55,easing:EASE,fill:"backwards"}));
+}
+function land(){if(flyer){flyer.anim.cancel();flyer.el.remove();flyer=null}[...pMain.children].forEach(e=>e.style.visibility="")}
+/* send a copy of the card's artwork across to its place in the panel */
+async function fly(card,from){
+  const mine=cur,target=pMain.firstElementChild,source=card.querySelector("img,video");
+  target.style.visibility="hidden";
+  const ready=target.tagName==="IMG"?Promise.all([...pMain.children].map(e=>e.decode())):new Promise(r=>target.readyState?r():target.addEventListener("loadedmetadata",r,{once:true}));
+  await Promise.race([ready.catch(()=>{}),new Promise(r=>setTimeout(r,250))]);
+  if(target!==pMain.firstElementChild||mine!==cur||!panel.classList.contains("on"))return;
+  const to=target.getBoundingClientRect(),slide=panel.getBoundingClientRect().left-(document.documentElement.clientWidth-panel.offsetWidth);
+  if(!to.width||!to.height||!from.width){land();return}
+  let el;
+  if(source.tagName==="VIDEO"){el=document.createElement("canvas");el.width=source.videoWidth||16;el.height=source.videoHeight||9;el.getContext("2d").drawImage(source,0,0,el.width,el.height);target.currentTime=source.currentTime}
+  else{el=document.createElement("img");el.src=target.src;el.alt=""}
+  el.className="fly";document.body.appendChild(el);
+  const box=(r,x,round)=>({left:r.left-x+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",borderRadius:round});
+  el.animate([{opacity:0},{opacity:1}],{duration:120});
+  const anim=el.animate([box(from,0,"16px"),box(to,slide,"14px")],{duration:FLY,easing:EASE,fill:"both"});
+  flyer={el,anim};
+  anim.onfinish=()=>{if(flyer&&flyer.el===el)land()};
+}
+
+function openPanel(i){
+  const wasOpen=panel.classList.contains("on"),card=cards[i];
+  if(wasOpen&&i===cur&&!swapTimer)return;
+  clearTimeout(swapTimer);swapTimer=0;clearTimeout(clearTimer);land();
+  const from=card.querySelector(".card-inner").getBoundingClientRect();
+  cur=i;render();
+  if(!wasOpen)glide(()=>{panel.classList.add("on");panel.setAttribute("aria-hidden","false");document.body.classList.add("panel-open");layoutGrid()},card);
+  if(still.matches)return;
+  rise([...[...pMain.children].slice(1),...panelParts().filter(e=>e!==pMain)],0,26,wasOpen?80:180);
+  fly(card,from);
+}
+function closePanel(){
+  if(!panel.classList.contains("on"))return;
+  clearTimeout(swapTimer);swapTimer=0;land();
+  cards.forEach(c=>c.classList.remove("sel"));
+  glide(()=>{panel.classList.remove("on");panel.setAttribute("aria-hidden","true");document.body.classList.remove("panel-open");layoutGrid()},cards[cur]);
+  clearTimeout(clearTimer);
+  clearTimer=setTimeout(()=>{pMain.innerHTML="";pVideos.innerHTML="";pPdf.innerHTML=""},still.matches?0:600); /* after it has slid away, so it never slides out empty */
+}
+function step(n){
+  do{cur=(cur+n+cards.length)%cards.length}while("magazine" in cards[cur].dataset); /* skips magazine cards, which don't use the panel */
+  land();
+  cards.forEach((c,i)=>c.classList.toggle("sel",i===cur));
+  cards[cur].scrollIntoView({block:"nearest",behavior:still.matches?"instant":"smooth"}); /* the grid follows along */
+  clearTimeout(swapTimer);swapTimer=0;
+  if(still.matches){render();return}
+  if(!pMain.firstElementChild){render();return}
+  panelParts().forEach(e=>e.animate([{opacity:1,translate:"0px 0px"},{opacity:0,translate:`${-n*36}px 0px`}],{duration:SWAP,easing:"ease-in",fill:"forwards"}));
+  swapTimer=setTimeout(()=>{
+    swapTimer=0;
+    panel.getAnimations({subtree:true}).forEach(a=>{if(!a.transitionProperty)a.cancel()});
+    render();rise(panelParts(),n*56,0);
+  },SWAP);
+}
 function openCard(i){if("magazine" in cards[i].dataset){closePanel();mag.open(cards[i])}else openPanel(i)}
 
 cards.forEach((c,i)=>{c.tabIndex=0;c.addEventListener("click",()=>openCard(i));c.addEventListener("keydown",e=>{if(e.key==="Enter")openCard(i)})});
