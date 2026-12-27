@@ -137,6 +137,53 @@ body.panel-open .grid-stage{margin:0;max-width:none;width:50vw;padding:20px 24px
 .lightbox.active{opacity:1;pointer-events:all}
 .lightbox img{max-width:90vw;max-height:90vh;border-radius:16px;box-shadow:0 32px 80px rgba(0,0,0,.4)}
 
+/* MAGAZINE CARD (cards with data-magazine): the thumbnail looks like a small floating magazine */
+.card[data-magazine] .card-inner{overflow:visible;border:0;border-radius:2px 5px 5px 2px;background:#fff;box-shadow:1px 1px 0 #fff,2px 2px 0 #ddd2ce,3px 3px 0 #fff,4px 4px 0 #ddd2ce,5px 5px 0 #fff,6px 6px 0 #d6cac6,0 26px 40px -12px rgba(28,18,16,.32)}
+.card[data-magazine]:hover .card-inner{box-shadow:1px 1px 0 #fff,2px 2px 0 #ddd2ce,3px 3px 0 #fff,4px 4px 0 #ddd2ce,5px 5px 0 #fff,6px 6px 0 #d6cac6,0 40px 56px -14px rgba(28,18,16,.4)}
+.card[data-magazine] .card-inner img{border-radius:inherit}
+.card[data-magazine]:hover .card-inner img{transform:none}
+.card[data-magazine] .card-inner::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(28,18,16,.22),rgba(255,255,255,.28) 1.6%,rgba(28,18,16,.13) 3.4%,transparent 8%)}
+.card[data-magazine] .card-caption{padding-top:22px}
+
+/* MAGAZINE VIEWER (opens large over the page instead of the side panel) */
+.mag{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,#fffdfc 0,#f7ece8 100%);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mag.on{opacity:1;visibility:visible}
+body.mag-open{overflow:hidden}
+.mag button{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-size:16px;transition:.2s}
+.mag button:hover:not(:disabled){background:var(--red);color:#fff;border-color:var(--red)}
+.mag button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.mag button:disabled{opacity:.35;cursor:default}
+.mag .mag-close{position:absolute;top:18px;right:22px;z-index:2}
+.mag-stage{position:relative;flex:1;min-height:0;perspective:2600px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:default}
+.mag-stage.can-turn{cursor:pointer}
+.mag-stage.dragging{cursor:grabbing}
+.mag-float{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:magFloat 6s ease-in-out infinite alternate}
+@keyframes magFloat{from{transform:translateY(5px) rotateX(5deg) rotateZ(-.25deg)}to{transform:translateY(-9px) rotateX(3deg) rotateZ(.25deg)}}
+.mag-book,.mag-leaf,.mag-flat,.mag-strip{position:absolute;transform-style:preserve-3d}
+.mag-leaf,.mag-flat{left:0;top:0;transform-origin:0 50%}
+.mag-strip{top:0;transform-origin:0 50%}
+.mag-face{position:absolute;top:0;left:0;height:100%;background-color:#fff;background-repeat:no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mag-flat .mag-face{width:100%;box-shadow:0 0 0 .5px rgba(28,18,16,.22)}
+.mag-face.back{transform:rotateY(180deg)}
+.mag-shade{position:absolute;inset:0;background:#1c1210;opacity:0}
+.mag-cast{position:absolute;opacity:0;pointer-events:none}
+.mag-ground{position:absolute;left:50%;height:46px;border-radius:50%;background:rgba(28,18,16,.3);filter:blur(22px);animation:magGround 6s ease-in-out infinite alternate}
+@keyframes magGround{from{opacity:1}to{opacity:.6}}
+.mag-info{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:36px;align-items:center;padding:0 36px 26px}
+.mag-info h2{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2}
+.mag-medium{margin-top:4px;font-size:13px;color:var(--muted)}
+.mag-desc{font-size:13px;line-height:1.6;color:#75655f}
+.mag-nav{display:flex;align-items:center;gap:16px}
+.mag-count{min-width:52px;text-align:center;font-size:13px;font-weight:500;color:#75655f;font-variant-numeric:tabular-nums}
+.mag-hint{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12.5px;color:#75655f;transition:opacity .4s;pointer-events:none}
+.mag.turned .mag-hint{opacity:0}
+@media(max-width:900px){
+  .mag-info{grid-template-columns:1fr;gap:12px;padding:0 22px 22px}
+  .mag-nav{order:-1;justify-content:center}
+}
+@media(max-height:520px){.mag-desc{display:none}.mag-info{grid-template-columns:1fr auto;padding-bottom:12px}.mag-nav{order:0}}
+@media(prefers-reduced-motion:reduce){.mag-float,.mag-ground{animation:none}}
+
 /* FOOTER */
 .footer-contact{text-align:center;margin-top:50px;font-size:12px;letter-spacing:.4px;opacity:.85}
 .footer-contact a{color:#fff;transition:opacity .2s}.footer-contact a:hover{opacity:.65}
@@ -242,6 +289,25 @@ body.panel-open .grid-stage{margin:0;max-width:none;width:50vw;padding:20px 24px
   </div>
 </aside>
 
+<!-- MAGAZINE VIEWER -->
+<div class="mag" id="mag" role="dialog" aria-modal="true" aria-labelledby="magTitle">
+  <button class="mag-close" id="magClose" aria-label="Close magazine">✕</button>
+  <div class="mag-stage" id="magStage">
+    <div class="mag-ground" id="magGround"></div>
+    <div class="mag-float"><div class="mag-book" id="magBook"></div></div>
+    <p class="mag-hint" id="magHint"></p>
+  </div>
+  <div class="mag-info">
+    <div><h2 id="magTitle"></h2><p class="mag-medium" id="magMedium"></p></div>
+    <div class="mag-nav">
+      <button id="magPrev" aria-label="Previous page">←</button>
+      <span class="mag-count" id="magCount" aria-live="polite"></span>
+      <button id="magNext" aria-label="Next page">→</button>
+    </div>
+    <p class="mag-desc" id="magDesc"></p>
+  </div>
+</div>
+
 <div id="page">
   <header class="topbar">
     <a class="logo" href="index.html">Avery Ominsky</a>
@@ -271,10 +337,12 @@ body.panel-open .grid-stage{margin:0;max-width:none;width:50vw;padding:20px 24px
       - data-pdf = a PDF file shown in an embedded viewer in the panel (the card's first image is its thumbnail), e.g. data-pdf="bookjacket.jpg"
       - data-photo-cols = how many columns the extra photos use (default 2). Use 1 for wide spreads so they show full width.
       - data-photos = comma-separated extra files (angles, context shots), e.g. data-photos="shoe-angle.jpg, shoe-studio.jpg"
+      - data-magazine = open this card as a big flippable magazine instead of the side panel. Its pages are the card's image (the cover), then data-photos in order.
+        Tall images are single pages and wide images are two-page spreads, worked out automatically. To force it: data-magazine="single" or data-magazine="spreads".
     -->
     <div class="play-grid" id="playGrid">
 
-      <div class="card" data-desc="An editorial insert for <em>MIT Technology Review</em> exploring climate change through environmental datasets. The project transforms scientific data into accessible visual narratives, using information hierarchy, data visualization, and editorial storytelling to communicate environmental change and its impact." data-photos="climate2.jpg, climate3.jpg, climate4.jpg" data-photo-cols="1" style="--float-dur:5.8s;--float-delay:.1s;--float-y:-13px;--rot-a:-.3deg;--rot-b:.35deg;">
+      <div class="card" data-magazine data-desc="An editorial insert for <em>MIT Technology Review</em> exploring climate change through environmental datasets. The project transforms scientific data into accessible visual narratives, using information hierarchy, data visualization, and editorial storytelling to communicate environmental change and its impact." data-photos="climate2.jpg, climate3.jpg, climate4.jpg" style="--float-dur:5.8s;--float-delay:.1s;--float-y:-13px;--rot-a:-.3deg;--rot-b:.35deg;">
         <div class="card-inner"><img src="climate1.jpg" alt="Climate"></div>
         <div class="card-caption"><p class="card-title">Data Visualization</p><p class="card-sub">InDesign, Analog Media</p></div>
       </div>
@@ -440,9 +508,10 @@ fileInput.addEventListener("change",()=>{addFiles(fileInput.files);fileInput.val
 
 function openPanel(i){cur=i;render();panel.classList.add("on");panel.setAttribute("aria-hidden","false");document.body.classList.add("panel-open");layoutGrid()}
 function closePanel(){panel.classList.remove("on");panel.setAttribute("aria-hidden","true");document.body.classList.remove("panel-open");pMain.innerHTML="";pVideos.innerHTML="";pPdf.innerHTML="";cards.forEach(c=>c.classList.remove("sel"));layoutGrid()}
-function step(n){cur=(cur+n+cards.length)%cards.length;render()}
+function step(n){do{cur=(cur+n+cards.length)%cards.length}while("magazine" in cards[cur].dataset);render()} /* skips magazine cards, which don't use the panel */
+function openCard(i){if("magazine" in cards[i].dataset){closePanel();mag.open(cards[i])}else openPanel(i)}
 
-cards.forEach((c,i)=>{c.tabIndex=0;c.addEventListener("click",()=>openPanel(i));c.addEventListener("keydown",e=>{if(e.key==="Enter")openPanel(i)})});
+cards.forEach((c,i)=>{c.tabIndex=0;c.addEventListener("click",()=>openCard(i));c.addEventListener("keydown",e=>{if(e.key==="Enter")openCard(i)})});
 document.getElementById("close").addEventListener("click",closePanel);
 document.getElementById("next").addEventListener("click",()=>step(1));
 document.getElementById("prev").addEventListener("click",()=>step(-1));
@@ -451,6 +520,231 @@ document.addEventListener("keydown",e=>{
   if(!panel.classList.contains("on")||lightbox.classList.contains("active"))return;
   if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);
 });
+
+/* ── MAGAZINE VIEWER ──
+   For cards with data-magazine. Pages = the card's image, then the data-photos files, in order.
+   A wide image is treated as a two-page spread and split at the fold; a tall image is one page. */
+const mag=(()=>{
+  const $=id=>document.getElementById(id);
+  const root=$("mag"),stage=$("magStage"),book=$("magBook"),ground=$("magGround"),prevBtn=$("magPrev"),nextBtn=$("magNext");
+  const STRIPS=14,CURL=.42,GAP=.8,TURN_MS=1150,PEEK=.09; /* strips per page, how much the paper bends, page thickness, turn speed, corner lift on hover */
+  const calm=matchMedia("(prefers-reduced-motion:reduce)");
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  let pages=[],leaves=[],castL,castR,W=0,H=0,aspect=.77,min=0,max=0,pos=0,side=1,single=false,cam=0,raf=0,drag=null,opener=null,ticket=0;
+
+  /* ---- pages ---- */
+  const load=src=>new Promise(done=>{const i=new Image();i.onload=()=>done({src:i.src,w:i.naturalWidth,h:i.naturalHeight});i.onerror=()=>done(null);i.src=src});
+  function paginate(imgs,mode){
+    const wide=i=>mode==="spreads"||(mode!=="single"&&i.w/i.h>1.2);
+    const out=[];
+    imgs.forEach(i=>{
+      if(wide(i)){if(out.length%2===0)out.push(null);out.push({...i,half:"L"},{...i,half:"R"})} /* a spread must start on a left-hand page */
+      else out.push({...i,half:""});
+    });
+    if(out.length%2)out.push(null);
+    const ref=imgs.find(wide)||imgs[0];
+    aspect=(wide(ref)?ref.w/2:ref.w)/ref.h;
+    return out;
+  }
+  /* draw the part of a page that starts x0 px from its left edge */
+  function paint(el,page,right,x0){
+    const fold=right
+      ?"linear-gradient(90deg,rgba(28,18,16,.24),rgba(28,18,16,.07) 3%,transparent 11%)"
+      :"linear-gradient(270deg,rgba(28,18,16,.2),rgba(28,18,16,.06) 3%,transparent 11%)";
+    const bg=[fold],size=[`${W}px ${H}px`],at=[`${-x0}px 0`];
+    if(page){
+      const pw=page.half?page.w/2:page.w,a=pw/page.h,near=Math.abs(a/aspect-1)<.08;
+      const s=(near?Math.max:Math.min)(W/pw,H/page.h),dw=pw*s,dh=page.h*s; /* fill the page, or fit inside it if the shape is quite different */
+      const ox=page.half==="L"?W-dw:page.half==="R"?0:(W-dw)/2;
+      bg.push(`url("${page.src}")`);size.push(`${page.w*s}px ${dh}px`);at.push(`${ox-(page.half==="R"?dw:0)-x0}px ${(H-dh)/2}px`);
+    }
+    el.style.backgroundImage=bg.join(",");el.style.backgroundSize=size.join(",");el.style.backgroundPosition=at.join(",");
+  }
+  const div=(cls,parent)=>{const d=document.createElement("div");d.className=cls;parent.appendChild(d);return d};
+
+  /* ---- build ---- */
+  function build(){
+    const box=stage.getBoundingClientRect(),aw=box.width,ah=box.height;
+    single=aw<700&&ah>aw*.9; /* phones: one page at a time */
+    const roomH=ah-(ah<420?36:84),roomW=single?aw*.86:(aw-(aw<900?40:120))/2;
+    W=Math.max(STRIPS*4,Math.floor(Math.min(roomW,roomH*aspect)/STRIPS)*STRIPS);H=Math.round(W/aspect);
+    book.replaceChildren();book.style.top=-H/2+"px";
+    const w=W/STRIPS,n=pages.length/2;
+    leaves=Array.from({length:n},(_,i)=>{
+      const front=pages[2*i],back=pages[2*i+1],el=div("mag-leaf",book),flat=div("mag-flat",el),curl=div("mag-strip",el);
+      [el,flat].forEach(e=>{e.style.width=W+"px";e.style.height=H+"px"});
+      paint(div("mag-face",flat),front,true,0);paint(div("mag-face back",flat),back,false,0);
+      let parent=curl;const strips=[];
+      for(let k=0;k<STRIPS;k++){
+        const s=div("mag-strip",parent);s.style.cssText=`left:${k?w:0}px;width:${w}px;height:${H}px`;
+        const f=div("mag-face",s),b=div("mag-face back",s);
+        [f,b].forEach(e=>e.style.width=w+.8+"px"); /* tiny overlap hides the joins */
+        b.style.transformOrigin=w/2+"px 50%";
+        paint(f,front,true,k*w);paint(b,back,false,W-(k+1)*w);
+        strips.push({el:s,f:div("mag-shade",f),b:div("mag-shade",b)});parent=s;
+      }
+      return{el,flat,curl,strips,p:i<pos?1:0,anim:null};
+    });
+    castL=div("mag-cast",book);castR=div("mag-cast",book);
+    [castL,castR].forEach(e=>{e.style.width=W+"px";e.style.height=H+"px"});
+    castL.style.left=-W+"px";
+    castL.style.background="linear-gradient(270deg,rgba(28,18,16,.55),rgba(28,18,16,.12) 70%,transparent)";
+    castR.style.background="linear-gradient(90deg,rgba(28,18,16,.55),rgba(28,18,16,.12) 70%,transparent)";
+    cam=camTarget();draw();label();
+  }
+
+  /* ---- draw ---- */
+  const turnedSum=()=>leaves.reduce((t,l)=>t+l.p,0);
+  function camTarget(){
+    if(single)return side?-W/2:W/2;
+    const P=turnedSum();return -W/2*(1-clamp(P))+W/2*clamp(P-(leaves.length-1)); /* closed = centred cover, open = centred fold */
+  }
+  function draw(){
+    const n=leaves.length,P=turnedSum();let cl=0,cr=0,lo=n,hi=0;
+    if(!single)cam=camTarget();
+    book.style.transform=`translateX(${cam}px)`;
+    leaves.forEach((l,i)=>{
+      const p=l.p,moving=p>.0005&&p<.9995;
+      const x=(Math.max(0,i-P)*(1-p)-Math.max(0,P-1-i)*p)*1.3; /* lower pages peek out at the edge */
+      l.el.style.transform=`translate3d(${x}px,0,${((n-1-i)*(1-p)+i*p)*GAP+Math.sin(Math.PI*p)*(n*GAP+2)}px)`;
+      l.flat.style.display=moving?"none":"";l.curl.style.display=moving?"":"none";
+      if(!moving){l.flat.style.transform=`rotateY(${p>.5?-180:0}deg)`;return}
+      let before=0;
+      l.strips.forEach((s,k)=>{
+        const a=180*clamp(p*(1+CURL)-CURL*(1-(k+1)/STRIPS)); /* the outer edge leads and the fold follows, so the paper bends */
+        s.el.style.transform=`rotateY(${before-a}deg)`;before=a;
+        const c=Math.cos(a*Math.PI/180);
+        s.f.style.opacity=.3*(1-c);s.b.style.opacity=.24*(1+c);
+      });
+      const lift=Math.sin(Math.PI*p);lo=Math.min(lo,i);hi=Math.max(hi,i);
+      if(i<n-1)cr=Math.max(cr,lift*(1-p));
+      if(i>0)cl=Math.max(cl,lift*p);
+    });
+    castL.style.opacity=cl;castR.style.opacity=cr;
+    castL.style.transform=`translateZ(${(lo-1)*GAP+.4}px)`;castR.style.transform=`translateZ(${(n-2-hi)*GAP+.4}px)`; /* shadows fall on the pages under the turning one */
+    const open=single?1:clamp(P)-clamp(P-(n-1)),gw=W*(1+open)*.86;
+    ground.style.width=gw+"px";ground.style.marginLeft=-gw/2+"px";ground.style.top=`calc(50% + ${H/2-8}px)`;
+  }
+  function tick(now){
+    raf=0;let busy=false;
+    leaves.forEach(l=>{
+      const a=l.anim;if(!a)return;
+      const t=clamp((now-a.t0)/a.ms),e=a.soft?1-(1-t)**3:(t<.5?4*t*t*t:1-(2-2*t)**3/2);
+      l.p=a.from+(a.to-a.from)*e;if(t<1)busy=true;else l.anim=null;
+    });
+    if(single){const d=camTarget()-cam;if(Math.abs(d)>.4&&!calm.matches){cam+=d*.13;busy=true}else cam=camTarget()}
+    draw();if(busy)run();
+  }
+  function run(){if(!raf)raf=requestAnimationFrame(tick)}
+  function send(l,to,ms=TURN_MS,soft=false){
+    if(calm.matches)ms=1;
+    l.anim={from:l.p,to,t0:performance.now(),ms,soft};run();
+  }
+
+  /* ---- turning ---- */
+  const canNext=()=>pos<max||(single&&!side&&!!pages[2*pos]);
+  const canPrev=()=>pos>min||(single&&side&&pos>0&&!!pages[2*pos-1]);
+  function label(){
+    const shown=pages.map((p,i)=>p?i:-1).filter(i=>i>=0);
+    $("magCount").textContent=single?`${shown.indexOf(2*pos-1+side)+1} / ${shown.length}`:`${pos-min+1} / ${max-min+1}`;
+    prevBtn.disabled=!canPrev();nextBtn.disabled=!canNext();
+  }
+  function go(dir,ms,soft){
+    if(!leaves.length||!(dir>0?canNext():canPrev()))return;
+    root.classList.add("turned");
+    if(single&&dir>0&&!side&&pages[2*pos])side=1;           /* phone: slide across to the facing page */
+    else if(single&&dir<0&&side&&pos>0&&pages[2*pos-1])side=0;
+    else if(dir>0){send(leaves[pos],1,ms,soft);pos++;side=pages[2*pos-1]?0:1}
+    else{pos--;send(leaves[pos],0,ms,soft);side=pages[2*pos]?1:0}
+    label();run();
+  }
+
+  /* ---- mouse / touch ---- */
+  function where(e){ /* which side of the fold, and is it on the paper? */
+    const r=stage.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,sx=x-cam;
+    const inY=Math.abs(y)<H/2+14;
+    const on=inY&&(sx>0?sx<W+14&&(pos<leaves.length):sx>-W-14&&pos>0);
+    return{x:sx,on,dir:single?(x>0?1:-1):(sx>0?1:-1)};
+  }
+  function peek(dir){ /* lift the page edge under the pointer */
+    leaves.forEach((l,i)=>{
+      const rest=i<pos?1:0,to=dir>0&&i===pos&&pos<max?PEEK:dir<0&&i===pos-1&&pos>min?1-PEEK:rest;
+      const goal=l.anim?l.anim.to:l.p,settling=l.anim&&!l.anim.soft;
+      if(!settling&&Math.abs(goal-to)>.001)send(l,to,420,true);
+    });
+  }
+  stage.addEventListener("pointerdown",e=>{
+    if(e.button||!leaves.length)return;
+    const h=where(e);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,on:h.on,dir:h.dir,leaf:null,moved:false,last:e.clientX,v:0};
+  });
+  stage.addEventListener("pointermove",e=>{
+    if(!drag){
+      if(e.pointerType==="mouse"&&!single&&leaves.length){const h=where(e),ok=h.on&&(h.dir>0?canNext():canPrev());stage.classList.toggle("can-turn",ok);if(!calm.matches)peek(ok?h.dir:0)}
+      return;
+    }
+    if(e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.x;drag.v=.6*drag.v+.4*(e.clientX-drag.last);drag.last=e.clientX;
+    if(!drag.moved&&Math.abs(dx)>7){
+      drag.moved=true;
+      if(!single&&drag.on&&(drag.dir>0?canNext():canPrev())){
+        drag.leaf=leaves[drag.dir>0?pos:pos-1];drag.leaf.anim=null;drag.p0=drag.leaf.p;
+        stage.setPointerCapture(e.pointerId);stage.classList.add("dragging");
+      }
+    }
+    if(drag.leaf){drag.leaf.p=clamp(drag.p0-dx/(W*1.8),.002,.998);run()}
+  });
+  function release(e,cancelled){
+    if(!drag||e.pointerId!==drag.id)return;
+    const d=drag;drag=null;stage.classList.remove("dragging");
+    const dx=e.clientX-d.x;
+    if(d.leaf){
+      const done=d.dir>0?d.leaf.p:1-d.leaf.p,flick=-d.v*d.dir>5;
+      if(!cancelled&&(done>.38||flick))go(d.dir,Math.max(320,900*(1-done)),true);
+      else send(d.leaf,d.dir>0?0:1,420,true);
+    }else if(cancelled)return;
+    else if(d.moved){if(single&&Math.abs(dx)>36&&Math.abs(dx)>Math.abs(e.clientY-d.y))go(dx<0?1:-1)}
+    else if(d.on)go(d.dir);
+    else close();
+  }
+  stage.addEventListener("pointerup",e=>release(e,false));
+  stage.addEventListener("pointercancel",e=>release(e,true));
+  stage.addEventListener("pointerleave",()=>{if(!drag&&leaves.length)peek(0)});
+  prevBtn.addEventListener("click",()=>go(-1));
+  nextBtn.addEventListener("click",()=>go(1));
+  $("magClose").addEventListener("click",()=>close());
+  document.addEventListener("keydown",e=>{
+    if(!root.classList.contains("on"))return;
+    if(e.key==="Escape")close();
+    if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);
+  });
+  window.addEventListener("resize",()=>{if(root.classList.contains("on")&&leaves.length){drag=null;build()}});
+
+  /* ---- open / close ---- */
+  const behind=()=>[...document.body.children].filter(e=>e!==root&&e.tagName!=="SCRIPT");
+  async function open(card){
+    const d=readCard(card),mine=++ticket;
+    opener=card;leaves=[];pages=[];book.replaceChildren();ground.style.width=0;
+    $("magTitle").textContent=d.title;$("magMedium").textContent=d.medium;$("magDesc").innerHTML=d.desc;
+    $("magCount").textContent="";prevBtn.disabled=nextBtn.disabled=true;$("magHint").textContent="Loading…";
+    root.classList.remove("turned");root.classList.add("on");document.body.classList.add("mag-open");
+    behind().forEach(e=>e.inert=true);$("magClose").focus();
+    const imgs=(await Promise.all([d.main,...d.extra].map(load))).filter(Boolean);
+    if(mine!==ticket)return; /* closed or reopened while loading */
+    if(!imgs.length){$("magHint").textContent="These pages couldn’t be loaded.";return}
+    pages=paginate(imgs,card.dataset.magazine);
+    min=pages[0]?0:1;max=pages[pages.length-1]?pages.length/2:pages.length/2-1;
+    pos=min;side=min?0:1;build();
+    $("magHint").textContent=single?"Swipe or tap to turn the page":"Click or drag a page to turn it";
+  }
+  function close(){
+    if(!root.classList.contains("on"))return;
+    ticket++;drag=null;root.classList.remove("on");document.body.classList.remove("mag-open");
+    behind().forEach(e=>e.inert=false);
+    if(opener)opener.focus({preventScroll:true});
+  }
+  return{open,close};
+})();
 
 /* ── WEATHER ── */
 const WEATHER_SVGS={
