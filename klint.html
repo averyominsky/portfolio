@@ -177,14 +177,6 @@
     .wide   { --ar: 16 / 9; }
     .square { --ar: 1 / 1; }
 
-    .cap {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
 
     /* HERO DIPTYCH */
 
@@ -238,17 +230,96 @@
       border-radius: 18px;
     }
 
-    .fig .cap { text-align: left; }
 
+    /* RESEARCH + PROCESS (each piece of writing lines up with the image beside it) */
 
-    /* INSPIRATION BANNER */
+    .story {
+      display: grid;
+      grid-template-columns: 430fr 558fr;   /* image width, writing width */
+      grid-template-areas:
+        "image1 research"
+        "image2 process";
+      gap: 32px 56px;
+      align-items: start;
+    }
 
-    .banner img {
+    .story-research { grid-area: research; }
+    .story-process  { grid-area: process; }
+    .story-image1   { grid-area: image1; }
+    .story-image2   { grid-area: image2; }
+
+    .story img {
       display: block;
       width: 100%;
       height: auto;
-      margin-top: 18px;
       border-radius: 18px;
+    }
+
+    .story h2 { font-size: clamp(35px, 4.4vw, 50px); }   /* keeps each heading on one line */
+
+    .section-wide .story p { margin-bottom: 0; }
+
+
+    /* DRAFTS (four in a line at one height, nothing cropped) */
+
+    .draft-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      width: min(1180px, 100vw - 56px);     /* a little wider than the rest of the page */
+      margin: 44px 0 0 50%;
+      transform: translateX(-50%);
+    }
+
+    .draft-row img {
+      display: block;
+      flex: 1 1 0;
+      width: 0;
+      min-width: 0;
+      height: auto;
+      border-radius: 14px;
+    }
+
+
+    /* INSPIRATION (data on the left, image on the right) */
+
+    .inspiration {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .inspiration figure { margin: 0; }
+
+    .inspiration img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+    }
+
+    .stat { margin-top: 20px; }
+
+    .stat + .stat {
+      margin-top: 26px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat-value {
+      font-family: var(--serif);
+      font-size: 46px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    .section-wide .stat-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
     }
 
 
@@ -299,26 +370,6 @@
     .photo-grid .span-2 { grid-column: span 2; }
 
 
-    /* CLOSING STATEMENT */
-
-    .closing {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 130px 28px 150px;
-      text-align: center;
-    }
-
-    .closing p {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(30px, 5vw, 54px);
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-    }
-
-    .closing span { color: var(--red); }
-
-
     /* FOOTER */
 
     footer {
@@ -335,6 +386,20 @@
     .footer-right a:hover { color: var(--ink); }
 
 
+    /* TABLET: research writing, its images, then process */
+
+    @media (max-width: 900px) {
+      .story {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "research" "image1" "image2" "process";
+        gap: 18px;
+      }
+
+      .story-research { margin-bottom: 14px; }
+      .story-process { margin-top: 50px; }
+    }
+
+
     /* MOBILE */
 
     @media (max-width: 700px) {
@@ -348,7 +413,8 @@
 
       .hero-diptych { padding: 0 20px; gap: 12px; }
       .ph,
-      .banner img,
+      .inspiration img,
+      .story img,
       .fig img { border-radius: 14px; }
 
       .info-row {
@@ -363,11 +429,21 @@
       .section,
       .section-wide { padding: 85px 20px 0; }
 
+      .inspiration { grid-template-columns: 1fr; gap: 32px; }
+
+      .draft-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        width: 100%;
+        margin: 38px 0 0;
+        transform: none;
+      }
+      .draft-row img { width: 100%; }
+
       .photo-grid.three,
       .photo-grid.two { grid-template-columns: 1fr; }
       .photo-grid .span-2 { grid-column: span 1; }
-
-      .closing { padding: 100px 20px 110px; }
 
       footer {
         flex-direction: column;
@@ -407,7 +483,7 @@
 
       <h1 class="case-title">
         Hilma af Klint<br>
-        Exhibition Campaign
+        Bioposter
       </h1>
 
       <p class="case-intro">
@@ -437,16 +513,19 @@
 
     <section class="info-row">
 
-     
+      <div class="info-item">
+        <div class="info-label">Role</div>
+        <div class="info-value">Designer</div>
+      </div>
 
       <div class="info-item">
-        <div class="info-label">Medium</div>
+        <div class="info-label">Tools</div>
         <div class="info-value">Collage, InDesign</div>
       </div>
 
       <div class="info-item">
-        <div class="info-label">role</div>
-        <div class="info-value">Designer, Art Director</div>
+        <div class="info-label">Course</div>
+        <div class="info-value">Word &amp; Image II</div>
       </div>
 
       <div class="info-item">
@@ -459,67 +538,84 @@
 
     <!-- INSPIRATION -->
 
-    <section class="section-wide banner">
+    <section class="section-wide inspiration">
 
-      <div class="section-label">Inspiration</div>
+      <div>
+        <div class="section-label">Inspiration</div>
 
-      <img src="hilmaafklint/exhibition.jpg" alt="Hilma af Klint’s large-scale paintings installed in a gallery, with visitors looking on">
+        <div class="stat">
+          <div class="stat-value">20 years</div>
+          <p class="stat-note">
+            In 1932, she marked notebooks containing instructions that her work should
+            not be opened until twenty years after her death. She died in 1944, but her
+            abstract paintings remained largely unseen until 1986.
+          </p>
+        </div>
 
-      <div class="cap">The scale and color of af Klint’s work</div>
+        <div class="stat">
+          <div class="stat-value">1,000+ works</div>
+          <p class="stat-note">
+            Her artistic estate included more than 1,000 works and over 125 notebooks
+            when she died in 1944.
+          </p>
+        </div>
+      </div>
 
-    </section>
-
-<section class="closing">
-
-      <p>
-        Her work stayed unseen for twenty years after her death.
-        <span>The posters hold that tension between the spiritual and the physical.</span>
-      </p>
-
-    </section>
-
-    
-    <!-- RESEARCH -->
-
-    <section class="section-wide">
-
-      <div class="section-label">Research</div>
-
-      <h2>Following the Swan</h2>
-
-      <p>
-        I was drawn to af Klint’s abstract paintings, and one motif stood out:
-        the swan. Quick thumbnails led me to two swans early on.
-      </p>
-
-      <figure class="fig" style="--mw:820px">
-        <img src="hilmaafklint/process.jpg" alt="Research notes, thumbnail sketches, and early drawings of af Klint and the swans">
-        <div class="cap">Notes, thumbnails, and early sketches</div>
+      <figure>
+        <img src="hilmaafklint/exhibition.jpg" alt="Hilma af Klint’s large-scale paintings installed in a gallery, with visitors looking on">
       </figure>
 
     </section>
 
 
-    <!-- PROCESS -->
+    <!-- RESEARCH + PROCESS & REFINEMENT (images on the left, writing on the right, drafts below) -->
 
     <section class="section-wide">
 
-      <div class="section-label">Process</div>
+      <div class="story">
 
-      <h2>Letting the Image Lead</h2>
+        <div class="story-research">
+          <div class="section-label">Research</div>
 
-      <p>
-        I built two large marker posters, collaging Klint's artwork
-        inside and around the swans for strong contrast. Then I
-        digitized them and tested type in InDesign sketches. I let the imagery shape the message and used type as image to show the
-        contrast between af Klint’s esoteric spirituality and its physical,
-        somatic side. 
-      </p>
+          <h2>Somatic and Esoteric</h2>
 
-      <figure class="fig" style="--mw:760px">
-        <img src="hilmaafklint/drafts.jpg" alt="Marker and collage poster drafts, shown handmade and then digitized">
-        <div class="cap">Marker and collage drafts, then digitized</div>
-      </figure>
+          <p>
+            The tension between private spiritual belief and the physical world her work
+            lived in became the idea behind the set. <i>Somatic</i> relates to the body.
+            <i>Esoteric</i> is knowledge meant for only a few.
+            I was drawn to af Klint’s abstract paintings before I knew much about her
+            life. One motif stood out: the swan, a symbol in alchemy for the union of
+            opposites. Quick thumbnails led me to a pair of swans early on.
+          </p>
+        </div>
+
+        <img class="story-image1" src="hilmaafklint/hilmaresearch1.jpg" alt="Hilma af Klint poster research, image 1">
+        <img class="story-image2" src="hilmaafklint/hilmaresearch2.jpg" alt="Hilma af Klint poster research, image 2">
+
+        <div class="story-process">
+          <div class="section-label">Process &amp; Refinement</div>
+
+          <h2>Letting the Image Lead</h2>
+
+          <p>
+            I had a visual direction but not yet a message, so I let the imagery guide
+            it. I made two large marker posters, collaging prints of af Klint’s artwork
+            inside and around the swans for strong black-and-white contrast. After
+            digitizing them, I used quick InDesign sketches to test how type and image
+            worked together. The collage made the color feel scattered, so I revisited
+            the compositions with three goals: clear contrast between the two posters,
+            immersive type, and a strong hierarchy.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="draft-row">
+        <img src="hilmaafklint/hilmadraft1.jpg" alt="Hilma af Klint poster draft 1" onload="this.style.flexGrow = this.naturalWidth / this.naturalHeight">
+        <img src="hilmaafklint/hilmadraft2.jpg" alt="Hilma af Klint poster draft 2" onload="this.style.flexGrow = this.naturalWidth / this.naturalHeight">
+        <img src="hilmaafklint/hilmadraft3.jpg" alt="Hilma af Klint poster draft 3" onload="this.style.flexGrow = this.naturalWidth / this.naturalHeight">
+        <img src="hilmaafklint/hilmadraft4.jpg" alt="Hilma af Klint poster draft 4" onload="this.style.flexGrow = this.naturalWidth / this.naturalHeight">
+      </div>
 
     </section>
 
@@ -532,7 +628,6 @@
 
       <figure class="fig" style="--mw:1100px; margin-top:18px">
         <img src="hilmaafklint/mockup.jpg"Mockup of the Somatic and Esoteric posters as large banners on a museum facade">
-        <div class="cap">The set in context, as museum banners</div>
       </figure>
 
     </section>
