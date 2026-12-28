@@ -733,8 +733,8 @@
 
     // Timing, in milliseconds
     const START_DELAY = 300;   // empty opening page before the pen touches down
-    const WRITE_TIME  = 2600;  // writing the whole name
-    const PEN_LIFT    = 35;    // gap between strokes
+    const WRITE_TIME  = 1600;  // writing the whole name
+    const PEN_LIFT    = 20;    // gap between strokes
     const HOLD        = 450;   // pause on the finished name
     const MOVE_TIME   = 1150;  // each letter's trip into the heading
     const STAGGER     = 10;    // delay from one letter to the next
@@ -828,7 +828,8 @@
     // Where the letters sit on the opening page
     function startLayout(){
       const w = intro.clientWidth, h = intro.clientHeight;
-      const size = Math.min(w * 0.092, 130);
+      // Size of the written name: a share of the screen width, up to 104px, never smaller than the heading
+      const size = Math.max(Math.min(w * 0.074, 104), parseFloat(getComputedStyle(heading).fontSize));
       return { size, left: (w - NAME_WIDTH * size / 1000) / 2, base: h / 2 + size * 0.35 };
     }
 
