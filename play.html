@@ -6,30 +6,31 @@
 <title>Avery Ominsky — Archive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="circle.jpg">
 <meta property="og:image" content="seaartwork.jpg">
 <meta property="og:description" content="Communication Design student exploring UI/UX, art, and technology.">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fffdfc;--ink:#1c1210;--muted:#8a7a76;--line:#efe3e0;--red:#c8351f;--red-deep:#9c2416;--red-tint:#fbe2dd;--serif:'Fraunces',serif;--sans:'DM Sans',sans-serif;--radius:16px;
+:root{--bg:#fffdfc;--ink:#1c1210;--muted:#8a7a76;--line:#efe3e0;--dark:#14304f;--mid:#41b3c6;--light:#f1dfc0;--font:'Montserrat',sans-serif;--radius:16px;
   --side:clamp(300px,30vw,440px); /* width left for the one column of artwork when the side panel is open */
   --show-w:clamp(540px,50vw,900px); /* width of everything inside the panel; smaller = more white space around it */
   --hover:.9s cubic-bezier(.2,.8,.2,1); /* how slowly images rise and settle on hover */
   --art-h:clamp(280px,52vh,600px); /* tallest the main artwork gets in the panel */
   --art-shadow:0 18px 34px -14px rgba(28,18,16,.24)} /* soft shadow under artwork in the panel */
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-optical-sizing:auto;font-weight:400;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
+button{font-family:inherit}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
 /* TOPBAR */
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 32px;background:rgba(255,253,252,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.2px}
-.desktop-nav{display:flex;gap:28px;font-size:14px;font-weight:500}
-.desktop-nav a{position:relative;padding:4px 0;color:var(--muted);transition:color .2s}
-.desktop-nav a:hover,.desktop-nav a.on{color:var(--ink)}
-.desktop-nav a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--red);transition:width .25s}
-.desktop-nav a:hover::after,.desktop-nav a.on::after{width:100%}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 32px;background:rgba(255,253,252,.89);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:600;font-size:14px;line-height:27px;letter-spacing:.14em;text-transform:uppercase}
+.desktop-nav{display:flex;gap:28px;font-size:14px;font-weight:200;letter-spacing:.14em;text-transform:uppercase}
+.desktop-nav a{position:relative;padding:4px 0;color:var(--ink)}
+/* hover: a thin underline draws in from the left (white in the footer) */
+.desktop-nav a::after,.footer-contact a::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.desktop-nav a:hover::after,.desktop-nav a:focus-visible::after,.footer-contact a:hover::after,.footer-contact a:focus-visible::after{transform:scaleX(1)}
 .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:38px;height:38px;align-items:center;justify-content:center;cursor:pointer}
 .menu-btn span,.menu-btn span::before,.menu-btn span::after{content:"";display:block;width:16px;height:2px;background:var(--ink);position:relative;transition:.25s}
 .menu-btn span::before{position:absolute;top:-5px}.menu-btn span::after{position:absolute;top:5px}
@@ -38,17 +39,20 @@ a{text-decoration:none;color:inherit}
 .menu-btn.open span::after{transform:translateY(-5px) rotate(-45deg)}
 .mobile-nav{position:fixed;top:0;right:0;height:100%;width:min(78vw,320px);background:var(--bg);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .35s cubic-bezier(.65,0,.35,1);z-index:80;padding:26px 28px;display:flex;flex-direction:column;gap:22px}
 .mobile-nav.open{transform:none}
-.mobile-nav a{font-family:var(--serif);font-size:28px}
+.mobile-nav a{font-weight:200;font-size:26px;letter-spacing:.08em;text-transform:uppercase}
+/* the page you are on: SemiBold black */
+.desktop-nav a[aria-current="page"],.mobile-nav a[aria-current="page"]{font-weight:600}
 .close-btn{align-self:flex-end;background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted)}
 .scrim{position:fixed;inset:0;background:rgba(28,18,16,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:75}
 .scrim.open{opacity:1;pointer-events:auto}
 @media(max-width:760px){.desktop-nav{display:none}.menu-btn{display:flex}}
 
 /* HEADER + GRID */
-.play-header{max-width:1360px;margin:0 auto;padding:64px 40px 40px;animation:fadeUp .7s ease both}
-.play-title{font-family:var(--serif);font-optical-sizing:auto;font-weight:500;font-size:clamp(32px,6vw,56px);line-height:1.1;margin:0 0 18px}
-.play-desc{max-width:480px;font-size:15.5px;line-height:1.75;color:var(--muted)}
-.grid-stage{max-width:1360px;margin:0 auto;padding:20px 40px 110px;animation:fadeUp .9s ease both .1s}
+.play-header{max-width:1400px;margin:0 auto;padding:72px 32px 48px;animation:fadeUp .7s ease both}
+.play-title{font-weight:500;font-size:clamp(24px,8.2vw,56px);line-height:1.15;letter-spacing:.02em;text-transform:uppercase;margin:0 0 14px}
+.play-desc{max-width:760px;font-weight:300;font-size:clamp(17px,2vw,20px);line-height:1.6;text-wrap:balance}
+@media(min-width:901px){body.panel-open .play-title{font-size:clamp(24px,5vw,56px)}} /* same 56px, only smaller if the narrow column can't fit it */
+.grid-stage{max-width:1400px;margin:0 auto;padding:20px 32px 110px;animation:fadeUp .9s ease both .1s}
 
 /* GRID: cards fill left to right (1, 2, 3 across the first row, then the next row...).
    The script below wraps them into columns so the staggered look stays, but the ORDER is across, not down. */
@@ -61,14 +65,14 @@ a{text-decoration:none;color:inherit}
 .card{display:block;width:100%;position:relative;cursor:pointer;margin-bottom:32px;animation:floatCard var(--float-dur,5s) ease-in-out var(--float-delay,0s) infinite alternate;will-change:transform}
 @keyframes floatCard{from{transform:translateY(0) rotate(var(--rot-a,-.35deg))}to{transform:translateY(var(--float-y,-12px)) rotate(var(--rot-b,.35deg))}}
 .card:hover{animation-play-state:paused}
-.card-inner{border-radius:var(--radius);border:1px solid var(--line);background:var(--red-tint);overflow:hidden;position:relative;box-shadow:0 6px 20px rgba(28,18,16,.06);transition:transform var(--hover),box-shadow var(--hover),border-color .25s}
+.card-inner{border-radius:var(--radius);border:1px solid var(--line);background:var(--light);overflow:hidden;position:relative;box-shadow:0 6px 20px rgba(28,18,16,.06);transition:transform var(--hover),box-shadow var(--hover),border-color .25s}
 .card:hover .card-inner{box-shadow:0 20px 44px rgba(28,18,16,.14)}
-.card.sel .card-inner{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.card.sel .card-inner{border-color:var(--dark);box-shadow:0 0 0 2px var(--dark)}
 .card-inner img{display:block;width:100%;height:auto}
 .video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
-.card-caption{padding:14px 2px 0}
-.card-title{font-family:var(--serif);font-weight:500;font-size:16.5px;line-height:1.35;margin-bottom:4px}
-.card-sub{font-size:15px;color:var(--muted);line-height:1.4}
+.card-caption{padding:18px 0 0}
+.card-title{font-weight:600;font-size:24px;line-height:1.3;letter-spacing:-.01em}
+.card-sub{font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 
 /* crossfade cards: first image stays, second fades over it */
 .fade-card{position:relative;aspect-ratio:4/5}
@@ -78,9 +82,9 @@ a{text-decoration:none;color:inherit}
 
 /* Cards with a video: video on the left, description to its right, both starting on the same top line */
 .panel{container-type:inline-size}
-.info:has(.videos:not(:empty)){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"title title" "medium medium" "vid desc";column-gap:28px;align-items:start}
-.info:has(.videos:not(:empty)) .ptitle{grid-area:title}
-.info:has(.videos:not(:empty)) .medium{grid-area:medium;margin-bottom:20px}
+.info:has(.videos:not(:empty)){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"medium medium" "title title" "vid desc";column-gap:28px;align-items:start}
+.info:has(.videos:not(:empty)) .ptitle{grid-area:title;margin-bottom:20px}
+.info:has(.videos:not(:empty)) .medium{grid-area:medium}
 .info:has(.videos:not(:empty)) .desc{grid-area:desc;margin-top:0}
 .info:has(.videos:not(:empty)) .videos{grid-area:vid;margin-top:0}
 .info:has(.videos:not(:empty)) .videos video{width:auto;height:auto;max-width:60cqw;max-height:clamp(340px,56vh,560px)}
@@ -102,7 +106,7 @@ a{text-decoration:none;color:inherit}
 .pdfview{margin-top:30px}
 .pdfview:empty{display:none}
 .pdfview iframe{display:block;width:100%;height:clamp(420px,70vh,720px);border:1px solid var(--line);border-radius:14px;background:#fff}
-.pdfview a{display:inline-block;margin-top:12px;font-size:13px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--red);transition:color .2s}
+.pdfview a{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--dark);transition:color .2s}
 .pdfview a:hover{color:var(--ink)}
 
 /* SIDE PANEL: leaves one column of artwork beside it; the left side stays scrollable and clickable */
@@ -110,7 +114,7 @@ a{text-decoration:none;color:inherit}
 .panel.on{transform:none}
 .pbar{display:flex;justify-content:flex-end;gap:6px;padding:14px 22px}
 .pbar button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;font-size:15px;transition:.2s}
-.pbar button:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.pbar button:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
 .pbody{overflow-y:auto;overscroll-behavior:contain;padding:28px 40px 72px}
 .pbody>.top,.pbody>.pdfview,.pbody>.photos{width:min(100%,var(--show-w));margin-left:auto;margin-right:auto}
 .main{display:flex}
@@ -120,9 +124,9 @@ a{text-decoration:none;color:inherit}
 .main.pair{gap:14px;align-items:flex-start}
 .pbody:has(.pair)>*{max-width:calc(var(--art-h)*var(--ratio,1.4) + 14px)} /* keeps the pair no taller than --art-h, with the photo below lined up to it */
 .main.pair img{flex:1 1 0;min-width:0;max-height:none}
-.ptitle{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.15;margin-top:22px}
-.medium{margin-top:8px;font-size:18px;color:var(--muted)}
-.desc{margin-top:14px;font-size:15.5px;line-height:1.75;color:var(--muted);max-width:640px}
+.ptitle{font-weight:600;font-size:24px;line-height:1.3;letter-spacing:-.01em}
+.medium{margin:22px 0 6px;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.desc{margin-top:16px;font-weight:300;font-size:clamp(17px,2vw,20px);line-height:1.6;max-width:640px}
 .desc:empty{display:none}
 .photos{margin-top:30px;columns:2;column-gap:20px}
 .photos>*{width:var(--photo-w,100%);break-inside:avoid;margin-bottom:20px;border-radius:14px;border:1px solid var(--line);overflow:hidden;box-shadow:var(--art-shadow)}
@@ -135,7 +139,7 @@ a{text-decoration:none;color:inherit}
   .card:hover .card-inner{transform:perspective(1100px) translateY(-7px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.01)}
 }
 .drop{aspect-ratio:4/5;border:1.5px dashed var(--muted) !important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;text-align:center;transition:.2s}
-.drop:hover,.drop.over{border-color:var(--red) !important;color:var(--red);background:var(--red-tint)}
+.drop:hover,.drop.over{border-color:var(--dark) !important;color:var(--dark);background:var(--light)}
 .drop b{font-size:24px;font-weight:400}
 body.panel-open .play-header{margin:0;max-width:var(--side);padding-left:24px;padding-right:24px}
 body.panel-open .grid-stage{margin:0;max-width:none;width:var(--side);padding:20px 24px 110px}
@@ -167,12 +171,12 @@ body.panel-open .grid-stage{margin:0;max-width:none;width:var(--side);padding:20
 .card[data-magazine] .card-caption{padding-top:22px}
 
 /* MAGAZINE VIEWER (opens large over the page instead of the side panel) */
-.mag{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,#fffdfc 0,#f7ece8 100%);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mag{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .mag.on{opacity:1;visibility:visible}
 body.mag-open{overflow:hidden}
 .mag button{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-size:16px;transition:.2s}
-.mag button:hover:not(:disabled){background:var(--red);color:#fff;border-color:var(--red)}
-.mag button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.mag button:hover:not(:disabled){background:var(--dark);color:#fff;border-color:var(--dark)}
+.mag button:focus-visible{outline:2px solid var(--dark);outline-offset:3px}
 .mag button:disabled{opacity:.35;cursor:default}
 .mag .mag-close{position:absolute;top:18px;right:22px;z-index:2}
 .mag-stage{position:relative;flex:1;min-height:0;perspective:2600px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:default}
@@ -191,12 +195,12 @@ body.mag-open{overflow:hidden}
 .mag-ground{position:absolute;left:50%;height:46px;border-radius:50%;background:rgba(28,18,16,.3);filter:blur(22px);animation:magGround 6s ease-in-out infinite alternate}
 @keyframes magGround{from{opacity:1}to{opacity:.6}}
 .mag-info{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:36px;align-items:center;padding:0 36px 26px}
-.mag-info h2{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2}
-.mag-medium{margin-top:4px;font-size:16px;color:var(--muted)}
-.mag-desc{font-size:13px;line-height:1.6;color:#75655f}
+.mag-info h2{font-weight:600;font-size:24px;line-height:1.3;letter-spacing:-.01em}
+.mag-medium{margin-bottom:6px;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mag-desc{font-weight:300;font-size:14px;line-height:1.6}
 .mag-nav{display:flex;align-items:center;gap:16px}
-.mag-count{min-width:52px;text-align:center;font-size:13px;font-weight:500;color:#75655f;font-variant-numeric:tabular-nums}
-.mag-hint{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12.5px;color:#75655f;transition:opacity .4s;pointer-events:none}
+.mag-count{min-width:52px;text-align:center;font-size:12px;font-weight:600;color:#75655f;font-variant-numeric:tabular-nums}
+.mag-hint{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;font-weight:600;color:#75655f;transition:opacity .4s;pointer-events:none}
 .mag.turned .mag-hint{opacity:0}
 @media(max-width:900px){
   .mag-info{grid-template-columns:1fr;gap:12px;padding:0 22px 22px}
@@ -205,18 +209,20 @@ body.mag-open{overflow:hidden}
 @media(max-height:520px){.mag-desc{display:none}.mag-info{grid-template-columns:1fr auto;padding-bottom:12px}.mag-nav{order:0}}
 @media(prefers-reduced-motion:reduce){.mag-float,.mag-ground{animation:none}}
 
+@media(max-width:760px){.card-title,.ptitle,.mag-info h2{font-size:19px}.grid-stage{padding-left:20px;padding-right:20px}}
+
 /* FOOTER */
-.footer-contact{text-align:center;margin-top:50px;font-size:12px;letter-spacing:.4px;opacity:.85}
-.footer-contact a{color:#fff;transition:opacity .2s}.footer-contact a:hover{opacity:.65}
+.footer-contact{text-align:center;margin-top:50px;font-size:12px;font-weight:600;letter-spacing:.4px;opacity:.85}
+.footer-contact a{position:relative;padding:4px 0;color:#fff}
 .footer-status-row{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 4px 0}
 .footer-status-row .item{display:flex;flex-direction:column;gap:6px}
 .footer-status-row .item.align-right{align-items:flex-end;text-align:right}
-.footer-status-row .label{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.65)}
-.footer-status-row .value{color:#fff;font-size:14px;font-weight:500}
+.footer-status-row .label{font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.footer-status-row .value{color:#fff;font-size:12px;font-weight:600}
 #page{position:relative;z-index:2;background:var(--bg);min-height:100vh}
-#siteFooter{position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--red);color:#fff;padding:32px 32px 26px}
-.footer-inner{max-width:1000px;margin:0 auto}
-.fine{display:block;text-align:center;margin-top:12px;font-size:12px;opacity:.65}
+#siteFooter{position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--dark);color:#fff;padding:32px 32px 26px}
+.footer-inner{max-width:1400px;margin:0 auto}
+.fine{display:block;text-align:center;margin-top:12px;font-size:12px;font-weight:600;opacity:.65}
 
 </style>
 </head>
@@ -229,7 +235,7 @@ body.mag-open{overflow:hidden}
 <div class="mobile-nav" id="mobileNav">
   <button class="close-btn" id="closeNav" aria-label="Close menu">✕</button>
   <a href="index.html#work">Work</a>
-  <a href="archive.html">Archive</a>
+  <a href="archive.html" aria-current="page">Archive</a>
   <a href="about.html">About</a>
 </div>
 
@@ -244,8 +250,8 @@ body.mag-open{overflow:hidden}
     <div class="top">
       <div class="main" id="pMain"></div>
       <div class="info">
-        <h2 class="ptitle" id="pTitle"></h2>
         <p class="medium" id="pMedium"></p>
+        <h2 class="ptitle" id="pTitle"></h2>
         <p class="desc" id="pDesc"></p>
         <div class="videos" id="pVideos"></div>
       </div>
@@ -265,7 +271,7 @@ body.mag-open{overflow:hidden}
     <p class="mag-hint" id="magHint"></p>
   </div>
   <div class="mag-info">
-    <div><h2 id="magTitle"></h2><p class="mag-medium" id="magMedium"></p></div>
+    <div><p class="mag-medium" id="magMedium"></p><h2 id="magTitle"></h2></div>
     <div class="mag-nav">
       <button id="magPrev" aria-label="Previous page">←</button>
       <span class="mag-count" id="magCount" aria-live="polite"></span>
@@ -280,7 +286,7 @@ body.mag-open{overflow:hidden}
     <a class="logo" href="index.html">Avery Ominsky</a>
     <nav class="desktop-nav">
       <a href="index.html#work">Work</a>
-      <a href="archive.html" class="on">Archive</a>
+      <a href="archive.html" aria-current="page">Archive</a>
       <a href="about.html">About</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span></button>
@@ -313,12 +319,12 @@ body.mag-open{overflow:hidden}
 
       <div class="card" data-magazine data-desc="An editorial insert for <em>MIT Technology Review</em> exploring climate change through environmental datasets. The project transforms scientific data into accessible visual narratives, using information hierarchy, data visualization, and editorial storytelling to communicate environmental change and its impact." data-photos="climate2.jpg, climate3.jpg, climate4.jpg" style="--float-dur:5.8s;--float-delay:.1s;--float-y:-13px;--rot-a:-.3deg;--rot-b:.35deg;">
         <div class="card-inner"><img src="climate1.jpg" alt="Climate"></div>
-        <div class="card-caption"><p class="card-title">Data Visualization</p><p class="card-sub">InDesign, Analog Media</p></div>
+        <div class="card-caption"><p class="card-sub">InDesign, Analog Media</p><p class="card-title">Data Visualization</p></div>
       </div>
 
       <div class="card video-card" data-photos="standbyprocess.jpg" data-photo-cols="1" style="--float-dur:5.4s;--float-delay:.3s;--float-y:-12px;--rot-a:-.3deg;--rot-b:.4deg;">
         <div class="card-inner"><video src="standby.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
-        <div class="card-caption"><p class="card-title">Standby Mode</p><p class="card-sub">Figma</p></div>
+        <div class="card-caption"><p class="card-sub">Figma</p><p class="card-title">Standby Mode</p></div>
       </div>
 
       <div class="card" data-pair data-photos="print1.jpg, print2.jpg, print3.jpg, print4.jpg, seaartwork3.jpeg" style="--float-dur:5.2s;--float-delay:0s;--float-y:-12px;--rot-a:-.4deg;--rot-b:.35deg;">
@@ -326,7 +332,7 @@ body.mag-open{overflow:hidden}
           <img src="seaartwork.jpeg" alt="Sea Artwork">
           <img src="seaartwork2.jpeg" alt="Sea Artwork 2">
         </div>
-        <div class="card-caption"><p class="card-title">Printmaking</p><p class="card-sub">Monotype and etching prints</p></div>
+        <div class="card-caption"><p class="card-sub">Monotype, etching prints</p><p class="card-title">Printmaking</p></div>
       </div>
 
       <div class="card" data-pair data-photos="shoe1.jpg, shoe2.jpg" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
@@ -334,7 +340,7 @@ body.mag-open{overflow:hidden}
           <img src="shoe2.jpeg" alt="Shoe">
           <img src="shoe1.jpeg" alt="Shoe 2">
         </div>
-        <div class="card-caption"><p class="card-title">Life-Size Shoe</p><p class="card-sub">3D cardboard construction</p></div>
+        <div class="card-caption"><p class="card-sub">3D cardboard construction</p><p class="card-title">Life-Size Shoe</p></div>
       </div>
 
       <div class="card" data-photos="play3.jpeg, beachouse.jpg" style="--float-dur:6.1s;--float-delay:.2s;--float-y:-14px;--rot-a:-.35deg;--rot-b:.3deg;">
@@ -342,7 +348,7 @@ body.mag-open{overflow:hidden}
           <img src="play2.JPG" alt="Secret Garden">
           <img src="play1.jpeg" alt="Secret Garden 2">
         </div>
-        <div class="card-caption"><p class="card-title">Illustrations</p><p class="card-sub">Pen, ink, and watercolor</p></div>
+        <div class="card-caption"><p class="card-sub">Pen, ink, watercolor</p><p class="card-title">Illustrations</p></div>
       </div>
 
 
@@ -351,7 +357,7 @@ body.mag-open{overflow:hidden}
           <img src="comic2.png" alt="Comic 2">
           <img src="comic3.png" alt="Comic 3">
         </div>
-        <div class="card-caption"><p class="card-title">Comic Collection</p><p class="card-sub">Procreate</p></div>
+        <div class="card-caption"><p class="card-sub">Procreate</p><p class="card-title">Comic Collection</p></div>
       </div>
 
 

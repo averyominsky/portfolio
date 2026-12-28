@@ -7,7 +7,7 @@
 <meta name="description" content="Avery is a designer working across interactive experience and print, currently building museum experiences for ANU – Museum of the Jewish People.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="circle.jpg">
 
@@ -26,9 +26,12 @@
     --red:#c8351f;
     --red-deep:#9c2416;
     --red-tint:#fbe2dd;
+    /* Palette: opening page, first project and footer / second project / third project */
+    --dark:#14304f;
+    --mid:#41b3c6;
+    --light:#f1dfc0;
     --radius:14px;
-    --serif:'Fraunces', serif;
-    --sans:'DM Sans', sans-serif;
+    --font:'Montserrat', sans-serif;
   }
   *{box-sizing:border-box;}
   html{
@@ -39,7 +42,10 @@
     margin:0;
     background:var(--bg);
     color:var(--ink);
-    font-family:var(--sans);
+    font-family:var(--font);
+    font-optical-sizing:auto;
+    font-weight:400;
+    font-style:normal;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
@@ -47,49 +53,45 @@
   img{max-width:100%;display:block;}
   button{font-family:inherit;}
 
-  /* ---------- Intro ---------- */
+  /* ---------- Intro: the name is written, then flies into the hero heading ---------- */
   #intro{
+    display:none;
     position:fixed;
     inset:0;
     z-index:200;
-    background:var(--red);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:22px;
     cursor:pointer;
-    transition:opacity 1s ease, visibility 1s ease;
+    outline:none;
   }
-  #intro.fade{opacity:0; visibility:hidden;}
-  #intro .intro-name{
-    font-family:var(--serif);
-    font-weight:500;
-    font-size:clamp(28px, 6vw, 48px);
-    color:#fff;
-    letter-spacing:0.5px;
-    display:flex;
-    align-items:center;
-    gap:18px;
-    opacity:0;
-    transform:translateY(10px);
-    animation:introIn 1s ease forwards .15s;
-  }
-  @keyframes introIn{
-    to{opacity:1; transform:translateY(0);}
-  }
-  #intro .hint{
+  .intro-on #intro{display:block;}
+  #introBg{
     position:absolute;
-    bottom:34px;
-    left:50%;
-    transform:translateX(-50%);
-    color:rgba(255,255,255,0.7);
-    font-size:12px;
-    letter-spacing:1px;
-    text-transform:uppercase;
-    opacity:0;
-    animation:hintIn .8s ease forwards 1.1s;
+    inset:0;
+    background:var(--dark);
   }
-  @keyframes hintIn{to{opacity:1;}}
+  #introInk{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:visible;
+    color:#fff;
+  }
+  /* The real heading waits, invisible, for the letters to land on it */
+  .intro-on .hero h1{opacity:0;}
+  .intro-on .hero p,
+  .intro-on .work{
+    opacity:0;
+    transform:translateY(16px);
+  }
+  .intro-on.intro-leaving .hero p,
+  .intro-on.intro-leaving .work{
+    opacity:1;
+    transform:none;
+    transition:opacity .7s ease .75s, transform .7s cubic-bezier(.2,.7,.2,1) .75s;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .intro-on .hero p, .intro-on .work{transform:none;}
+  }
 
   /* ---------- Topbar ---------- */
   .topbar{
@@ -100,38 +102,44 @@
     align-items:center;
     justify-content:space-between;
     padding:18px 32px;
-    background:rgba(255,253,252,0.85);
+    background:rgba(255,253,252,0.89);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
   .logo{
-    font-family:var(--serif);
-    font-weight:500;
-    font-size:22px;
-    letter-spacing:0.2px;
+    font-weight:600;
+    font-size:14px;
+    line-height:27px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
   }
   nav.desktop-nav{
     display:flex;
     gap:28px;
     font-size:14px;
-    font-weight:500;
+    font-weight:200;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
   }
   nav.desktop-nav a{
     position:relative;
     padding:4px 0;
-    color:var(--muted);
-    transition:color .2s ease;
+    color:var(--ink);
   }
-  nav.desktop-nav a:hover, nav.desktop-nav a:focus-visible{color:var(--ink);}
+  /* Hover: a thin underline draws in from the left */
   nav.desktop-nav a::after{
     content:'';
     position:absolute;
-    left:0; bottom:-2px;
-    width:0%; height:2px;
-    background:var(--red);
-    transition:width .25s ease;
+    left:0; bottom:0;
+    width:100%; height:1px;
+    background:var(--ink);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .3s ease;
   }
-  nav.desktop-nav a:hover::after, nav.desktop-nav a:focus-visible::after{width:100%;}
+  nav.desktop-nav a:hover::after, nav.desktop-nav a:focus-visible::after{transform:scaleX(1);}
+  /* The page you are on: SemiBold black */
+  nav.desktop-nav a[aria-current="page"]{font-weight:600;}
 
   .menu-btn{
     display:none;
@@ -173,7 +181,8 @@
     gap:22px;
   }
   .mobile-nav.open{transform:translateX(0);}
-  .mobile-nav a{font-family:var(--serif); font-size:28px;}
+  .mobile-nav a{font-weight:200; font-size:26px; letter-spacing:0.08em; text-transform:uppercase;}
+  .mobile-nav a[aria-current="page"]{font-weight:600;}
   .mobile-nav .close-btn{align-self:flex-end; background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);}
   .scrim{
     position:fixed; inset:0; background:rgba(28,18,16,0.25);
@@ -190,23 +199,25 @@
   .hero{
     max-width:1400px;
     margin:0 auto;
-    padding:96px 32px 48px;
+    padding:72px 32px 48px;
   }
   .hero{text-align:center;}
+  /* Weight 500 matches the letter shapes drawn in the intro. Change one, change both. */
   .hero h1{
-    font-family:var(--serif);
-    font-optical-sizing:auto;
     font-weight:500;
-    font-size:clamp(34px, 5.4vw, 56px);
+    font-size:clamp(24px, 8.2vw, 56px);
     line-height:1.15;
+    letter-spacing:0.02em;
     margin:0 0 14px;
   }
   .hero p{
+    font-weight:300;
     font-size:clamp(17px, 2vw, 20px);
     line-height:1.6;
-    color:var(--muted);
+    color:var(--ink);
     margin:0 auto;
-    max-width:600px;
+    max-width:760px;
+    text-wrap:balance; /* two even lines on computers and tablets */
   }
   .hero a.inline-link{
     color:var(--ink);
@@ -222,8 +233,9 @@
     padding:20px 32px 80px;
   }
   .work-label{
+    font-weight:600;
     font-size:12px;
-    letter-spacing:1.5px;
+    letter-spacing:0.14em;
     text-transform:uppercase;
     color:var(--muted);
     margin-bottom:28px;
@@ -271,18 +283,18 @@
     z-index:1;
   }
   .work-meta{
-    font-size:13px;
-    letter-spacing:0.6px;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:0.14em;
     text-transform:uppercase;
     color:var(--muted);
     margin-bottom:6px;
   }
   .work-title{
-    font-family:var(--serif);
-    font-optical-sizing:auto;
-    font-weight:500;
-    font-size:26px;
+    font-weight:600;
+    font-size:24px;
     line-height:1.3;
+    letter-spacing:-0.01em;
   }
   /* Smaller screens: collapse to a single column */
   @media (max-width:760px){
@@ -301,12 +313,13 @@
   .footer-status-row .item{display:flex; flex-direction:column; gap:6px;}
   .footer-status-row .item.align-right{align-items:flex-end; text-align:right;}
   .footer-status-row .item span.label{
-    font-size:11px;
-    letter-spacing:1.2px;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:0.14em;
     text-transform:uppercase;
     color:rgba(255,255,255,0.65);
   }
-  .footer-status-row .item span.value{color:#fff; font-size:14px; font-weight:500;}
+  .footer-status-row .item span.value{color:#fff; font-size:12px; font-weight:600;}
 
   /* ---------- Page sits above the footer; footer is fixed underneath ---------- */
   #page{
@@ -318,7 +331,7 @@
     position:fixed;
     left:0; right:0; bottom:0;
     z-index:0;
-    background:var(--red);
+    background:var(--dark);
     color:#fff;
     padding:32px 32px 26px;
   }
@@ -332,6 +345,7 @@
     text-align:center;
     margin-top:12px;
     font-size:12px;
+    font-weight:600;
     opacity:0.65;
   }
 
@@ -347,6 +361,7 @@
     right:24px;
     z-index:44;
     font-size:11px;
+    font-weight:600;
     letter-spacing:.6px;
     text-transform:uppercase;
     color:var(--muted);
@@ -372,8 +387,45 @@
   }
 
   /* Video shown in full (letterboxed) over a colored background */
-  .work-media.fit{background:#41B3C6;}
+  .work-media.fit{background:var(--mid);}
   .work-media.fit video{object-fit:contain;}
+
+  /* Two posters side by side, shown whole and as large as the card allows, with no color behind them */
+  .work-media.posters{
+    gap:14px;
+    overflow:visible;
+    border-radius:0;
+  }
+  .work-media.posters img{
+    flex:none;
+    width:auto;
+    height:auto;
+    max-width:calc(50% - 7px); /* half the card each, minus half the gap */
+    max-height:100%;
+    object-fit:contain;
+    border-radius:4px;
+    box-shadow:0 8px 20px rgba(28,18,16,0.14);
+    transition:box-shadow .3s ease;
+  }
+  .work-card:hover .work-media.posters{box-shadow:none;}
+  .work-card:hover .work-media.posters img{box-shadow:0 20px 40px rgba(28,18,16,0.22);}
+
+  /* To bring the color back, change class="work-media posters" to class="work-media posters on-color" */
+  .work-media.posters.on-color{
+    background:var(--light);
+    gap:3.5%;
+    overflow:hidden;
+    border-radius:18px;
+  }
+  .work-media.posters.on-color img{
+    max-width:43%;
+    max-height:88%;
+    border-radius:3px;
+    box-shadow:
+      0 22px 40px rgba(28,18,16,0.32),
+      0 6px 12px rgba(28,18,16,0.2);
+  }
+  .work-card:hover .work-media.posters.on-color{box-shadow:0 20px 40px rgba(28,18,16,0.16);}
 
   .work-divider{
     display:flex;
@@ -382,6 +434,7 @@
     margin:8px 0 8px;
     color:var(--muted);
     font-size:12px;
+    font-weight:700;
     letter-spacing:1.5px;
     text-transform:uppercase;
   }
@@ -396,15 +449,28 @@
     text-align:center;
     margin-top:50px;
     font-size:12px;
+    font-weight:600;
     letter-spacing:.4px;
     opacity:.85;
   }
   .footer-contact a{
+    position:relative;
+    padding:4px 0;
     color:#fff;
     text-decoration:none;
-    transition:opacity .2s ease;
   }
-  .footer-contact a:hover{opacity:.65;}
+  /* Same hover as the top bar, in white */
+  .footer-contact a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:100%; height:1px;
+    background:#fff;
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .3s ease;
+  }
+  .footer-contact a:hover::after, .footer-contact a:focus-visible::after{transform:scaleX(1);}
 
   /* ---------- Realistic iPhone mockup ---------- */
   .phone-media{
@@ -416,7 +482,7 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    background:#dcecfa;
+    background:var(--dark);
     margin-bottom:18px;
     transition:transform .3s ease, box-shadow .3s ease;
   }
@@ -424,19 +490,19 @@
     transform:translateY(-4px);
     box-shadow:0 20px 40px rgba(28,18,16,0.16);
   }
+  /* Sizes are percentages, so the phone keeps real iPhone proportions at every screen size */
   .phone-frame{
     height:91%;
     aspect-ratio:9/19.5;
     position:relative;
-    background:#171717;
-    border:1px solid #333;
-    border-radius:38px;
+    background:#0b0b0c; /* black bezel */
+    border-radius:15.5% / 7.15%;
     padding:4px;
     box-shadow:
-      0 25px 50px rgba(28,18,16,0.25),
-      0 8px 18px rgba(28,18,16,0.18),
-      inset 0 0 0 1px rgba(255,255,255,0.08);
-    overflow:visible;
+      0 0 0 1.5px #dfe3e7, /* thin silver edge */
+      0 29px 57px rgba(0,0,0,0.58),
+      0 10px 22px rgba(0,0,0,0.42),
+      0 0 34px rgba(0,0,0,0.2);
     isolation:isolate;
   }
   .phone-screen{
@@ -444,11 +510,8 @@
     height:100%;
     position:relative;
     overflow:hidden;
-    border-radius:33px;
+    border-radius:13.9% / 6.3%;
     background:#fff;
-    box-shadow:
-      inset 0 0 0 1px rgba(255,255,255,0.18),
-      inset 0 0 8px rgba(0,0,0,0.12);
   }
   .phone-screen img,
   .phone-screen video{
@@ -461,24 +524,21 @@
   .phone-frame::before{
     content:'';
     position:absolute;
-    top:10px;
+    top:2.5%;
     left:50%;
     transform:translateX(-50%);
-    width:44%;
-    height:18px;
+    width:32%;
+    height:3.9%;
     background:#050505;
     border-radius:999px;
     z-index:10;
-    box-shadow:
-      inset 0 1px 2px rgba(255,255,255,0.05),
-      0 1px 2px rgba(0,0,0,0.4);
   }
   /* Camera highlight */
   .phone-frame::after{
     content:'';
     position:absolute;
-    top:16px;
-    right:31%;
+    top:calc(4.45% - 2px);
+    right:37%;
     width:4px;
     height:4px;
     background:rgba(255,255,255,0.12);
@@ -491,7 +551,7 @@
     position:absolute;
     inset:0;
     pointer-events:none;
-    border-radius:33px;
+    border-radius:inherit;
     background:linear-gradient(
       120deg,
       rgba(255,255,255,0.08),
@@ -502,17 +562,7 @@
     z-index:8;
   }
   @media (max-width:760px){
-    .phone-frame{
-      height:88%;
-      border-radius:22px;
-      padding:3px;
-    }
-    .phone-screen,
-    .phone-screen::after{border-radius:19px;}
-    .phone-frame::before{
-      top:8px;
-      height:12px;
-    }
+    .phone-frame{padding:3px;}
     .phone-frame::after{display:none;}
   }
 
@@ -542,19 +592,27 @@
     100%{opacity:0;}
   }
 </style>
+
+<script>
+  // Show the intro on the first visit only. Add ?intro to the address to replay it.
+  try {
+    if (!sessionStorage.getItem('introShown') || /[?&]intro\b/.test(location.search)) {
+      document.documentElement.classList.add('intro-on');
+    }
+  } catch (e) {}
+</script>
 </head>
 <body>
 
 <div id="intro" role="button" aria-label="Enter site" tabindex="0">
-  <div class="intro-name">
-    Avery Ominsky
-  </div>
+  <div id="introBg"></div>
+  <svg id="introInk" aria-hidden="true"></svg>
 </div>
 
 <div class="scrim" id="scrim"></div>
 <div class="mobile-nav" id="mobileNav">
   <button class="close-btn" id="closeNav" aria-label="Close menu">✕</button>
-  <a href="#work">Work</a>
+  <a href="#work" aria-current="page">Work</a>
   <a href="play.html">Archive</a>
   <a href="about.html">About</a>
 </div>
@@ -563,7 +621,7 @@
 <header class="topbar">
   <a class="logo" href="#top">Avery Ominsky</a>
   <nav class="desktop-nav">
-    <a href="#work">Work</a>
+    <a href="#work" aria-current="page">Work</a>
     <a href="play.html">Archive</a>
     <a href="about.html">About</a>
   </nav>
@@ -572,7 +630,7 @@
 
 <main id="top">
   <section class="hero" id="about">
-    <h1>Avery Ominsky</h1>
+    <h1 id="heroName">AVERY OMINSKY</h1>
     <p>is a designer creating thoughtful digital experiences and visual identities through research, storytelling, and experimentation.</p>
   </section>
 
@@ -593,28 +651,22 @@
         <div class="work-title">Rethinking the Museum Visit</div>
       </a>
 
-
-
       <a class="work-card" href="designposter.html">
         <div class="work-media fit">
           <video src="travelcover.MOV" autoplay muted loop playsinline preload="auto"></video>
         </div>
-        <div class="work-meta">Typography, Motion
-
- · Fall 2026</div>
+        <div class="work-meta">Typography, Motion · Fall 2026</div>
         <div class="work-title">Design of Arrival Editorial</div>
       </a>
 
-
- <a class="work-card" href="klint.html">
-        <div class="work-media">
-          <img src="hilmaafklint/mockup.jpg" alt="Hilma af Klint exhibition campaign posters" loading="lazy">
+      <a class="work-card" href="klint.html">
+        <div class="work-media posters">
+          <img src="hilmaafklint/hilma1.jpg" alt="Hilma af Klint bioposter, first of the two-poster set">
+          <img src="hilmaafklint/hilma2.jpg" alt="Hilma af Klint bioposter, second of the two-poster set">
         </div>
         <div class="work-meta">Mixed-Media · Fall 2026</div>
         <div class="work-title">Hilma af Klint Bioposter</div>
       </a>
-
-      
 
       <a class="work-card" href="character.html">
         <div class="work-media fade-gallery">
@@ -665,29 +717,214 @@
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
 
-  // ---------- Intro fade ----------
-  const intro = document.getElementById('intro');
+  // ---------- Intro: write the name, then move each letter into the hero heading ----------
+  (function(){
+    const root = document.documentElement;
+    if (!root.classList.contains('intro-on')) return;
+    try { sessionStorage.setItem('introShown', 'true'); } catch (e) {}
 
-  function dismissIntro(){
-    intro.classList.add('fade');
-    setTimeout(() => {
-      intro.style.display = 'none';
-    }, 1000);
-  }
+    // Timing, in milliseconds
+    const START_DELAY = 300;   // empty opening page before the pen touches down
+    const WRITE_TIME  = 2600;  // writing the whole name
+    const PEN_LIFT    = 35;    // gap between strokes
+    const HOLD        = 450;   // pause on the finished name
+    const MOVE_TIME   = 1150;  // each letter's trip into the heading
+    const STAGGER     = 10;    // delay from one letter to the next
 
-  // Only show intro on the first visit
-  if (sessionStorage.getItem('introShown')) {
-    intro.style.display = 'none';
-  } else {
-    sessionStorage.setItem('introShown', 'true');
-    intro.addEventListener('click', dismissIntro);
-    intro.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        dismissIntro();
-      }
+    // Montserrat Medium letter shapes (shape) and the path the pen follows through them (pen).
+    // Units are 1/1000 of the font size, with the baseline at 0.
+    const GLYPHS = {
+      A: { shape: 'M-1 0 316 -700H415L733 0H628L345 -644H385L102 0ZM134 -175 161 -255H555L584 -175Z',
+         pen: [['M46 10L352 -665H380L687 10', 128], ['M125 -215H595', 125]] },
+      V: { shape: 'M307 0 -1 -700H107L390 -54H328L613 -700H713L406 0Z',
+         pen: [['M53 -715L359 -30L661 -715', 132]] },
+      E: { shape: 'M105 0V-700H599V-613H205V-87H613V0ZM196 -313V-398H556V-313Z',
+         pen: [['M625 -656H155V-43H628', 140], ['M170 -356H570', 128]] },
+      R: { shape: 'M105 0V-700H378Q514 -700 592 -635Q670 -571 670 -456Q670 -380 635 -326Q600 -271 535 -242Q470 -213 378 -213H160L205 -259V0ZM573 0 395 -254H502L682 0ZM205 -249 160 -298H375Q471 -298 521 -339Q570 -381 570 -456Q570 -531 521 -572Q471 -613 375 -613H160L205 -663Z',
+         pen: [['M155 -715V15', 128], ['M155 -656H378C520 -656 620 -575 620 -456C620 -335 520 -256 378 -256H170', 130], ['M440 -262L632 12', 140]] },
+      Y: { shape: 'M274 0V-268L297 -206L-4 -700H103L356 -283H298L552 -700H651L351 -206L373 -268V0Z',
+         pen: [['M48 -715L325 -262', 132], ['M600 -715L323 -262V15', 132]] },
+      O: { shape: 'M421 8Q341 8 272 -19Q204 -46 154 -94Q104 -143 76 -208Q48 -273 48 -350Q48 -427 76 -492Q104 -557 154 -606Q204 -654 272 -681Q340 -708 421 -708Q501 -708 569 -681Q636 -655 686 -606Q737 -558 764 -493Q792 -428 792 -350Q792 -272 764 -207Q737 -142 686 -94Q636 -45 569 -19Q501 8 421 8ZM421 -81Q479 -81 528 -101Q578 -121 614 -158Q651 -194 672 -243Q692 -292 692 -350Q692 -408 672 -457Q651 -506 615 -542Q578 -579 528 -599Q479 -619 421 -619Q362 -619 312 -599Q263 -579 226 -542Q189 -506 169 -457Q148 -408 148 -350Q148 -292 169 -243Q189 -194 226 -158Q263 -121 312 -101Q362 -81 421 -81Z',
+         pen: [['M421 -664C240 -664 98 -535 98 -350C98 -165 240 -37 421 -37C602 -37 742 -165 742 -350C742 -535 602 -664 421 -664', 128]] },
+      M: { shape: 'M105 0V-700H187L501 -171H457L767 -700H849L850 0H754L753 -549H776L500 -85H454L176 -549H201V0Z',
+         pen: [['M153 15V-660L478 -125L801 -660V15', 140]] },
+      I: { shape: 'M105 0V-700H205V0Z',
+         pen: [['M155 -715V15', 128]] },
+      N: { shape: 'M105 0V-700H187L650 -125H607V-700H707V0H625L162 -575H205V0Z',
+         pen: [['M155 15V-660L657 -40V-715', 140]] },
+      S: { shape: 'M309 8Q229 8 156 -17Q83 -41 41 -80L78 -158Q118 -123 180 -100Q242 -77 309 -77Q370 -77 408 -91Q446 -105 464 -130Q482 -154 482 -185Q482 -221 458 -243Q435 -265 398 -279Q360 -292 315 -302Q270 -312 224 -326Q179 -339 142 -360Q104 -381 81 -416Q58 -452 58 -508Q58 -562 86 -608Q115 -653 175 -681Q234 -708 326 -708Q387 -708 447 -692Q507 -676 551 -646L518 -566Q473 -596 423 -609Q373 -623 326 -623Q267 -623 229 -608Q191 -593 174 -568Q156 -543 156 -512Q156 -475 179 -453Q203 -431 240 -418Q278 -405 323 -395Q368 -384 414 -371Q459 -358 496 -337Q534 -316 557 -281Q580 -246 580 -191Q580 -138 551 -92Q522 -47 462 -19Q401 8 309 8Z',
+         pen: [['M538 -605C475 -645 400 -666 326 -666C180 -666 107 -595 107 -510C107 -395 215 -375 320 -350C430 -325 531 -300 531 -188C531 -85 430 -34 309 -34C210 -34 120 -65 55 -122', 130]] },
+      K: { shape: 'M193 -169 188 -291 585 -700H699L392 -376L336 -314ZM105 0V-700H205V0ZM601 0 314 -334 381 -408 718 0Z',
+         pen: [['M155 -715V15', 128], ['M650 -712L165 -215', 150], ['M350 -372L662 12', 150]] }
+    };
+    // Each letter and its distance from the start of the name
+    const NAME = [['A', 0], ['V', 715], ['E', 1432], ['R', 2122], ['Y', 2859], ['O', 3815], ['M', 4675], ['I', 5650], ['N', 5980], ['S', 6812], ['K', 7453], ['Y', 8144]];
+    const NAME_WIDTH = 8791;
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const intro = document.getElementById('intro');
+    const bg = document.getElementById('introBg');
+    const ink = document.getElementById('introInk');
+    const heading = document.getElementById('heroName');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const el = (tag, attrs, parent) => {
+      const n = document.createElementNS(NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      return parent.appendChild(n);
+    };
+    const clamp = v => Math.min(1, Math.max(0, v));
+    const mix = (a, b, t) => a + (b - a) * t;
+    const easePen = t => 0.5 - Math.cos(Math.PI * t) / 2;
+    const easeMove = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    // Every letter is the real glyph, uncovered by a thick pen stroke used as its mask
+    const letters = NAME.map(([char, x], i) => {
+      const g = el('g', {}, ink);
+      const mask = el('mask', { id: 'pen' + i, maskUnits: 'userSpaceOnUse', x: -150, y: -900, width: 1400, height: 1250 }, g);
+      const strokes = GLYPHS[char].pen.map(([d, width]) => {
+        const path = el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, mask);
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = length + ' ' + (length + 400);
+        path.style.visibility = 'hidden';
+        return { path, length };
+      });
+      const shape = el('path', { d: GLYPHS[char].shape, fill: 'currentColor', mask: `url(#pen${i})` }, g);
+      return { g, x, strokes, shape };
     });
-    setTimeout(dismissIntro, 2200);
-  }
+
+    // Longer strokes take longer to write
+    const all = letters.flatMap(l => l.strokes);
+    const totalLength = all.reduce((sum, s) => sum + s.length, 0);
+    const penTime = WRITE_TIME - PEN_LIFT * (all.length - 1);
+    let cursor = START_DELAY;
+    all.forEach(s => {
+      s.start = cursor;
+      s.time = penTime * s.length / totalLength;
+      cursor += s.time + PEN_LIFT;
+    });
+    const written = START_DELAY + WRITE_TIME;
+
+    function drawPen(t){
+      letters.forEach(l => {
+        l.strokes.forEach(s => {
+          const p = reduced ? 1 : clamp((t - s.start) / s.time);
+          s.path.style.visibility = p > 0 ? 'visible' : 'hidden';
+          s.path.style.strokeDashoffset = s.length * (1 - easePen(p));
+          s.done = p === 1;
+        });
+        if (l.strokes.every(s => s.done)) l.shape.removeAttribute('mask');
+      });
+    }
+
+    // Where the letters sit on the opening page
+    function startLayout(){
+      const w = intro.clientWidth, h = intro.clientHeight;
+      const size = Math.min(w * 0.092, 130);
+      return { size, left: (w - NAME_WIDTH * size / 1000) / 2, base: h / 2 + size * 0.35 };
+    }
+
+    // Where the same letters sit in the real heading (measured live, so scrolling and resizing are fine)
+    let baselineRatio = 0;
+    function measureBaseline(){
+      const probe = document.createElement('span');
+      probe.style.cssText = 'display:inline-block;width:0;height:0';
+      heading.prepend(probe);
+      const base = probe.getBoundingClientRect().bottom;
+      probe.remove();
+      heading.normalize();
+      baselineRatio = (base - charRects()[0].top) / parseFloat(getComputedStyle(heading).fontSize);
+    }
+    function charRects(){
+      const text = heading.firstChild, range = document.createRange(), out = [];
+      for (let i = 0; i < text.length; i++) {
+        if (text.data[i] === ' ') continue;
+        range.setStart(text, i);
+        range.setEnd(text, i + 1);
+        out.push(range.getBoundingClientRect());
+      }
+      return out;
+    }
+
+    function place(moveT){
+      const from = startLayout();
+      const moving = moveT > 0 && !reduced;
+      const rects = moving ? charRects() : null;
+      const size = moving ? parseFloat(getComputedStyle(heading).fontSize) : 0;
+      letters.forEach((l, i) => {
+        let x = from.left + l.x * from.size / 1000, y = from.base, s = from.size;
+        if (moving) {
+          const p = easeMove(clamp((moveT - i * STAGGER) / MOVE_TIME));
+          x = mix(x, rects[i].left, p);
+          y = mix(y, rects[i].top + baselineRatio * size, p);
+          s = mix(s, size, p);
+        }
+        l.g.setAttribute('transform', `translate(${x} ${y}) scale(${s / 1000})`);
+      });
+    }
+
+    const moveTotal = reduced ? 700 : MOVE_TIME + STAGGER * (letters.length - 1);
+    let fontReady = false;
+    const ready = () => { fontReady = true; };
+    document.fonts.load('500 56px Montserrat', 'AVERY OMINSKY').then(ready, ready);
+    setTimeout(ready, 4000);
+
+    let clock = 0, last = null, speed = 1, moveStart = null;
+
+    function finish(){
+      root.classList.remove('intro-on', 'intro-leaving');
+      intro.remove();
+      document.removeEventListener('keydown', onKey);
+    }
+    function frame(now){
+      if (last !== null) clock += Math.min(now - last, 50) * speed;
+      last = now;
+
+      if (moveStart === null) {
+        drawPen(clock);
+        place(0);
+        if (clock >= (reduced ? 900 : written + HOLD) && fontReady) {
+          moveStart = clock;
+          speed = 1;
+          measureBaseline();
+          intro.style.pointerEvents = 'none';
+          root.classList.add('intro-leaving');
+        }
+        requestAnimationFrame(frame);
+        return;
+      }
+
+      const t = clock - moveStart, p = clamp(t / moveTotal);
+      place(t);
+      if (reduced) {
+        intro.style.opacity = 1 - p;
+        heading.style.opacity = p;
+      } else {
+        // White turns to ink as the background passes its midpoint, so the letters stay readable
+        const c = clamp((p - .44) / .07), k = [255, 255, 255].map((v, i) => Math.round(mix(v, [28, 18, 16][i], c)));
+        ink.style.color = `rgb(${k})`;
+        bg.style.opacity = 1 - easePen(clamp((p - .2) / .6));
+      }
+      if (p < 1) { requestAnimationFrame(frame); return; }
+
+      // Letters have landed: show the real heading and dissolve the drawn copy over it
+      heading.style.opacity = 1;
+      const fade = ink.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+      fade.onfinish = () => { finish(); heading.style.opacity = ''; };
+    }
+
+    // Click, Enter, Space or Escape hurries the writing along
+    function hurry(){ if (moveStart === null) speed = 7; }
+    function onKey(e){
+      if (moveStart === null && ['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); hurry(); }
+    }
+    intro.addEventListener('click', hurry);
+    document.addEventListener('keydown', onKey);
+
+    drawPen(0);
+    place(0);
+    requestAnimationFrame(frame);
+  })();
 
   // ---------- Mobile nav ----------
   const menuBtn = document.getElementById('menuBtn');
