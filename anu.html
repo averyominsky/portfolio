@@ -790,7 +790,7 @@
       justify-content: center;
       width: 48px;
       height: 48px;
-      margin: 0 auto 60px;
+      margin: 0 auto 0;
       border: 1px solid var(--line);
       border-radius: 50%;
       color: var(--ink);
@@ -798,8 +798,8 @@
     }
 
     .to-top svg {
-      width: 18px;
-      height: 18px;
+      width: 10px;
+      height: 16px;
     }
 
     .to-top:hover,
@@ -829,6 +829,7 @@
 
     /* ---------- Page sits above the footer; footer is fixed underneath ---------- */
     #page{
+      padding-bottom: 120px;   /* space between the arrow and the footer */
       position:relative;
       z-index:1;
       background:var(--bg);
@@ -1356,7 +1357,7 @@
   <!-- BACK TO TOP -->
 
   <a class="to-top" href="#top" aria-label="Back to top" title="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+    <svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15.5V.8M1 4.8 5 .8l4 4"/></svg>
   </a>
 
 

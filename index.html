@@ -594,12 +594,22 @@
 </style>
 
 <script>
-  // Show the intro on the first visit only. Add ?intro to the address to replay it.
-  try {
-    if (!sessionStorage.getItem('introShown') || /[?&]intro\b/.test(location.search)) {
-      document.documentElement.classList.add('intro-on');
-    }
-  } catch (e) {}
+  // Show the opening animation only when someone arrives from outside the site.
+  // It never plays when coming back from another page here (back arrow, menu, or the
+  // browser's back button). Add ?intro to the address to replay it.
+  (function(){
+    const replay = /[?&]intro\b/.test(location.search);
+    const nav = performance.getEntriesByType('navigation')[0];
+    let seen = false;
+    try {
+      seen = !!sessionStorage.getItem('introShown');
+      sessionStorage.setItem('introShown', 'true');
+    } catch (e) {}
+    const fromSite = location.hash === '#work'
+      || (document.referrer && new URL(document.referrer).origin === location.origin)
+      || (nav && nav.type === 'back_forward');
+    if (replay || (!seen && !fromSite)) document.documentElement.classList.add('intro-on');
+  })();
 </script>
 </head>
 <body>
@@ -711,17 +721,15 @@
 </footer>
 
 <script>
-  // ---------- Stay at the top when arriving with a #work link from another page ----------
+  // ---------- Arriving with a #work link from another page: go straight to the projects ----------
   if (location.hash === '#work') {
-    history.replaceState(null, '', location.pathname + location.search);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.getElementById('work').scrollIntoView({ behavior: 'instant' });
   }
 
   // ---------- Intro: write the name, then move each letter into the hero heading ----------
   (function(){
     const root = document.documentElement;
     if (!root.classList.contains('intro-on')) return;
-    try { sessionStorage.setItem('introShown', 'true'); } catch (e) {}
 
     // Timing, in milliseconds
     const START_DELAY = 300;   // empty opening page before the pen touches down

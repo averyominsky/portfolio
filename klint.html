@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
   <link rel="icon" type="image/png" href="circle.jpg">
 
@@ -19,11 +19,11 @@
       --ink: #1c1210;
       --muted: #8a7a76;
       --line: #efe3e0;
-      --red: #c8351f;
-      --soft: #f5efed;
-
-      --serif: "Fraunces", serif;
-      --sans: "DM Sans", sans-serif;
+      /* Same palette as the homepage */
+      --dark: #14304f;
+      --mid: #41b3c6;
+      --light: #f1dfc0;
+      --font: "Montserrat", sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -34,8 +34,11 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.55;
+      font-family: var(--font);
+      font-optical-sizing: auto;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
@@ -44,56 +47,109 @@
     }
 
 
-    /* TOP BAR */
+    /* ---------- Topbar ---------- */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 32px;
+      background:rgba(255,253,252,0.89);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .logo{
+      font-weight:600;
+      font-size:14px;
+      line-height:27px;
+      letter-spacing:0.14em;
+      text-transform:uppercase;
+    }
+    nav.desktop-nav{
+      display:flex;
+      gap:28px;
+      font-size:14px;
+      font-weight:200;
+      letter-spacing:0.14em;
+      text-transform:uppercase;
+    }
+    nav.desktop-nav a{
+      position:relative;
+      padding:4px 0;
+      color:var(--ink);
+    }
+    /* Hover: a thin underline draws in from the left */
+    nav.desktop-nav a::after{
+      content:'';
+      position:absolute;
+      left:0; bottom:0;
+      width:100%; height:1px;
+      background:var(--ink);
+      transform:scaleX(0);
+      transform-origin:left;
+      transition:transform .3s ease;
+    }
+    nav.desktop-nav a:hover::after, nav.desktop-nav a:focus-visible::after{transform:scaleX(1);}
+    /* The page you are on: SemiBold black */
+    nav.desktop-nav a[aria-current]{font-weight:600;}
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 32px;
-      background: rgba(255, 253, 252, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+    .menu-btn{
+      display:none;
+      background:none;
+      border:1px solid var(--line);
+      border-radius:8px;
+      width:38px;height:38px;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+    .menu-btn span, .menu-btn span::before, .menu-btn span::after{
+      content:'';
+      display:block;
+      width:16px;height:2px;
+      background:var(--ink);
+      position:relative;
+      transition:transform .25s ease, opacity .25s ease;
+    }
+    .menu-btn span::before{position:absolute; top:-5px;}
+    .menu-btn span::after{position:absolute; top:5px;}
+    .menu-btn.open span{background:transparent;}
+    .menu-btn.open span::before{transform:translateY(5px) rotate(45deg);}
+    .menu-btn.open span::after{transform:translateY(-5px) rotate(-45deg);}
+
+    .mobile-nav{
+      position:fixed;
+      top:0; right:0;
+      height:100%;
+      width:min(78vw, 320px);
+      background:var(--bg);
+      border-left:1px solid var(--line);
+      transform:translateX(100%);
+      transition:transform .35s cubic-bezier(.65,0,.35,1);
+      z-index:60;
+      padding:26px 28px;
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+    }
+    .mobile-nav.open{transform:translateX(0);}
+    .mobile-nav a{font-weight:200; font-size:26px; letter-spacing:0.08em; text-transform:uppercase;}
+    .mobile-nav a[aria-current]{font-weight:600;}
+    .mobile-nav .close-btn{align-self:flex-end; background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);}
+    .scrim{
+      position:fixed; inset:0; background:rgba(28,18,16,0.25);
+      opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:55;
+    }
+    .scrim.open{opacity:1; pointer-events:auto;}
+
+    @media (max-width:760px){
+      nav.desktop-nav{display:none;}
+      .menu-btn{display:flex;}
     }
 
-    .logo {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 22px;
-      letter-spacing: 0.2px;
-    }
-
-    .nav {
-      display: flex;
-      gap: 28px;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .nav a {
-      position: relative;
-      padding: 4px 0;
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
-
-    .nav a:hover { color: var(--ink); }
-
-    .nav a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 0%;
-      height: 2px;
-      background: var(--red);
-      transition: width 0.25s ease;
-    }
-
-    .nav a:hover::after { width: 100%; }
+    button { font-family: inherit; }
 
 
     /* CASE HEADER */
@@ -101,93 +157,82 @@
     .case-header {
       max-width: 900px;
       margin: 0 auto;
-      padding: 105px 28px 60px;
+      padding: 72px 32px 60px;
     }
 
     .back {
+      position: relative;
       display: inline-block;
       margin-bottom: 48px;
-      color: var(--muted);
+      padding: 4px 0;
       font-size: 14px;
+      font-weight: 200;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
-    .back:hover { color: var(--ink); }
+    .back svg {
+      width: 16px;
+      height: 10px;
+      margin-right: 8px;
+    }
+
+    /* Same hover as the top bar */
+    .back::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+
+    .back:hover::after,
+    .back:focus-visible::after { transform: scaleX(1); }
 
     .case-title {
-      max-width: 800px;
-      margin: 0 0 28px;
-      font-family: var(--serif);
-      font-size: clamp(48px, 7vw, 78px);
-      font-weight: 400;
-      line-height: 0.98;
-      letter-spacing: -0.045em;
-      white-space: nowrap;              /* keeps the title on one line */
+      margin: 0 0 20px;
+      font-size: clamp(24px, calc(8vw - 28px), 56px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
     }
 
     .case-intro {
+      max-width: 620px;
       margin: 0;
-      color: var(--muted);
-      font-size: min(19px, 2.2vw);
-      line-height: 1.55;
-      white-space: nowrap;              /* one line, except on phones */
+      text-wrap: balance;
+      font-weight: 300;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.6;
     }
 
 
-    /* PHOTO AREAS
-       Each .ph is a framed slot. The image fills it; if the file isn't
-       there yet, the dashed label shows instead.
-       Change --ar on any slot to match your real image proportions. */
-
-    .ph {
-      --ar: 4 / 5;
-      position: relative;
-      margin: 0;
-      aspect-ratio: var(--ar);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-radius: 18px;
-      border: 1px dashed #d9c9c5;
-      background: var(--soft);
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 16px;
-    }
-
-    .ph::before { content: attr(data-label); }
-
-    .ph img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .ph img[hidden] { display: none; }
-
-    .ph:has(img:not([hidden])) { border-style: solid; border-color: var(--line); }
-
-    .poster { --ar: 3 / 4; }
-    .wide   { --ar: 16 / 9; }
-    .square { --ar: 1 / 1; }
-
-
-    /* HERO DIPTYCH */
+    /* THE TWO POSTERS (same corners, gap and shadow as on the homepage, shown larger)
+       Both are always the same size: the second takes the shape of the first. */
 
     .hero-diptych {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 32px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 14px;
+    }
+
+    .hero-diptych img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: var(--shape, auto);
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(28,18,16,0.14);
     }
 
 
@@ -196,7 +241,7 @@
     .info-row {
       max-width: 900px;
       margin: 45px auto 0;
-      padding: 25px 28px;
+      padding: 25px 32px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--line);
@@ -206,15 +251,15 @@
     .info-item { padding-right: 20px; }
 
     .info-label {
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    .info-value { font-size: 14px; }
+    .info-value { font-size: 14px; font-weight: 500; line-height: 1.55; }
 
 
     /* FIGURES (shown at natural proportions, capped in width) */
@@ -256,8 +301,6 @@
       border-radius: 18px;
     }
 
-    .story h2 { font-size: clamp(35px, 4.4vw, 50px); }   /* keeps each heading on one line */
-
     .section-wide .story p { margin-bottom: 0; }
 
 
@@ -267,7 +310,7 @@
       display: flex;
       align-items: flex-start;
       gap: 16px;
-      width: min(1180px, 100vw - 56px);     /* a little wider than the rest of the page */
+      width: min(1180px, 100vw - 64px);     /* a little wider than the rest of the page */
       margin: 44px 0 0 50%;
       transform: translateX(-50%);
     }
@@ -309,16 +352,16 @@
     }
 
     .stat-value {
-      font-family: var(--serif);
-      font-size: 46px;
+      font-size: 38px;
+      font-weight: 500;
       line-height: 1;
-      letter-spacing: -0.04em;
+      letter-spacing: 0;
       white-space: nowrap;
     }
 
     .section-wide .stat-note {
       margin: 12px 0 0;
-      color: var(--muted);
+      font-weight: 400;
       font-size: 14px;
       line-height: 1.6;
     }
@@ -329,40 +372,40 @@
     .section {
       max-width: 760px;
       margin: 0 auto;
-      padding: 115px 28px 0;
+      padding: 115px 32px 0;
     }
 
     .section-wide {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 115px 28px 0;
+      padding: 115px 32px 0;
     }
 
     .section-label {
       margin-bottom: 14px;
-      color: var(--red);
-      font-size: 11px;
+      color: var(--muted);
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
     h2 {
-      margin: 0 0 22px;
-      font-family: var(--serif);
-      font-size: clamp(35px, 5vw, 53px);
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: -0.035em;
+      margin: 0 0 18px;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
     }
 
     .section p,
     .section-wide p {
-      max-width: 620px;
+      max-width: 760px;
       margin: 0 0 20px;
-      color: #514643;
-      font-size: 16px;
-      line-height: 1.7;
+      text-wrap: pretty;
+      font-weight: 300;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.6;
     }
 
     .photo-grid { margin-top: 38px; display: grid; gap: 18px; }
@@ -379,7 +422,7 @@
       justify-content: center;
       width: 48px;
       height: 48px;
-      margin: 90px auto 60px;
+      margin: 90px auto 0;
       border: 1px solid var(--line);
       border-radius: 50%;
       color: var(--ink);
@@ -387,32 +430,90 @@
     }
 
     .to-top svg {
-      width: 18px;
-      height: 18px;
+      width: 10px;
+      height: 16px;
     }
 
     .to-top:hover,
     .to-top:focus-visible {
-      color: var(--red);
-      border-color: var(--red);
+      border-color: var(--ink);
       transform: translateY(-3px);
     }
 
 
-    /* FOOTER */
+    /* ---------- Footer status row (corners) ---------- */
+    .footer-status-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      padding:6px 4px 0;
+    }
+    .footer-status-row .item{display:flex; flex-direction:column; gap:6px;}
+    .footer-status-row .item.align-right{align-items:flex-end; text-align:right;}
+    .footer-status-row .item span.label{
+      font-weight:600;
+      font-size:12px;
+      letter-spacing:0.14em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,0.65);
+    }
+    .footer-status-row .item span.value{color:#fff; font-size:12px; font-weight:600;}
 
-    footer {
-      padding: 30px 28px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      font-size: 12px;
+    /* ---------- Page sits above the footer; footer is fixed underneath ---------- */
+    #page{
+      padding-bottom: 120px;   /* space between the arrow and the footer */
+      position:relative;
+      z-index:1;
+      background:var(--bg);
+    }
+    #siteFooter{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      z-index:0;
+      background:var(--dark);
+      color:#fff;
+      padding:32px 32px 26px;
+    }
+    .footer-inner{
+      max-width:1400px;
+      margin:0 auto;
     }
 
-    .footer-right { display: flex; gap: 20px; }
-    .footer-right a:hover { color: var(--ink); }
+    .fine{
+      display:block;
+      text-align:center;
+      margin-top:12px;
+      font-size:12px;
+      font-weight:600;
+      opacity:0.65;
+    }
+
+    .footer-contact{
+      text-align:center;
+      margin-top:50px;
+      font-size:12px;
+      font-weight:600;
+      letter-spacing:.4px;
+      opacity:.85;
+    }
+    .footer-contact a{
+      position:relative;
+      padding:4px 0;
+      color:#fff;
+      text-decoration:none;
+    }
+    /* Same hover as the top bar, in white */
+    .footer-contact a::after{
+      content:'';
+      position:absolute;
+      left:0; bottom:0;
+      width:100%; height:1px;
+      background:#fff;
+      transform:scaleX(0);
+      transform-origin:left;
+      transition:transform .3s ease;
+    }
+    .footer-contact a:hover::after, .footer-contact a:focus-visible::after{transform:scaleX(1);}
 
 
     /* TABLET: research writing, its images, then process */
@@ -433,21 +534,16 @@
 
     @media (max-width: 700px) {
 
-      .topbar { padding: 18px 20px; }
-      .nav { gap: 16px; }
+      .case-header { padding: 72px 32px 45px; }
+      .case-title { font-size: clamp(22px, 7vw, 56px); }
+      h2 { font-size: 19px; }
 
-      .case-header { padding: 75px 20px 45px; }
-      .case-title { font-size: min(52px, 8.4vw); }
-      .case-intro { font-size: 17px; white-space: normal; }
-
-      .hero-diptych { padding: 0 20px; gap: 12px; }
-      .ph,
       .inspiration img,
       .story img,
       .fig img { border-radius: 14px; }
 
       .info-row {
-        margin: 35px 20px 0;
+        margin: 35px 32px 0;
         padding: 22px 0;
         grid-template-columns: 1fr;
         gap: 20px;
@@ -456,7 +552,7 @@
       .info-item { padding: 0; }
 
       .section,
-      .section-wide { padding: 85px 20px 0; }
+      .section-wide { padding: 85px 32px 0; }
 
       .inspiration { grid-template-columns: 1fr; gap: 32px; }
 
@@ -475,12 +571,6 @@
       .photo-grid .span-2 { grid-column: span 1; }
 
       .to-top { margin-top: 65px; }
-
-      footer {
-        flex-direction: column;
-        gap: 15px;
-        align-items: flex-start;
-      }
     }
 
   </style>
@@ -491,16 +581,23 @@
 
   <!-- NAVIGATION -->
 
+  <div class="scrim" id="scrim"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <button class="close-btn" id="closeNav" aria-label="Close menu">✕</button>
+    <a href="index.html#work" aria-current="true">Work</a>
+    <a href="play.html">Archive</a>
+    <a href="about.html">About</a>
+  </div>
+
+  <div id="page">
   <header class="topbar">
-
-    <a href="index.html" class="logo">Avery Ominsky</a>
-
-    <nav class="nav">
-      <a href="index.html#work">Work</a>
-      <a href="play.html">Play</a>
+    <a class="logo" href="index.html">Avery Ominsky</a>
+    <nav class="desktop-nav">
+      <a href="index.html#work" aria-current="true">Work</a>
+      <a href="play.html">Archive</a>
       <a href="about.html">About</a>
     </nav>
-
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span></button>
   </header>
 
 
@@ -510,7 +607,7 @@
 
     <section class="case-header">
 
-      <a href="index.html#work" class="back">← Work</a>
+      <a href="index.html#work" class="back"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 5H.8M4.8 1 .8 5l4 4"/></svg>Work</a>
 
       <h1 class="case-title">
         Hilma af Klint Bioposter
@@ -527,15 +624,8 @@
     <!-- FINAL DIPTYCH -->
 
     <section class="hero-diptych">
-
-      <figure class="ph poster" data-label="Final poster 1">
-        <img src="hilmaafklint/hilma1.jpg" alt="Hilma af Klint bioposter, first of the two-poster set" onerror="this.hidden=true">
-      </figure>
-
-      <figure class="ph poster" data-label="Final poster 2">
-        <img src="hilmaafklint/hilma2.jpg" alt="Hilma af Klint bioposter, second of the two-poster set" onerror="this.hidden=true">
-      </figure>
-
+      <img src="hilmaafklint/hilma1.jpg" alt="Hilma af Klint bioposter, first of the two-poster set" onload="this.parentElement.style.setProperty('--shape', this.naturalWidth + ' / ' + this.naturalHeight)">
+      <img src="hilmaafklint/hilma2.jpg" alt="Hilma af Klint bioposter, second of the two-poster set">
     </section>
 
 
@@ -661,22 +751,139 @@
   <!-- BACK TO TOP -->
 
   <a class="to-top" href="#top" aria-label="Back to top" title="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+    <svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15.5V.8M1 4.8 5 .8l4 4"/></svg>
   </a>
+
+
+  </div>
 
 
   <!-- FOOTER -->
 
-  <footer>
+  <footer id="siteFooter">
+    <div class="footer-inner">
 
-    <div>© 2026 Avery Ominsky</div>
+      <div class="footer-status-row">
+        <div class="item">
+          <span class="label">Last updated</span>
+          <span class="value" id="lastUpdated">July 18th, 2026</span>
+        </div>
+        <div class="item align-right">
+          <span class="label">Currently</span>
+          <span class="value" style="display:flex; align-items:center; gap:7px;">
+            <span id="weatherIcon" style="display:flex; width:16px; height:16px;"></span>
+            <span id="clock">Philadelphia, —:—</span>
+          </span>
+        </div>
+      </div>
 
-    <div class="footer-right">
-      <a href="mailto:averyominsky@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/avery-ominsky/" target="_blank">LinkedIn</a>
+      <div class="footer-contact">
+        <a href="mailto:averyominsky@gmail.com">averyominsky@gmail.com</a>
+        <span> | </span>
+        <a href="https://www.linkedin.com/in/avery-ominsky/" target="_blank">LinkedIn</a>
+      </div>
+
+      <span class="fine">© 2026 Avery Ominsky</span>
     </div>
-
   </footer>
+
+
+  <script>
+    // ---------- Mobile nav ----------
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const closeNav = document.getElementById('closeNav');
+    const scrim = document.getElementById('scrim');
+    function openNav(){mobileNav.classList.add('open'); scrim.classList.add('open'); menuBtn.classList.add('open');}
+    function closeNavFn(){mobileNav.classList.remove('open'); scrim.classList.remove('open'); menuBtn.classList.remove('open');}
+    menuBtn.addEventListener('click', openNav);
+    closeNav.addEventListener('click', closeNavFn);
+    scrim.addEventListener('click', closeNavFn);
+    document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click', closeNavFn));
+
+    // ---------- Weather icon (Philadelphia) ----------
+    const WEATHER_SVGS = {
+      sun:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>',
+      moon:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/></svg>',
+      cloud:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18.5a4 4 0 01-.5-7.97 5 5 0 019.6-1.87A4.5 4.5 0 0117.5 18.5h-11z"/></svg>',
+      partly: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8" r="3"/><path d="M7.5 3.3v1.2M3.6 8h1.2M4.9 4.9l.85.85M11.85 5l-.85.85"/><path d="M9.5 19.5a4 4 0 01-.5-7.97 5 5 0 019.6-1.87A4.5 4.5 0 0120.5 19.5h-11z"/></svg>',
+      fog:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M3 12h18M4 16h16M6 20h12"/></svg>',
+      drizzle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 14.5a4 4 0 01-.5-7.97 5 5 0 019.6-1.87A4.5 4.5 0 0117.5 14.5h-11z"/><path d="M8 18v2M12 18v2M16 18v2"/></svg>',
+      rain:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 13.5a4 4 0 01-.5-7.97 5 5 0 019.6-1.87A4.5 4.5 0 0117.5 13.5h-11z"/><path d="M7.5 17.5l-1.2 2.6M12 17.5l-1.2 2.6M16.5 17.5l-1.2 2.6"/></svg>',
+      snow:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 13.5a4 4 0 01-.5-7.97 5 5 0 019.6-1.87A4.5 4.5 0 0117.5 13.5h-11z"/><path d="M8 18v2.4M8 20.4l1-.7M8 20.4l-1-.7M12 18v2.4M12 20.4l1-.7M12 20.4l-1-.7M16 18v2.4M16 20.4l1-.7M16 20.4l-1-.7"/></svg>',
+      storm:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5a4 4 0 01-.5-7.97 5 5 0 019.6-1.87A4.5 4.5 0 0117.5 12.5h-11z"/><path d="M12.5 16l-2.5 3.2h2.6L11 22.5"/></svg>'
+    };
+
+    function weatherIconKey(code, isDay){
+      if (code === 0) return isDay ? 'sun' : 'moon';
+      if (code === 1 || code === 2) return isDay ? 'partly' : 'moon';
+      if (code === 3) return 'cloud';
+      if (code === 45 || code === 48) return 'fog';
+      if ([51,53,55,56,57].includes(code)) return 'drizzle';
+      if ([61,63,65,66,67,80,81].includes(code)) return 'rain';
+      if ([71,73,75,77,85,86].includes(code)) return 'snow';
+      if ([82,95,96,99].includes(code)) return 'storm';
+      return 'cloud';
+    }
+
+    async function updateWeather(){
+      try {
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=39.9526&longitude=-75.1652&current=weather_code,is_day');
+        const data = await res.json();
+        const key = weatherIconKey(data.current.weather_code, data.current.is_day === 1);
+        document.getElementById('weatherIcon').innerHTML = WEATHER_SVGS[key];
+      } catch (e) {
+        document.getElementById('weatherIcon').innerHTML = '';
+      }
+    }
+    updateWeather();
+    setInterval(updateWeather, 15 * 60 * 1000);
+
+    // ---------- Live clock (Philadelphia) ----------
+    function updateClock(){
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+      document.getElementById('clock').textContent = 'Philadelphia, ' + fmt.format(now);
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // ---------- Auto last-updated date ----------
+    function updateLastModified(){
+      const d = new Date(document.lastModified);
+      const fmt = new Intl.DateTimeFormat('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+      const day = d.getDate();
+      const suffix = (day % 10 === 1 && day !== 11) ? 'st'
+                   : (day % 10 === 2 && day !== 12) ? 'nd'
+                   : (day % 10 === 3 && day !== 13) ? 'rd'
+                   : 'th';
+      const parts = fmt.formatToParts(d);
+      const month = parts.find(p => p.type === 'month').value;
+      const year = parts.find(p => p.type === 'year').value;
+      document.getElementById('lastUpdated').textContent = `${month} ${day}${suffix}, ${year}`;
+    }
+    updateLastModified();
+
+    // ---------- Footer sits fixed underneath; page reserves space so it's revealed at the end ----------
+    const page = document.getElementById('page');
+    const siteFooter = document.getElementById('siteFooter');
+
+    function reserveFooterSpace(){
+      page.style.marginBottom = siteFooter.offsetHeight + 'px';
+    }
+    reserveFooterSpace();
+    window.addEventListener('resize', reserveFooterSpace);
+    window.addEventListener('load', reserveFooterSpace);
+  </script>
 
 </body>
 </html>
