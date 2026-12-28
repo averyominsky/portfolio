@@ -782,6 +782,53 @@
     }
 
 
+    /* SCROLL EFFECTS
+       The script at the bottom adds .motion, so without it (or with "reduce motion"
+       turned on) everything simply shows as normal. */
+
+    /* The iPhones in Key Features come up one by one */
+    .motion .lift { opacity: 0; translate: 0 44px; }
+
+    .motion .lift.in {
+      opacity: 1;
+      translate: 0 0;
+      transition:
+        opacity 1.2s ease var(--wait, 0s),
+        translate 1.6s cubic-bezier(.2,.7,.2,1) var(--wait, 0s);
+    }
+
+    /* Check and x marks settle into place, row by row */
+    .motion .comparison-x,
+    .motion .comparison-check { opacity: 0; }
+
+    .motion .marked .comparison-x,
+    .motion .marked .comparison-check { animation: settle .7s ease-out var(--wait, 0s) both; }
+
+    @keyframes settle {
+      from { opacity: 0; transform: scale(1.7); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Impact numbers: each digit is a strip of numbers that rolls upward */
+    .digit {
+      position: relative;
+      display: inline-block;
+      clip-path: inset(-0.04em -0.2em);
+    }
+
+    .digit > b { font-weight: inherit; visibility: hidden; }   /* holds the final digit's space */
+
+    .digit > span {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, 0);
+      text-align: center;
+    }
+
+    .digit i { display: block; height: 1em; font-style: normal; line-height: 1; }
+
+
     /* BACK TO TOP */
 
     .to-top {
@@ -1462,6 +1509,109 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && viewer.classList.contains('open')) closeViewer();
     });
+
+
+    // ---------- Scroll effects ----------
+    // Each one plays once, the first time it comes into view.
+    (function(){
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const ROLL_TIME = 1200;   // how long the Impact numbers roll, in milliseconds
+      const ROLL_FROM = 2;      // how far below the real number they start (30% starts at 28%)
+      const STAGGER   = 0.08;   // seconds between neighbors that arrive together
+      const PHONE_GAP = 0.45;   // seconds between one iPhone and the next
+
+      const numbers = [...document.querySelectorAll('.metric-value')];
+      const rows    = [...document.querySelectorAll('.comparison-row')];
+      const phones  = [...document.querySelectorAll('.feature')];
+
+      phones.forEach(el => el.classList.add('lift'));
+      document.documentElement.classList.add('motion');
+
+      // Swap every digit for a strip of 0 to 9 that rolls like a mileage counter
+      const strips = new Map();
+      const numberIn = text => Number(text.replace(/\D/g, ''));
+      numbers.forEach(el => {
+        const text = el.textContent.trim();
+        const startDigits = String(numberIn(text) - ROLL_FROM).padStart(text.replace(/\D/g, '').length, '0');
+        let place = 0;
+        const parts = [...text].map(ch => {
+          if (!/\d/.test(ch)) return document.createTextNode(ch);
+          const digit = document.createElement('span'), space = document.createElement('b'), strip = document.createElement('span');
+          digit.className = 'digit';
+          space.textContent = ch;
+          for (let n = 0; n <= 10; n++) {
+            const line = document.createElement('i');
+            line.textContent = n % 10;
+            strip.append(line);
+          }
+          strip.style.transform = `translate(-50%, ${-startDigits[place++]}em)`;
+          digit.append(space, strip);
+          return digit;
+        });
+        el.setAttribute('role', 'text');
+        el.setAttribute('aria-label', text);
+        el.replaceChildren(...parts);
+        strips.set(el, text);
+      });
+
+      function roll(el, wait){
+        const text = strips.get(el);
+        const goal = numberIn(text);
+        const wheels = [...el.querySelectorAll('.digit > span')].reverse();   // ones, tens, hundreds...
+        const begin = performance.now() + wait * 1000;
+
+        function frame(now){
+          const t = Math.min(Math.max((now - begin) / ROLL_TIME, 0), 1);
+          const value = goal - ROLL_FROM * Math.pow(1 - t, 2);
+          let turn = value % 1;                       // how far the wheel to the right pushes this one
+          wheels.forEach((wheel, place) => {
+            const digit = Math.floor(value / 10 ** place) % 10;
+            wheel.style.transform = `translate(-50%, ${-(digit + turn)}em)`;
+            turn = digit === 9 ? turn : 0;            // only a 9 turning to 0 moves the next wheel
+          });
+          if (t < 1) { requestAnimationFrame(frame); return; }
+          // Back to plain text once it has landed
+          el.textContent = text;
+          el.removeAttribute('role');
+          el.removeAttribute('aria-label');
+        }
+        requestAnimationFrame(frame);
+      }
+
+      // Runs play(element, wait) when an element is far enough up the screen
+      function whenSeen(list, fromBottom, play, gap = STAGGER){
+        const watcher = new IntersectionObserver(entries => {
+          entries.filter(e => e.isIntersecting).forEach((e, i) => {
+            watcher.unobserve(e.target);
+            play(e.target, i * gap);
+          });
+        }, { rootMargin: `0px 0px -${fromBottom}% 0px` });
+        list.forEach(el => watcher.observe(el));
+      }
+
+      // Wait for the pictures, so nothing plays early while the page is still short
+      let started = false;
+      function start(){
+        if (started) return;
+        started = true;
+        whenSeen(numbers, 12, roll);
+        whenSeen(phones, 25, (el, wait) => {
+          el.style.setProperty('--wait', wait + 's');
+          el.classList.add('in');
+        }, PHONE_GAP);
+        whenSeen(rows, 22, (row, wait) => {
+          [...row.querySelectorAll('.comparison-x, .comparison-check')].forEach((mark, i) => {
+            mark.style.setProperty('--wait', wait * 2 + i * 0.25 + 's');
+          });
+          row.classList.add('marked');
+        });
+      }
+      if (document.readyState === 'complete') start();
+      window.addEventListener('load', start);
+      window.addEventListener('scroll', start, { once: true, passive: true });
+      setTimeout(start, 3000);
+    })();
 
 
     // ---------- Mobile nav ----------
