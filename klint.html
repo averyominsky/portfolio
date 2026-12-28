@@ -324,6 +324,8 @@
       border-radius: 14px;
     }
 
+    .draft-row + .draft-row { margin-top: 16px; }   /* second row: same gap as between the images */
+
 
     /* INSPIRATION (data on the left, image on the right) */
 
@@ -365,6 +367,14 @@
       font-size: 14px;
       line-height: 1.6;
     }
+
+
+    /* NUMBERS THAT ROLL (each digit is a small window onto a strip of 0 to 9) */
+
+    .digit { position: relative; display: inline-block; clip-path: inset(-0.04em -0.2em); }
+    .digit > b { font-weight: inherit; visibility: hidden; }   /* holds the final digit's space */
+    .digit > span { position: absolute; top: 0; left: 50%; transform: translate(-50%, 0); text-align: center; }
+    .digit i { display: block; height: 1em; font-style: normal; line-height: 1; }
 
 
     /* GENERAL SECTIONS */
@@ -564,6 +574,7 @@
         margin: 38px 0 0;
         transform: none;
       }
+      .draft-row + .draft-row { margin-top: 12px; }
       .draft-row img { width: 100%; }
 
       .photo-grid.three,
@@ -730,6 +741,13 @@
         <img src="hilmaafklint/hilmadraft4.jpg" alt="Hilma af Klint poster draft 4" onload="this.style.flexGrow = this.naturalWidth / this.naturalHeight">
       </div>
 
+      <div class="draft-row">
+        <img src="hilmaafklint/hilmadraft6.jpg" alt="Hilma af Klint poster draft 6" onload="this.style.flexGrow = this.naturalWidth / this.naturalHeight">
+        <img src="hilmaafklint/hilmadraft7.jpg" alt="Hilma af Klint poster draft 7" onload="this.style.flexGrow = this.naturalWidth / this.naturalHeight">
+        <img src="hilmaafklint/hilmadraft8.jpg" alt="Hilma af Klint poster draft 8" onload="this.style.flexGrow = this.naturalWidth / this.naturalHeight">
+        <img src="hilmaafklint/hilmadraft9.jpg" alt="Hilma af Klint poster draft 9" onload="this.style.flexGrow = this.naturalWidth / this.naturalHeight">
+      </div>
+
     </section>
 
 
@@ -789,6 +807,96 @@
 
 
   <script>
+    // ---------- Numbers roll on scroll ----------
+    // Plays once, the first time each number comes into view.
+    (function(){
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const ROLL_TIME = 1200;   // how long the numbers roll, in milliseconds
+      const ROLL_FROM = 2;      // how far below the real number they start (20 starts at 18)
+
+      const numbers = [...document.querySelectorAll('.stat-value')];
+      // Swap every digit for a strip of 0 to 9 that rolls like a mileage counter
+      const strips = new Map();
+      const numberIn = text => Number(text.replace(/\D/g, ''));
+      numbers.forEach(el => {
+        const text = el.textContent.trim();
+        const startDigits = String(numberIn(text) - ROLL_FROM).padStart(text.replace(/\D/g, '').length, '0');
+        let place = 0;
+        const parts = text.match(/\d|\D+/g).map(ch => {
+          if (ch === ',') {
+            const comma = document.createElement('span');
+            comma.className = 'comma';
+            comma.textContent = ch;
+            if (startDigits[0] === '0') comma.style.opacity = 0;    // 998 has no comma yet
+            return comma;
+          }
+          if (!/\d/.test(ch)) return document.createTextNode(ch);
+          const digit = document.createElement('span'), space = document.createElement('b'), strip = document.createElement('span');
+          digit.className = 'digit';
+          space.textContent = ch;
+          for (let n = 0; n <= 10; n++) {
+            const line = document.createElement('i');
+            line.textContent = n === 0 && place === 0 ? '' : n % 10;   // no zero in front of 998
+            strip.append(line);
+          }
+          strip.style.transform = `translate(-50%, ${-startDigits[place++]}em)`;
+          digit.append(space, strip);
+          return digit;
+        });
+        el.setAttribute('role', 'text');
+        el.setAttribute('aria-label', text);
+        el.replaceChildren(...parts);
+        strips.set(el, text);
+      });
+
+      function roll(el){
+        const text = strips.get(el);
+        const goal = numberIn(text);
+        const wheels = [...el.querySelectorAll('.digit > span')].reverse();   // ones, tens, hundreds...
+        const comma = el.querySelector('.comma');
+        const begin = performance.now();
+
+        function frame(now){
+          const t = Math.min(Math.max((now - begin) / ROLL_TIME, 0), 1);
+          const value = goal - ROLL_FROM * Math.pow(1 - t, 2);
+          let turn = value % 1;                       // how far the wheel to the right pushes this one
+          wheels.forEach((wheel, place) => {
+            const digit = Math.floor(value / 10 ** place) % 10;
+            wheel.style.transform = `translate(-50%, ${-(digit + turn)}em)`;
+            if (comma && place === wheels.length - 1) comma.style.opacity = Math.min(digit + turn, 1);
+            turn = digit === 9 ? turn : 0;            // only a 9 turning to 0 moves the next wheel
+          });
+          if (t < 1) { requestAnimationFrame(frame); return; }
+          // Back to plain text once it has landed
+          el.textContent = text;
+          el.removeAttribute('role');
+          el.removeAttribute('aria-label');
+        }
+        requestAnimationFrame(frame);
+      }
+
+      const watcher = new IntersectionObserver(entries => {
+        entries.filter(e => e.isIntersecting).forEach(e => {
+          watcher.unobserve(e.target);
+          roll(e.target);
+        });
+      }, { rootMargin: '0px 0px -12% 0px' });
+
+      // Wait for the pictures, so nothing plays early while the page is still short
+      let started = false;
+      function start(){
+        if (started) return;
+        started = true;
+        numbers.forEach(el => watcher.observe(el));
+      }
+      if (document.readyState === 'complete') start();
+      window.addEventListener('load', start);
+      window.addEventListener('scroll', start, { once: true, passive: true });
+      setTimeout(start, 3000);
+    })();
+
+
     // ---------- Mobile nav ----------
     const menuBtn = document.getElementById('menuBtn');
     const mobileNav = document.getElementById('mobileNav');
