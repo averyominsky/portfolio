@@ -665,6 +665,11 @@
 
     /* IMPACT METRICS */
 
+    /* Impact and Key Features are a little wider than the other sections, in line with
+       the research section, so each short text fits on two rows */
+    .impact-section,
+    .features-section { max-width: 1224px; }
+
     .impact-section { padding-top: 45px; }
 
     .metrics {
@@ -732,8 +737,8 @@
 
     .features {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 32px;
+      grid-template-columns: repeat(4, min(235px, calc((100vw - 160px) / 4)));   /* phone size */
+      justify-content: space-between;                                            /* extra room goes between the phones */
       margin-top: 14px;
     }
 
@@ -748,6 +753,11 @@
     .feature-note {
       font-size: 14px;
       line-height: 1.6;
+    }
+
+    /* On computers the text can run a little wider than its phone */
+    @media (min-width: 1200px) {
+      .feature-note { margin-right: -24px; }
     }
 
     .feature-screen {
@@ -979,6 +989,7 @@
       .research-grid { left: 0; transform: none; width: 100%; }
       .research-image img { border-radius: 12px; }
       .extra-section { padding-bottom: 65px; }
+      .wide-only { display: none; }   /* phones wrap the line on their own */
       .features { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
       .museum-grid { gap: 10px; }
       .museum-grid img { border-radius: 12px; }
@@ -1284,7 +1295,7 @@
 
     <!-- KEY FEATURES -->
 
-    <section class="section-wide">
+    <section class="section-wide features-section">
 
       <div class="section-label">Key Features</div>
 
@@ -1352,7 +1363,7 @@
       <h2>Beyond the Screen</h2>
 
       <p>
-        Alongside the website, I designed print materials that encourage exhibit exploration.
+        Alongside the website, I designed print materials <br class="wide-only">that encourage exhibit exploration.
       </p>
 
       <div class="materials">
